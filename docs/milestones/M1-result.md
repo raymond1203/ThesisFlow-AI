@@ -49,6 +49,8 @@
 | `gitleaks git` | `027584c` | 커밋 37개, 비밀값 0건 | `docs/evidence/E-03/gitleaks.txt` |
 | `harness.py scan-tree` | `027584c` | 저장소 검사 통과 | `docs/evidence/E-03/scan-tree.txt` |
 | 데모 모드 화면 캡처 (`scripts/capture_readme.py`, Chrome) | `43ac1d2` | 데모 띠·답·인용·원문 패널 | `docs/images/demo.png` |
+| `uv run pytest -q -rs` (I-03 1회차 처리 뒤) | `74aabab` | 94 passed, 4 skipped, 종료 코드 0 | `docs/evidence/E-03/pytest-all-after-i03-r1.txt` |
+| `uv run pytest -q -rs` (I-03 2회차 처리 뒤) | `1483d7e` | 96 passed, 4 skipped, 종료 코드 0 | `docs/evidence/E-03/pytest-all-after-i03-r2.txt` |
 
 기준별 판정과 근거는 `docs/evidence/E-03-m1-check.md`에 있다.
 
@@ -79,7 +81,12 @@ I-03 (D-37 H-02: Codex 1명 + Claude Code 새 세션 1명, 각자 별도 worktre
 
 각각 회귀 시험을 먼저 써서 실패를 확인한 뒤 고쳤다 (`tests/regression/test_i03_r1.py`). 판정 기준 문장이 정하지 않았던 수치 부호와 한국어 금액 단위("달러", "만")는 사람이 정했고(D-51: 쓴 부호 비교, 달러·만 추가), M2에서 판정 규칙·검사기에 반영한다. 합본 제출 등록 오류도 M2로 미뤘다. 원문: `docs/inspection/I-03-R1-*.md`, 처리 표: `I-03-R1-response.md`.
 
-(2회차 결과는 이 표에 더한다)
+| 회차 | Inspector | 판정 | 지적 | 처리 |
+|---|---|---|---|---|
+| 2회차 (`a17e44f`) | Codex | 수정 요청 | 2건 (중간 1, 낮음 1) | 수정 2: 동시 SEC 요청을 한 잠금 안에서 보내고 보낸 시각을 기록, M1 결과·E-03 맞춤 (`c34ce7a`) |
+| 2회차 (`a17e44f`) | Claude 새 세션 | 수정 요청 | 5건 (중간 1, 낮음 4) | 수정 5 (F-2·F-3은 `c34ce7a`에서 이미, 나머지와 요청 기록 쓰기 잠금은 `1483d7e`) |
+
+2회차 지적은 1회차 처리 뒤 문서끼리 어긋난 것(M1 결과·E-03·추적표)과, 요청 간격을 throttle이 예약한 시각으로 재던 측정 방법이었다. 높은 심각도는 없었다. 사람이 I-03을 2회차로 닫기로 정했다 (D-54). 원문: `docs/inspection/I-03-R2-*.md`, 처리 표: `I-03-R2-response.md`.
 
 ## 4. 달라진 것
 

@@ -1,5 +1,5 @@
 # C-04 M1 구현 — 출처 달린 답과 수치 비교
-status: 열림
+status: 완료
 opened: 2026-12-13
 owner: Agent (Claude Code) / 사람 (승인·Key·실제 호출 허락)
 approved_by: 사람 (D-43)
@@ -26,10 +26,17 @@ M1 계획(`docs/milestones/M1-plan.md` 5절)의 범위를 구현한다. 티커�
 
 ## Evidence
 - E-03 (`docs/evidence/E-03-m1-check.md`): 커밋 `027584c`에서 M1-K1~K8·K10~K12 충족, M1-K9는 push 승인 뒤. M1 결과 `docs/milestones/M1-result.md`. I-03 처리 뒤 닫음
+- Done when 1 (K1~K12 판정, `uv run pytest -q` 종료 코드 0): E-03. I-03 2회차 처리 뒤 `1483d7e`(tree clean)에서 96 passed, 4 skipped(실제 모드), 종료 코드 0 (`E-03/pytest-all-after-i03-r2.txt`)
+- Done when 2 (오라클 머리의 요구 ID·기준 출처): `tests/oracle/` 파일마다 머리에 요구 ID와 T-xx (`d174eaf`에서 커밋, 그 뒤 `oracle_edit: no`)
+- Done when 3 (README·화면 캡처): README의 설치·실행 절차와 `docs/images/demo.png`. 설정 파일 없는 새 checkout에서 README 절차로 데모 모드 확인(E-03 추가 확인 1). M1-K9(GitHub clone)는 push 승인 뒤라 확인 안 함 → C-02 A-02에서 확인 (D-54)
+- Done when 4 (추적표): `docs/trace.md`의 M1 요구 행마다 구현 파일·확인 방법·E-03
+- Done when 5 (M1 결과): `docs/milestones/M1-result.md` (검사기 수치 표 포함)
+- Done when 6 (I-03): 1회차 `I-03-R1-claude.md`·`I-03-R1-codex.md`·`I-03-R1-response.md`, 2회차 `I-03-R2-claude.md`·`I-03-R2-codex.md`·`I-03-R2-response.md`. 2회차로 닫음 (D-54)
 
 ## 변경 이력
 - 2026-12-13: Agent가 제안 (C-01 완료 뒤, D-42)
 - 2026-12-13: 사람이 승인, 실제 모드 시험 Claude 호출 10회 허락 (D-43)
 - 2026-12-13: 하네스가 `tests/oracle/`의 새 파일도 막아, 오라클을 처음 쓰는 동안만 `oracle_edit: approved` (D-44)
 - 2026-12-13: 오라클 시험을 커밋(d174eaf)하고 `oracle_edit: no`로 되돌림. 판정 규칙·고정 자료는 `tests/oracle/`, 측정 도구(가짜 SEC·가짜 Claude·네트워크 차단)는 `tests/support/` (설계 8절)
+- 2026-12-13: 사람이 I-03을 2회차로 닫고 C-04를 완료로 정함 (D-54). M1-K9는 C-02 A-02로 넘김
 - 2026-12-13: M1은 계획대로 입력 폼 화면으로 마감한다. 사람이 M1 화면을 보고 채팅창을 원래 의도로 짚어, 채팅창·OpenUI는 C-04를 닫은 뒤 여는 M2 Contract에서 한다 (D-46, D-47, D-48). Done when은 바꾸지 않음
