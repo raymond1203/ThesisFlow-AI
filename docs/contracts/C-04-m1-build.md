@@ -4,7 +4,7 @@ opened: 2026-12-13
 owner: Agent (Claude Code) / 사람 (승인·Key·실제 호출 허락)
 approved_by: 사람 (D-43)
 links: FR-02, FR-03, FR-04, FR-05, FR-09, FR-10, IF-01, IF-02, IF-03, IF-04, NFR-03, NFR-07, NFR-08, NFR-09, D-37, D-38, D-39, D-40, D-41, D-42, D-43, D-44
-oracle_edit: approved (D-44) — SRS 판정 기준에서 오라클 시험을 처음 쓰는 동안만. 커밋 뒤 no로 되돌림
+oracle_edit: no
 
 ## Goal
 M1 계획(`docs/milestones/M1-plan.md` 5절)의 범위를 구현한다. 티커로 SEC 공시를 받아 기준 시각 이전 자료만으로 출처가 달린 답과 코드로 계산한 수치 비교를 보여 주고, Key가 없어도 데모 모드로 끝까지 돈다.
@@ -19,7 +19,7 @@ M1 계획(`docs/milestones/M1-plan.md` 5절)의 범위를 구현한다. 티커�
 
 ## Not allowed
 - M1 계획 5.2의 제외 범위(사용자 전환, 가설 검토, 검토·승인, 출력, 생성형 UI, 정정본 연결, 8-K 등) 구현
-- 오라클을 구현에 맞춰 고치기 (처음 쓰는 동안만 `approved`, D-44)
+- 오라클을 구현에 맞춰 고치기 (`oracle_edit: no`. 처음 쓰는 동안만 `approved`였음, D-44)
 - 사람이 허락한 수를 넘는 Claude 실제 호출: 데모 녹화 9회(D-39, 다시 하는 호출 포함), 실제 모드 시험 10회(D-43, 다시 하는 호출 포함). 넘으면 멈추고 묻는다
 - Key·`SEC_USER_AGENT` 값·개인 정보를 코드·로그·커밋·증빙에 넣기, `.env`를 읽거나 쓰기 (앱이 실행 중에 읽는 것은 제외)
 - 사람의 연락처를 지어 넣기, 사람 승인 없는 push
@@ -31,3 +31,4 @@ M1 계획(`docs/milestones/M1-plan.md` 5절)의 범위를 구현한다. 티커�
 - 2026-12-13: Agent가 제안 (C-01 완료 뒤, D-42)
 - 2026-12-13: 사람이 승인, 실제 모드 시험 Claude 호출 10회 허락 (D-43)
 - 2026-12-13: 하네스가 `tests/oracle/`의 새 파일도 막아, 오라클을 처음 쓰는 동안만 `oracle_edit: approved` (D-44)
+- 2026-12-13: 오라클 시험을 커밋(d174eaf)하고 `oracle_edit: no`로 되돌림. 판정 규칙·고정 자료는 `tests/oracle/`, 측정 도구(가짜 SEC·가짜 Claude·네트워크 차단)는 `tests/support/` (설계 8절)
