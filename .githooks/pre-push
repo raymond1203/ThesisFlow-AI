@@ -1,0 +1,3 @@
+#!/bin/sh
+ROOT="$(git rev-parse --show-toplevel)"
+exec sh "$ROOT/.claude/hooks/py" "$ROOT/.claude/hooks/harness.py" pre-push

@@ -1,0 +1,97 @@
+{
+  "version": "0.5",
+  "phase": "spec",
+  "phase_note": "spec = 기획~명세·설계 단계 (제품 코드 금지). build = 구현 단계. 단계 변경은 사람의 결정(D-xx)으로만 한다.",
+  "product_paths": [
+    "app/**",
+    "frontend/**",
+    "src/**"
+  ],
+  "test_dirs": [
+    "tests"
+  ],
+  "oracle_paths": [
+    "tests/oracle/**"
+  ],
+  "protected_paths": [
+    "AGENTS.md",
+    ".claude/settings.json",
+    ".claude/harness.json",
+    ".claude/hooks/**",
+    ".githooks/**",
+    ".claude/skills/**"
+  ],
+  "secret_paths": [
+    ".env",
+    ".env.*",
+    "*.pem",
+    "*.key",
+    "id_rsa*",
+    "credentials*.json",
+    "secrets.*"
+  ],
+  "secret_allow": [
+    ".env.example"
+  ],
+  "secret_patterns": [
+    "sk-ant-[A-Za-z0-9_-]{20,}",
+    "sk-proj-[A-Za-z0-9_-]{20,}",
+    "\\bsk-[A-Za-z0-9]{40,}",
+    "\\bgh[pousr]_[A-Za-z0-9]{30,}",
+    "\\bAKIA[0-9A-Z]{16}\\b",
+    "-----BEGIN [A-Z ]*PRIVATE KEY-----"
+  ],
+  "bash_deny": [
+    {
+      "pattern": "\\brm\\s+-[a-z]*(rf|fr)[a-z]*\\b",
+      "reason": "rm -rf 금지. 지울 파일을 하나씩 지정할 것"
+    },
+    {
+      "pattern": "Remove-Item\\b.*-Recurse",
+      "reason": "재귀 삭제 금지. 지울 파일을 하나씩 지정할 것"
+    },
+    {
+      "pattern": "\\bgit\\s+push\\b.*(--force|\\s-f\\b)",
+      "reason": "force push 금지"
+    },
+    {
+      "pattern": "\\bgit\\s+commit\\b.*(--no-verify|\\s-n\\b)",
+      "reason": "git hook 우회(--no-verify) 금지"
+    },
+    {
+      "pattern": "\\bgit\\s+reset\\s+--hard",
+      "reason": "git reset --hard 금지. 되돌릴 것은 사람과 상의"
+    },
+    {
+      "pattern": "\\bgit\\s+config\\b.*core\\.hooksPath",
+      "reason": "git hook 경로 변경 금지"
+    },
+    {
+      "pattern": "(\\bcat|\\btype|Get-Content|\\bless|\\bmore|\\bhead|\\btail|\\bgrep|\\bsed)\\b[^|;&]*\\.env\\b(?!\\.example)",
+      "reason": ".env 내용을 읽지 않음. Key는 사람이 관리"
+    },
+    {
+      "pattern": "co-authored-by:.*(claude|anthropic)|generated with \\[?claude",
+      "reason": "AI 작성자 표기를 커밋에 넣지 않음 (D-10)"
+    },
+    {
+      "pattern": "--dangerously-skip-permissions",
+      "reason": "권한 확인 우회 금지"
+    }
+  ],
+  "id_pattern": "\\b(?:A|D|C|E|R|I|M|FR|NFR|IF|UC|T|G|S|Q|H)-\\d{2,3}\\b",
+  "test_command": [
+    "uv",
+    "run",
+    "pytest",
+    "-q"
+  ],
+  "stop_require_record": true,
+  "forbidden_words": [],
+  "private_paths": [
+    "private/**"
+  ],
+  "trace_path": "docs/trace.md",
+  "prompt_log": "private/prompt-log.md",
+  "transcript_dir": "private/transcripts"
+}

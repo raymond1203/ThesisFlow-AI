@@ -1,0 +1,37 @@
+# secrets — 절대 커밋하지 않음
+.env
+.env.*
+!.env.example
+
+# local-only harness / agent files
+.claude/settings.local.json
+.claude/harness.local.json
+.claude/skills/openui/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# node
+node_modules/
+dist/
+
+# runtime data / caches
+data/cache/
+*.log
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# agent-prepared harness staging (커밋하지 않음)
+_install/
+_install-applied-*/
+
+# local-only context (과제 정보·학번·이관 문서·수업 자료)
+private/
