@@ -23,7 +23,10 @@ Cowork 세션(S-01)에서 만든 산출물을 Claude Code가 이 저장소의 �
 - 제품 코드 작성 (단계 spec)
 
 ## Evidence
-- (완료 시 기록)
+- 첫 로컬 커밋: `d85d604` (Claude Code S-03, 작성자 raymond1203, 메시지의 AI 표기 0건). 인수 전 상태를 그대로 남기고, 지적에 따른 수정은 별도 커밋으로 함
+- 하네스 실동작: `docs/evidence/E-01-harness-check.md` (확인하지 않은 것 포함)
+- S-02 대화 원본: S-02와 S-03은 같은 Claude Code 대화(`0f763d26`)라서 v0.5 반영 뒤 Stop Hook이 `private/transcripts/20261212-0f763d26.jsonl`로 자동 보관함 (21:54~ 기록 포함, 응답마다 갱신). 사람에게 미리 알림
+- 인수 검토: `docs/inspection/I-01-cowork-acceptance.md`
 
 ## 변경 이력
 - 2026-12-12: 열림 (사람이 Cowork 단계 기록 누락을 지적)
