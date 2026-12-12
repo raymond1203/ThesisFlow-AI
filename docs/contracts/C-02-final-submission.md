@@ -39,7 +39,7 @@ oracle_edit: no
 | A-04~A-06 | README 절 확인, 이미지가 저장소에 있고 README에서 보이는지 | README |
 | A-07 | README의 하네스 절 ↔ `AGENTS.md`, `.claude/settings.json`, `.claude/hooks/`, `.claude/skills/`, MCP 설정 파일 대조 | 대조표 |
 | A-08 | 새 세션 Inspection으로 README·문서 ↔ 저장소 대조 | `docs/inspection/` |
-| A-09 | `harness.py scan-tree`, `gitleaks git`(이력 포함), 사람이 직접 훑어봄 | E-final |
+| A-09 | `harness.py scan-tree`, `gitleaks git`(이력 포함), 사람이 직접 훑어봄. 커밋 작성자 이메일은 사람이 공개를 받아들임 (D-31) | E-final |
 | A-10 | pre-commit 식별어 검사 + 전체 검색 | E-final |
 | A-11 | PDF 쪽수, 첫머리 4줄 | PDF |
 | A-12 | `docs/trace.md`에서 표 작성, 미구현·변경 행이 있는지 | PDF |
@@ -84,3 +84,4 @@ oracle_edit: no
 - 2026-12-12: 열림 (사람이 과제 원문을 다시 강조)
 - 2026-12-12: A-15·A-16 첨부물을 사람이 정함 (D-30)
 - 2026-12-12: I-01 지적 반영 — A-13 원천에 sessions.md, A-16 체크리스트 (F-C1, F-F1)
+- 2026-12-12: 원격 저장소 연결, 커밋 이메일 결정 (D-31)
