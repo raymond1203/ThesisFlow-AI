@@ -3,7 +3,7 @@ status: 열림
 opened: 2026-12-12
 owner: Agent (초안·조사) / 사람 (결정·승인)
 approved_by: 사람 (D-07)
-links: D-07, D-09, D-14, D-32, D-33, D-34, D-35, D-36, D-37, D-38, D-39, D-40, D-41
+links: D-07, D-09, D-14, D-32, D-33, D-34, D-35, D-36, D-37, D-38, D-39, D-40, D-41, D-42
 oracle_edit: no
 
 ## Goal
@@ -32,7 +32,7 @@ oracle_edit: no
 - Inspection I-02 1회차: `docs/inspection/I-02-R1-claude.md`(수정 요청 15건), `I-02-R1-codex.md`(수정 요청 2건), 처리 결과 `I-02-R1-response.md`. 판정 기준을 바꾼 처리안은 사람 승인(D-39)
 - Inspection I-02 2회차: `docs/inspection/I-02-R2-claude.md`(1회차 15건 중 14건 해결, 새 지적 낮음 5건), `I-02-R2-codex.md`(1회차 2건 해결, 새 지적 3건 가운데 2건은 Claude와 같음), 처리 `I-02-R2-response.md`. 판정 기준에 닿는 처리안은 사람 승인(D-40)
 - Inspection I-02 3회차(마지막): `docs/inspection/I-02-R3-codex.md`(2회차 3건 해결, 새 지적 낮음 1건: 이 Evidence가 늦음), `I-02-R3-claude.md`(2회차 5건 해결, 새 지적 낮음 2건), 처리 `I-02-R3-response.md`. 판정 기준에 닿는 처리안은 사람 승인(D-41). 3회차 지적은 모두 처리됨
-- 남은 것: 단계 전환 결정
+- 단계 전환: 사람이 `phase: build`로 바꿈 (D-42, 2026-12-13)
 
 ## 변경 이력
 - 2026-12-12: 열림

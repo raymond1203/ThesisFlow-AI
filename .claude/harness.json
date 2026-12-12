@@ -1,6 +1,6 @@
 {
   "version": "0.5",
-  "phase": "spec",
+  "phase": "build",
   "phase_note": "spec = 기획~명세·설계 단계 (제품 코드 금지). build = 구현 단계. 단계 변경은 사람의 결정(D-xx)으로만 한다.",
   "product_paths": [
     "app/**",
