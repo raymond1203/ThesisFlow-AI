@@ -64,6 +64,24 @@ classDiagram
   User "1" --> "0..*" AnalysisRequest
 ```
 
+클래스와 요구의 대응 (I-02 F-1)
+| 클래스 | 요구 | 마일스톤 |
+|---|---|---|
+| `User` | FR-01 | M2 (M1은 사용자 1명 고정) |
+| `Company` | FR-02, FR-10, IF-02 | M1 |
+| `Document` | FR-02, FR-03, IF-02 (`amends`는 T-02c, M2) | M1 |
+| `Passage` | FR-02, FR-03, FR-04 | M1 |
+| `Fact` | FR-03, FR-05, IF-04 | M1 |
+| `AnalysisRequest` | FR-03, FR-04, FR-06, NFR-07, IF-03 | M1 (가설 `hypothesis`는 FR-06, M2) |
+| `Claim` | FR-04, FR-06, NFR-03 | M1 |
+| `Citation` | FR-04, NFR-03 | M1 |
+| `CalculationRecord` | FR-05, IF-04, NFR-07 | M1 |
+| `Report`, `ReportVersion` | FR-07, FR-08, NFR-07 | M2 |
+| `ReviewEvent` | FR-01, FR-07, NFR-07 | M2 |
+| `ExportEvent` | FR-08, IF-05, NFR-07 | M2 |
+
+관계 `Company → Document → Passage`, `Company → Fact`는 FR-02·FR-03, `AnalysisRequest → Claim → Citation → Passage`는 FR-04, `AnalysisRequest → CalculationRecord`는 FR-05, `Report → ReportVersion·ReviewEvent·ExportEvent`는 FR-07·FR-08을 받친다.
+
 불변 규칙 (v0 + SRS)
 - 인용은 `availableAt ≤ cutoffAt`인 문서의 구간만 가리킨다 (FR-03, T-03b, T-04c).
 - 사실 주장은 인용이 있거나 `확인필요`다 (FR-04, T-04b).
@@ -199,8 +217,22 @@ sequenceDiagram
 
 - 저장소: SQLite 파일 하나(`data/thesisflow.db`, 커밋 안 함). 검색 색인은 SQLite FTS5 가상 테이블.
 - 데모 스냅샷: 저장소의 `demo/` 아래 JSON. SEC 응답에서 필요한 부분(제출 목록, 대상 공시의 구간, 지표 값)과, 실제 모드로 한 번 돌려 저장한 Claude 응답. SEC 자료는 미국 정부 공개 자료다.
-- 시각: 저장은 모두 UTC ISO 8601, 화면은 KST. 수치의 `availableAt`은 `accn`으로 찾은 제출의 `acceptanceDateTime`, 못 찾으면 `filed` 날짜의 미국 동부 23:59:59 (R-06).
-- 테이블: `users`, `companies`, `documents`, `passages`(+`passages_fts`), `facts`, `analysis_requests`, `claims`, `citations`, `calc_records`, `reports`, `report_versions`, `review_events`, `export_events`, `job_failures`.
+- 시각: 저장은 모두 UTC ISO 8601, 화면은 KST. 수치의 `availableAt`은 SRS 1.4 정의대로 `accn`으로 찾은 제출의 `acceptanceDateTime`이다. 제출 목록(`filings.recent`와 `filings.files`)에서 그 `accn`을 찾지 못한 값은 저장하지만 검색·계산에 쓰지 않고, 계산은 FR-05의 "값 없음" 보류(사유: 접수 시각 미확인)가 된다. (R-06의 `filed` 날짜 대체안은 쓰지 않음, I-02 F-2)
+- 테이블과 요구 (I-02 F-1)
+
+| 테이블 | 담는 것 | 요구 |
+|---|---|---|
+| `users` | 사용자와 역할 | FR-01 |
+| `companies` | CIK, 티커, 이름 | FR-02, FR-10 |
+| `documents` | 공시 메타데이터 8항목, 상태, 실패 사유 | FR-02, FR-03, IF-02 |
+| `passages`, `passages_fts` | 본문 구간과 FTS5 검색 색인 | FR-02, FR-03, FR-04 |
+| `facts` | XBRL 값, `accn`, 기간, `frame`, `availableAt` | FR-03, FR-05, IF-04 |
+| `analysis_requests` | 질문, 기준 시각, 종목, 동작 방식, 모델 이름 | FR-03, FR-04, NFR-07, IF-03 |
+| `claims`, `citations` | 주장·유형·상태, 인용 문서·구간·인용 문장 | FR-04, NFR-03 |
+| `calc_records` | 입력값·출처·계산식·단위·결과·보류 사유 | FR-05, IF-04, NFR-07 |
+| `reports`, `report_versions` | 보고서 상태와 버전별 내용 | FR-07, FR-08 (M2) |
+| `review_events`, `export_events` | 검토·승인·반려·출력 이력 | FR-01, FR-07, FR-08, NFR-07 (M2) |
+| `job_failures` | 가져오기·LLM 호출·출력 실패 기록 | FR-02, NFR-05 |
 
 ## 7. 인터페이스
 
@@ -252,3 +284,4 @@ sequenceDiagram
 - 2026-12-12: v1.0 초안 (C-01, D-35)
 - 2026-12-12: M1 타당성 평가 반영 (R-07, R-08, H-11 수정, H-14·H-15 추가)
 - 2026-12-12: 9절 설계 선택 승인 (D-37)
+- 2026-12-13: I-02 1회차 지적 반영: 클래스·테이블의 요구 대응표(F-1), 수치 `availableAt`을 SRS 정의에 맞춤(F-2)
