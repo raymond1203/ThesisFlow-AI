@@ -161,3 +161,13 @@ def test_citation_on_a_marker_only_block_is_counted_as_removed(tmp_path):
     assert citation_counts(claims) == {"B는 줄었다.": 0}
     report = verify(claims, lambda _pid: None, "2026-12-01T00:00:00Z", [])
     assert report.removed_citations == 1
+
+
+def test_citation_on_a_trailing_blank_block_is_counted_as_removed(tmp_path):
+    """같은 규칙을 답 끝의 공백뿐인 블록에도 적용한다 (I-03 2회차 Claude F-3의 두 번째 사례)."""
+    blocks = [TextBlock(text="[사실] 매출이 줄었다.", citations=[]),
+              TextBlock(text=" ", citations=[Citation(cited_text="Revenue fell.", source=SOURCE)])]
+    claims = split_claims(blocks)
+    assert citation_counts(claims) == {"매출이 줄었다.": 0}
+    report = verify(claims, lambda _pid: None, "2026-12-01T00:00:00Z", [])
+    assert report.removed_citations == 1

@@ -50,6 +50,7 @@ class SecClient:
         self._log_path = log_path
         self._last: float | None = None
         self._send_lock = threading.Lock()
+        self._log_lock = threading.Lock()
         log_path.parent.mkdir(parents=True, exist_ok=True)
 
     def _wait_for_turn(self) -> float:
@@ -64,7 +65,7 @@ class SecClient:
     def _log(self, url: str, status, attempt: int, sent: float) -> None:
         record = {"at": epoch_to_utc(sent).isoformat().replace("+00:00", "Z"),
                   "path": urlparse(url).path, "status": status, "attempt": attempt}
-        with self._log_path.open("a", encoding="utf-8") as fh:
+        with self._log_lock, self._log_path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(record) + "\n")
 
     def get(self, url: str) -> httpx.Response:

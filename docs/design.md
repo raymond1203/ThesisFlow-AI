@@ -69,7 +69,7 @@ classDiagram
 |---|---|---|
 | `User` | FR-01 | M2 (M1은 사용자 1명 고정) |
 | `Company` | FR-02, FR-10, IF-02 | M1 |
-| `Document` | FR-02, FR-03, IF-02 (`amends`는 T-02c, M2) | M1 |
+| `Document` | FR-02, FR-03, IF-02 (`amends`는 T-02c, 다음 반복 D-49) | M1 |
 | `Passage` | FR-02, FR-03, FR-04 | M1 |
 | `Fact` | FR-03, FR-05, IF-04 | M1 |
 | `AnalysisRequest` | FR-03, FR-04, FR-06, NFR-07, IF-03 | M1 (가설 `hypothesis`는 FR-06, M2) |
@@ -288,7 +288,7 @@ sequenceDiagram
 - 오라클은 SRS의 T-xx를 그대로 `tests/oracle/`에 둔다(파일 머리에 요구 ID와 기준 출처). Hook이 보호하므로 구현에 맞춰 고칠 수 없다.
 - `tests/oracle/`에는 판정 규칙(`judge.py`)·오라클 시험·고정 자료(`fixtures/`)만 둔다. 가짜 SEC·가짜 Claude·가짜 시계·네트워크 차단 같은 측정 도구는 `tests/support/`에 둔다 (기대 결과를 담지 않음, C-04).
 - 실제 모드 시험(`tests/oracle/test_real_mode.py`)은 `THESISFLOW_REAL_TESTS=1`일 때만 돌고, Claude 호출이 D-43의 10회에 닿으면 호출하지 않고 실패한다.
-- M1의 "최신 10-Q 2건"은 원본 양식(`10-K`, `10-Q`)만 센다. 정정본은 T-02c와 함께 M2 (H-15).
+- M1의 "최신 10-Q 2건"은 원본 양식(`10-K`, `10-Q`)만 센다. 정정본은 T-02c와 함께 다음 반복 (D-49, 이전 M2 H-15).
 - 결정론적 부분(FR-02·03·05·07·08, Verifier)은 단위·통합 시험. 생성 부분(FR-04·06)은 데모 스냅샷과 실제 모드 표본에 성질 오라클.
 - 화면 시험은 Playwright(`webapp-testing` 스킬)로 Windows Chrome에서 (NFR-06). README 화면 캡처도 같은 도구로.
 - README만 보고 새 폴더에 clone해 설치·실행하는 시험은 push 승인 뒤 Agent가, M2 전에 사람이 한 번 더 한다 (NFR-08). NFR-04는 제외된 요구라 설계 요소가 없다.
