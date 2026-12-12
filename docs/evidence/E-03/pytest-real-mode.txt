@@ -1,0 +1,6 @@
+tests/oracle/test_real_mode.py::test_T10a_T02a_register_KO PASSED        [ 25%]
+tests/oracle/test_real_mode.py::test_T03b_T04abcd_TN07_real_runs[tickers0-\ucd5c\uadfc \ud658\uc728 \ubcc0\ub3d9\uc774 \ub9e4\ucd9c\uc5d0 \uc5b4\ub5a4 \uc601\ud5a5\uc744 \uc92c\ub2e4\uace0 \uacf5\uc2dc\uc5d0 \uc801\ud600 \uc788\ub098?] PASSED [ 50%]
+tests/oracle/test_real_mode.py::test_T03b_T04abcd_TN07_real_runs[tickers1-\ub370\uc774\ud130\uc13c\ud130 \ub9e4\ucd9c\uc774 \ub298\uc5b4\ub09c \uae4c\ub2ed\uc73c\ub85c \uacf5\uc2dc\uac00 \ub4dc\ub294 \uac83\uc740?] PASSED [ 75%]
+tests/oracle/test_real_mode.py::test_T03b_T04abcd_TN07_real_runs[tickers2-\ucd5c\uadfc \uc124\ube44\ud22c\uc790\uc640 \uacf5\uae09\ub9dd \uc704\ud5d8\uc5d0 \ub300\ud574 \uacf5\uc2dc\ub294 \ubb34\uc5c7\uc744 \ub9d0\ud558\ub098?] PASSED [100%]
+4 passed, 4 warnings in 74.72s (0:01:14)
+Claude 호출: 검색어 변환 3 + 답 생성 3 = 6회 (다시 한 호출 0, 앱 로그의 저장 3건·실패 0건에서 셈, D-43 한도 10)
