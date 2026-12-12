@@ -272,7 +272,8 @@ sequenceDiagram
 
 - 오라클은 SRS의 T-xx를 그대로 `tests/oracle/`에 둔다(파일 머리에 요구 ID와 기준 출처). Hook이 보호하므로 구현에 맞춰 고칠 수 없다.
 - 결정론적 부분(FR-02·03·05·07·08, Verifier)은 단위·통합 시험. 생성 부분(FR-04·06)은 데모 스냅샷과 실제 모드 표본에 성질 오라클.
-- 화면 시험은 Playwright(`webapp-testing` 스킬)로 Windows Chrome에서. README 화면 캡처도 같은 도구로.
+- 화면 시험은 Playwright(`webapp-testing` 스킬)로 Windows Chrome에서 (NFR-06). README 화면 캡처도 같은 도구로.
+- README만 보고 새 폴더에 clone해 설치·실행하는 시험은 push 승인 뒤 Agent가, M2 전에 사람이 한 번 더 한다 (NFR-08). NFR-04는 제외된 요구라 설계 요소가 없다.
 - M1 끝과 M2 끝에 `docs/evidence/`에 증빙, `docs/inspection/`에 Inspection 원문.
 
 ## 9. 사람이 정한 설계 선택 (Agent 추천 → 사람 승인, D-37)
@@ -300,3 +301,4 @@ sequenceDiagram
 - 2026-12-13: I-02 1회차 Claude 지적 반영(D-39): 데모 녹화·재생(F-1), 검사기(F-2), 인용 → 구간(F-4), SEC 실패(F-6), Claude 실패·대체 모델(F-7), 근거 0건과 5.1 시퀀스(F-8), 실행 기록·다중도(F-10), 입력 검사(F-14)
 - 2026-12-13: I-02 3회차 반영: 4절 AnswerService 행에 영어 검색어 변환 호출과 그 실패 규칙, 4번의 "문장 앞 표시"를 "각 주장 앞의 유형 표시"로
 - 2026-12-13: I-02 3회차 처리(D-41): 변환이 끝내 실패하면 검색·답 생성을 하지 않음, 공백뿐인 첫 글은 주장이 아님
+- 2026-12-13: C-01 완료 확인 중 8절에 NFR-06·NFR-08의 ID를 적고 NFR-04(제외)를 밝힘 (설계 내용은 그대로)
