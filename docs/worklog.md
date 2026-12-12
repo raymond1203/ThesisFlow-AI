@@ -27,3 +27,4 @@ Agent는 사람의 기여를 지어내거나 부풀리지 않는다. 사람이 �
 | 2026-12-12 | 실습 과제 1·2 관련 별도 첨부물을 'PDF 안의 설명 + `docs/milestones/` 문서'로 정함 | D-30, C-02 |
 | 2026-12-12 | 공개 GitHub 저장소 `raymond1203/ThesisFlow-AI`를 만들고 주소를 Agent에게 줌 (아직 비어 있음, push 전) | D-06, C-02 |
 | 2026-12-12 | Agent의 noreply 이메일 제안을 받지 않고, 커밋 이메일을 그대로 둔 채 첫 push를 승인함 | D-31 |
+| 2026-12-12 | Claude Code 대화 원본(S-02·S-03)을 로컬 `private/transcripts/`에 보관하는 것을 승인함 | C-03 |
