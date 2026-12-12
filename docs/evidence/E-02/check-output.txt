@@ -1,0 +1,72 @@
+$ git rev-parse --short HEAD -> 077a86f
+$ git status --porcelain -> 0 lines
+
+[DW6] phase at HEAD
+phase = build
+D-42 row present = True
+
+[DW1] problem definition
+problem-definition first v1.0 mention: v1.0 (2026-12-12 사람 확정, D-34). v0.1에서 I-01 지적과 D-32·D-33을 반영
+D-34 decider/status: 사람 | — | 유효
+
+[DW2] harness H-01~H-07
+harness-design 13 heading: ## 13. 토론했던 것 (H-01은 D-16, H-02~H-07은 D-37로 모두 결정됨)
+
+[DW3] SRS: every requirement has an oracle
+FR-01: oracle lines = 2
+FR-02: oracle lines = 4
+FR-03: oracle lines = 3
+FR-04: oracle lines = 6
+FR-05: oracle lines = 4
+FR-06: oracle lines = 2
+FR-07: oracle lines = 4
+FR-08: oracle lines = 3
+FR-09: oracle lines = 4
+FR-10: oracle lines = 2
+FR-11: oracle lines = 2
+NFR-01: oracle cell length = 61
+NFR-02: oracle cell length = 103
+NFR-03: oracle cell length = 69
+NFR-04: oracle cell length = 1
+NFR-05: oracle cell length = 44
+NFR-06: oracle cell length = 51
+NFR-07: oracle cell length = 73
+NFR-08: oracle cell length = 98
+NFR-09: oracle cell length = 59
+IF-01: oracle cell length = 63
+IF-02: oracle cell length = 41
+IF-03: oracle cell length = 202
+IF-04: oracle cell length = 11
+IF-05: oracle cell length = 29
+SRS 5 v0 rows = 20, rows without 유지/수정/제외/신규 = 0
+
+[DW4] design traces requirement IDs
+requirement IDs in design.md: 25/25; missing = []
+  ## 1. 유스케이스 (v0 UC01–UC05를 이번 범위로 고침)
+  ## 2. 클래스 모델 (v0 분석 클래스 기준)
+  ## 3. 상태 모델: 보고서 (v0 그대로, FR-07·FR-08)
+  ## 4. 아키텍처 (v0의 MVC·3계층을 로컬 웹 앱으로)
+  ## 5. 시퀀스
+  ## 6. 데이터 설계
+  ## 7. 인터페이스
+  ## 8. 시험 설계
+  ## 9. 사람이 정한 설계 선택 (Agent 추천 → 사람 승인, D-37)
+  ## 변경 이력
+
+[DW5] inspection reports and responses
+docs/inspection/I-02-R1-claude.md: 판정: 수정 요청 (지적 15건)
+docs/inspection/I-02-R1-codex.md: 판정: 수정 요청 (지적 2건)
+docs/inspection/I-02-R1-response.md: exists = True
+docs/inspection/I-02-R2-claude.md: 판정: 수정 요청 (지적 5건)
+docs/inspection/I-02-R2-codex.md: 판정: 수정 요청 (지적 3건)
+docs/inspection/I-02-R2-response.md: exists = True
+docs/inspection/I-02-R3-claude.md: 판정: 수정 요청 (지적 2건)
+docs/inspection/I-02-R3-codex.md: 판정: 수정 요청 (지적 1건)
+docs/inspection/I-02-R3-response.md: exists = True
+
+[checks]
+$ py -3 -m unittest discover -s .claude/hooks/tests -> exit 0; Ran 32 tests in 8.083s / OK
+$ py -3 .claude/hooks/harness.py scan-tree -> exit 0; [harness] 저장소 검사 통과
+$ gitleaks git --no-banner -> exit 0; 1:41AM INF 27 commits scanned. / 1:41AM INF scanned ~9579976 bytes (9.58 MB) in 474ms / 1:41AM INF no leaks found
+$ git log --format=%B | AI author markers -> 0
+$ git ls-files app frontend src tests -> 0 files

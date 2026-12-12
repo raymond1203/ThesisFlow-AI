@@ -1,5 +1,5 @@
 # C-01 기획~명세·설계 확정
-status: 열림
+status: 완료
 opened: 2026-12-12
 owner: Agent (초안·조사) / 사람 (결정·승인)
 approved_by: 사람 (D-07)
@@ -33,6 +33,7 @@ oracle_edit: no
 - Inspection I-02 2회차: `docs/inspection/I-02-R2-claude.md`(1회차 15건 중 14건 해결, 새 지적 낮음 5건), `I-02-R2-codex.md`(1회차 2건 해결, 새 지적 3건 가운데 2건은 Claude와 같음), 처리 `I-02-R2-response.md`. 판정 기준에 닿는 처리안은 사람 승인(D-40)
 - Inspection I-02 3회차(마지막): `docs/inspection/I-02-R3-codex.md`(2회차 3건 해결, 새 지적 낮음 1건: 이 Evidence가 늦음), `I-02-R3-claude.md`(2회차 5건 해결, 새 지적 낮음 2건), 처리 `I-02-R3-response.md`. 판정 기준에 닿는 처리안은 사람 승인(D-41). 3회차 지적은 모두 처리됨
 - 단계 전환: 사람이 `phase: build`로 바꿈 (D-42, 2026-12-13)
+- 완료 확인: E-02 (`docs/evidence/E-02-c01-close.md`, 커밋 `077a86f`). Done when 6개 모두 충족
 
 ## 변경 이력
 - 2026-12-12: 열림
@@ -41,3 +42,4 @@ oracle_edit: no
 - 2026-12-13: I-02 1회차 보고서 원문과 지적 처리 (D-39)
 - 2026-12-13: I-02 2회차 Claude·Codex 보고서 원문과 지적 처리 (D-40)
 - 2026-12-13: I-02 3회차 Codex·Claude 보고서 원문과 처리 (D-41)
+- 2026-12-13: 단계 전환(D-42) 뒤 Done when 6개를 확인하고 완료 (E-02)
