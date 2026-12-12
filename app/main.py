@@ -164,6 +164,8 @@ class App:
                 raise InputError("데모 모드에서는 고정 질문 3개 가운데서 고릅니다")
             if cutoff_kst not in fixed["cutoffs"]:
                 raise InputError("데모 모드의 기준 시각은 그 질문을 녹화한 3개 가운데서 고릅니다: " + ", ".join(fixed["cutoffs"]))
+            if question != fixed["question"]:
+                raise InputError("데모 모드에서는 고정 질문의 글을 바꿀 수 없습니다: " + fixed["question"])
             tickers = fixed["tickers"]
         companies = self.ensure_companies(tickers)
         if self.demo_mode:

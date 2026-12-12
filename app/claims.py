@@ -30,6 +30,7 @@ class Claim:
     typed: bool
     citations: list[DraftCitation] = field(default_factory=list)
     status: str | None = None
+    unassigned_citations: int = 0
 
 
 def passage_of(source: str) -> str | None:
@@ -54,12 +55,29 @@ def split_claims(blocks: list[TextBlock]) -> list[Claim]:
     for block, start in zip(blocks, starts):
         if not block.citations:
             continue
-        owner = next((c for c, (_, lo, _, hi) in zip(claims, spans) if lo <= start < hi), None)
-        if owner is None:
+        owners = written_claims(block.text, start, spans)
+        if not owners:
+            continue
+        owner = claims[owners[0]]
+        if len(owners) > 1:
+            owner.unassigned_citations += len(block.citations)
             continue
         owner.citations += [DraftCitation(cited_text=c.cited_text, source=c.source, passage_id=passage_of(c.source))
                             for c in block.citations]
     return [c for c in claims if c.text]
+
+
+def written_claims(text: str, start: int, spans: list[tuple[str | None, int, int, int]]) -> list[int]:
+    """블록 글(표시와 공백 빼고)이 들어간 주장의 번호들. 둘 이상이면 그 블록의 인용은 어느 주장 것인지 알 수 없다 (FR-04)."""
+    markers = [(m.start(), m.end()) for m in MARKER.finditer(text)]
+    owners: list[int] = []
+    for k, ch in enumerate(text):
+        if ch.isspace() or any(lo <= k < hi for lo, hi in markers):
+            continue
+        index = next(i for i, (_, lo, _, hi) in enumerate(spans) if lo <= start + k < hi)
+        if index not in owners:
+            owners.append(index)
+    return owners
 
 
 def normalize_ws(text: str) -> str:
@@ -105,12 +123,18 @@ def verify(claims: list[Claim], lookup, cutoff_utc: str, calcs: list[dict]) -> V
     report = VerifierReport()
     allowed = allowed_numbers(calcs)
     for claim in claims:
+        if claim.unassigned_citations:
+            report.removed_citations += claim.unassigned_citations
+            report.notes.append(f"주장 {claim.seq}: 주장 여러 개에 걸친 글의 인용 {claim.unassigned_citations}개를 어느 주장에도 붙이지 않음")
         kept = []
         for cit in claim.citations:
             passage = lookup(cit.passage_id) if cit.passage_id else None
             if passage is None:
                 report.removed_citations += 1
                 report.notes.append(f"주장 {claim.seq}: 저장된 구간을 가리키지 않는 인용을 지움")
+            elif not normalize_ws(cit.cited_text):
+                report.removed_citations += 1
+                report.notes.append(f"주장 {claim.seq}: 인용 문장이 빈 인용을 지움")
             elif normalize_ws(cit.cited_text) not in normalize_ws(passage["text"]):
                 report.removed_citations += 1
                 report.notes.append(f"주장 {claim.seq}: 원문 구간에 그대로 없는 인용을 지움")

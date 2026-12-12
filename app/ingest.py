@@ -18,6 +18,10 @@ DEMO_TICKERS = ("NVDA", "AMD")
 TICKERS_TTL = 3600.0
 
 
+ARCHIVED = "보관됨"
+ARCHIVED_REASON = "다시 등록할 때 수집 범위에서 빠졌지만 이전 분석이 인용해 남김 (검색에서 뺌)"
+
+
 class RegisterError(Exception):
     def __init__(self, kind: str, message: str) -> None:
         super().__init__(message)
@@ -225,12 +229,19 @@ class IngestService:
     def _store(self, data: CompanyData) -> None:
         acceptance = {f["accessionNumber"]: sec_acceptance_to_utc(f.get("acceptanceDateTime") or "") for f in data.filings}
         now = utc_iso(epoch_to_utc(self.clock.now()))
+        targeted = {d.accession for d in data.docs}
         with self.db.tx() as c:
             old = [r[0] for r in c.execute("SELECT accession FROM documents WHERE cik=?", (data.cik,)).fetchall()]
+            cited = {r[0] for r in c.execute("SELECT DISTINCT accession FROM citations").fetchall()}
+            archived = [acc for acc in old if acc in cited and acc not in targeted]
             for acc in old:
                 c.execute("DELETE FROM passages_fts WHERE passage_id IN (SELECT passage_id FROM passages WHERE accession=?)", (acc,))
-                c.execute("DELETE FROM passages WHERE accession=?", (acc,))
-            for table in ("documents", "facts", "filings", "companies"):
+                if acc not in archived:
+                    c.execute("DELETE FROM passages WHERE accession=?", (acc,))
+                    c.execute("DELETE FROM documents WHERE accession=?", (acc,))
+            c.executemany("UPDATE documents SET status=?, fail_reason=? WHERE accession=?",
+                          [(ARCHIVED, ARCHIVED_REASON, acc) for acc in archived])
+            for table in ("facts", "filings", "companies"):
                 c.execute(f"DELETE FROM {table} WHERE cik=?", (data.cik,))
             c.execute("DELETE FROM companies WHERE ticker=?", (data.ticker,))
             c.execute("INSERT INTO companies (cik, ticker, name, registered_at) VALUES (?,?,?,?)",

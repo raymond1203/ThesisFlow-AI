@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import threading
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -48,24 +49,29 @@ class SecClient:
         self._clock = clock
         self._log_path = log_path
         self._last: float | None = None
+        self._slot_lock = threading.Lock()
         log_path.parent.mkdir(parents=True, exist_ok=True)
 
-    def _throttle(self) -> None:
-        if self._last is not None:
-            wait = self._last + MIN_INTERVAL - self._clock.now()
-            if wait > 0:
-                self._clock.sleep(wait)
-        self._last = self._clock.now()
+    def _throttle(self) -> float:
+        """보낼 시각을 잠금 안에서 예약한다. 동시에 부른 요청도 MIN_INTERVAL씩 떨어져 나간다 (IF-02)."""
+        with self._slot_lock:
+            now = self._clock.now()
+            slot = now if self._last is None else max(now, self._last + MIN_INTERVAL)
+            self._last = slot
+        wait = slot - self._clock.now()
+        if wait > 0:
+            self._clock.sleep(wait)
+        return slot
 
-    def _log(self, url: str, status, attempt: int) -> None:
-        record = {"at": epoch_to_utc(self._clock.now()).isoformat().replace("+00:00", "Z"),
+    def _log(self, url: str, status, attempt: int, sent: float) -> None:
+        record = {"at": epoch_to_utc(sent).isoformat().replace("+00:00", "Z"),
                   "path": urlparse(url).path, "status": status, "attempt": attempt}
         with self._log_path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(record) + "\n")
 
     def get(self, url: str) -> httpx.Response:
         for attempt in range(len(RETRY_WAITS) + 1):
-            self._throttle()
+            sent = self._throttle()
             try:
                 response = self._http.get(url)
                 status = response.status_code
@@ -73,7 +79,7 @@ class SecClient:
                 response, status = None, "timeout"
             except httpx.TransportError:
                 response, status = None, "connection"
-            self._log(url, status, attempt)
+            self._log(url, status, attempt, sent)
             if status == 200:
                 return response
             if attempt < len(RETRY_WAITS) and (retryable(status) or status == "connection"):
