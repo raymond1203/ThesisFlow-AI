@@ -40,3 +40,4 @@ private/
 data/*.db
 data/*.db-*
 data/logs/
+data/demo-recording-session.json
