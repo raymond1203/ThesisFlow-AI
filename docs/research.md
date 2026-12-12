@@ -119,11 +119,12 @@
 확인 방법: M1 타당성 평가(`docs/milestones/M1-feasibility.md`)가 근거 없음으로 지적한 (a)(b)(c)를 실제 요청으로 확인. User-Agent는 R-06과 같이 연락처 없이 프로젝트 이름만.
 
 **확인된 사실**
-- `www.sec.gov` 쪽 요청 두 건이 모두 HTTP 403이었다: 티커 목록 `https://www.sec.gov/files/company_tickers.json`, 공시 원문 `https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm`. 응답 쪽 제목은 "Request Rate Threshold Exceeded". 같은 시각 `data.sec.gov`의 `submissions` 세 건은 HTTP 200. R-02에서 지웠던 "선언하지 않으면 403" 문장은, 적어도 `www.sec.gov`에 대해서는 실제 동작과 맞다.
+- `www.sec.gov` 쪽 요청 두 건이 모두 HTTP 403이었다: 티커 목록 `https://www.sec.gov/files/company_tickers.json`, 공시 원문 `https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm`. 응답 쪽 제목은 "Request Rate Threshold Exceeded". 같은 시각 `data.sec.gov`의 `submissions` 세 건은 HTTP 200.
 - 한 기업(CIK 0001045810)의 최신 10-K 원문(`primaryDocument`)은 `submissions`의 `size` 기준 11,461,765바이트다.
 - `submissions`에는 정정본이 원본을 가리키는 필드가 없다. 표본 1건(CIK 0000002488): 10-K/A `0000002488-26-000021`과 원본 10-K `0000002488-26-000018`의 `reportDate`가 같다(2025-12-27). 다른 두 기업(CIK 0000050863, 0000804328)의 `recent`에는 정정본이 없었다.
 
 **Agent 해석**
+- 403의 원인은 확인하지 않았다. 응답 제목이 속도 제한이라, 연락처가 없어서인지 다른 이유인지 이 두 요청만으로는 가를 수 없다. R-02에서 지웠던 "선언하지 않으면 403" 문장과 어긋나지 않는 관찰이지만 그 문장을 확인한 것은 아니다. 연락처가 든 User-Agent로 같은 주소를 다시 요청해 보는 것을 구현 첫 확인 목록에 둔다(사람이 `.env`를 채운 뒤). (I-02 F-5로 사실 칸에서 옮김)
 - 실제 모드의 SEC 수집(원문, 티커 목록)은 연락처가 든 User-Agent가 있어야 한다. 연락처는 사람이 `.env`의 `SEC_USER_AGENT`에 넣고, 없으면 실제 모드의 수집을 시작하지 않고 이유를 보인다. Agent는 사람의 연락처를 지어 넣지 않는다.
 - 데모 스냅샷의 공시 원문 수집도 같은 조건이라, 사람이 `SEC_USER_AGENT`를 넣은 뒤에 할 수 있다.
 - 정정본은 "같은 기업, 같은 양식(`/A`를 뗀 것), 같은 `reportDate`이고 정정본보다 먼저 접수된 원본"으로 연결한다. 표본이 1건이라 일반화는 확인되지 않았다.
@@ -140,7 +141,11 @@
 - 문서 인용 기능은 구조화된 출력(`output_config.format`)과 함께 쓸 수 없다(400).
 - 2026-10-21 API 버전부터, 사용자 메시지 안의 텍스트 블록에 비어 있지 않은 `citations`를 넣으면 400이다(Claude의 이전 답을 다시 보낼 때 주의).
 - 현행 기본 모델 `claude-opus-5-5`(입력 100만 토큰당 $4, 출력 $20), `claude-sonnet-5-5`($2, $10). Opus 5.5는 생각 끄기가 안 되고 강도(`effort`) 기본값이 `medium`. 강제 도구 선택(`tool_choice` `any`/`tool`)은 400이라 `auto`와 지시로 유도한다.
+- 거절은 HTTP 200에 `stop_reason`이 `refusal`이고 `stop_details`(분류 `category`, 설명 `explanation`)가 붙는다. 서버 측 대체 모델은 베타 `server-side-fallback-2026-07-01`과 요청의 `fallbacks`(모델 목록 또는 `"default"`)로 켜며, `claude-opus-5-5` 코드에 기본으로 넣으라고 적혀 있다. (I-02 F-7로 더함)
+- `search_result`에서 온 인용에 대해 참고 자료가 보여 주는 필드는 `cited_text`와 `source`뿐이다. 구간 안 위치를 알려 주는 필드는 참고 자료에서 찾지 못했다. (I-02 F-4로 더함)
 
 **Agent 해석**
 - 설계 4절의 "주장 유형은 문장 앞 표시로 받는다"는 위 두 번째 사실 때문에 맞다.
 - `cited_text`가 원문과 글자 그대로 같은지(공백·줄바꿈 포함)는 아직 확인하지 않았다. 사람의 Key로 받은 첫 실제 응답으로 확인한다. T-04c의 비교 규칙(Q-16)으로 판정할 수 없는 차이가 나오면 규칙을 고치지 않고 사람에게 다시 묻는다.
+- 이 절의 사실은 공식 문서가 아니라 참고 자료에서 왔다. 인용 필드, 구조화된 출력과의 충돌, 강제 도구 선택 불가, 대체 모델 설정은 첫 실제 응답으로 확인하기 전까지 가정으로 다룬다(설계 7.2절, H-12).
+- 구간 위치 필드를 기대하지 않고, `search_result`의 `source`를 구간마다 다르게 주어(원문 링크 + `#p=<passageId>`) 인용이 어느 구간에서 왔는지 정한다(설계 4절).

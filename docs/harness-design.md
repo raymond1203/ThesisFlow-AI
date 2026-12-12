@@ -177,7 +177,7 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 - `harness.py` 오라클 테스트 32개: `.claude/hooks/tests/test_harness.py` (기대 결정은 5절 표에서 나옴)
 - 실제 Claude Code에서 Hook이 걸리는지 확인: `docs/evidence/E-01-harness-check.md` (확인하지 않은 것 포함)
 
-## 13. 토론할 것 (미결)
+## 13. 토론했던 것 (H-01은 D-16, H-02~H-07은 D-37로 모두 결정됨)
 
 | ID | 질문 | Agent 추천 |
 |---|---|---|
