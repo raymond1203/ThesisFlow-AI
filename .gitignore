@@ -35,3 +35,8 @@ _install-applied-*/
 
 # local-only context (과제 정보·학번·이관 문서·수업 자료)
 private/
+
+# app runtime data (DB, logs)
+data/*.db
+data/*.db-*
+data/logs/

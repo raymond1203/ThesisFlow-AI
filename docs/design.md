@@ -256,6 +256,10 @@ sequenceDiagram
 | `GET /api/companies/{cik}/documents` | 공시 목록과 상태(등록 실패 사유 포함) | FR-02 |
 | `POST /api/analyses` | 질문·가설 → 주장·인용·계산 기록 | FR-03~FR-06 |
 | `GET /api/passages/{id}` | 원문 구간, 문서 제목·공개 시각·링크 | FR-04 |
+| `GET /api/companies` | 등록된 기업 목록 | FR-02, FR-10 |
+| `GET /api/search?q=&tickers=&cutoff=` | 기준 시각 이전 구간 검색(영어 검색어), 검색한 문서 수 | FR-03, NFR-01 |
+| `GET /api/analyses`, `GET /api/analyses/{id}` | 저장된 분석(답·모델 이름) 목록과 한 건. 실패한 분석은 저장하지 않음 | FR-04, NFR-07, IF-03 |
+| `GET /api/calcs/{id}` | 저장된 계산 기록 한 건 | FR-05, NFR-07 |
 | `POST /api/comparisons` | 지표 비교 → 계산 기록 | FR-05 |
 | `POST /api/reports`, `PATCH /api/reports/{id}` | 보고서 작성·수정(새 버전, 승인 해제) | FR-07, FR-08 |
 | `POST /api/reports/{id}/review-request`, `/approve`, `/reject` | 상태 전이 | FR-07 |
@@ -268,9 +272,23 @@ sequenceDiagram
 | Claude API | Python SDK `anthropic`. 사용자 메시지에 `search_result` 블록들과 질문. 응답 텍스트 블록의 `citations`(`search_result_location`: `cited_text`, `source`)를 읽음(R-08). 거절(`stop_reason: refusal`)·시간 초과·형식 오류(글 없음, `max_tokens`로 잘림)는 영어 검색어 변환 호출까지 모두 1회 다시 요청한 뒤 실패 처리(답 저장 안 함, `job_failures`에 기록). 서버 측 대체 모델 `fallbacks: "default"`(베타 `server-side-fallback-2026-07-01`)를 켬: R-08의 참고 자료에만 있어 첫 실제 호출에서 쓸 수 없으면 끄고 위 규칙만 씀. 저장하는 모델 이름은 실제로 답한 `response.model`. Key는 `.env`의 `ANTHROPIC_API_KEY` | IF-03, NFR-07, NFR-09 |
 | 설정 (`.env`, 커밋 안 함, 사람이 채움) | `ANTHROPIC_API_KEY`, `SEC_USER_AGENT`(둘 다 있어야 실제 모드, Q-20), `THESISFLOW_MODEL` | NFR-09 |
 
+### 7.3 화면 요소 약속 (화면 시험이 찾는 이름, C-04)
+| 요소 | 뜻 | 요구 |
+|---|---|---|
+| `#mode-banner` | 동작 방식. 데모 모드면 "데모 모드"와 빠진 설정 이름 | FR-09 |
+| `#tickers`, `#question`, `#cutoff` | 종목(쉼표로 여럿), 질문, 기준 시각(KST `YYYY-MM-DD HH:MM`). 실제 모드 입력 | IF-01 |
+| `#demo-question`, `#cutoff-select` | 데모 고정 질문과 그 질문의 녹화 기준 시각 3개 | FR-09 |
+| `#run`, `#form-error` | 분석 실행, 입력 오류(빠진 항목 이름, 형식 오류, 미래 시각)와 실행 실패 표시 | IF-01, IF-03 |
+| `.claim`, `.citation` | 주장 카드와 그 인용 단추 | FR-04 |
+| `#passage-panel` (`.passage-text`, `.passage-title`, `.passage-time`, `a.passage-link`) | 인용을 누르면 열리는 원문 구간, 문서 제목, 공개 시각(KST), 원문 링크 | FR-04 T-04f |
+| `#compare`, `#calc-table` | 수치 비교 실행과 계산 기록 표 | FR-05 |
+
 ## 8. 시험 설계
 
 - 오라클은 SRS의 T-xx를 그대로 `tests/oracle/`에 둔다(파일 머리에 요구 ID와 기준 출처). Hook이 보호하므로 구현에 맞춰 고칠 수 없다.
+- `tests/oracle/`에는 판정 규칙(`judge.py`)·오라클 시험·고정 자료(`fixtures/`)만 둔다. 가짜 SEC·가짜 Claude·가짜 시계·네트워크 차단 같은 측정 도구는 `tests/support/`에 둔다 (기대 결과를 담지 않음, C-04).
+- 실제 모드 시험(`tests/oracle/test_real_mode.py`)은 `THESISFLOW_REAL_TESTS=1`일 때만 돌고, Claude 호출이 D-43의 10회에 닿으면 호출하지 않고 실패한다.
+- M1의 "최신 10-Q 2건"은 원본 양식(`10-K`, `10-Q`)만 센다. 정정본은 T-02c와 함께 M2 (H-15).
 - 결정론적 부분(FR-02·03·05·07·08, Verifier)은 단위·통합 시험. 생성 부분(FR-04·06)은 데모 스냅샷과 실제 모드 표본에 성질 오라클.
 - 화면 시험은 Playwright(`webapp-testing` 스킬)로 Windows Chrome에서 (NFR-06). README 화면 캡처도 같은 도구로.
 - README만 보고 새 폴더에 clone해 설치·실행하는 시험은 push 승인 뒤 Agent가, M2 전에 사람이 한 번 더 한다 (NFR-08). NFR-04는 제외된 요구라 설계 요소가 없다.
@@ -302,3 +320,4 @@ sequenceDiagram
 - 2026-12-13: I-02 3회차 반영: 4절 AnswerService 행에 영어 검색어 변환 호출과 그 실패 규칙, 4번의 "문장 앞 표시"를 "각 주장 앞의 유형 표시"로
 - 2026-12-13: I-02 3회차 처리(D-41): 변환이 끝내 실패하면 검색·답 생성을 하지 않음, 공백뿐인 첫 글은 주장이 아님
 - 2026-12-13: C-01 완료 확인 중 8절에 NFR-06·NFR-08의 ID를 적고 NFR-04(제외)를 밝힘 (설계 내용은 그대로)
+- 2026-12-13: 7.1에 조회용 경로 4개, 7.3 화면 요소 약속, 8절에 시험 폴더 나눔·실제 모드 시험·M1 수집 양식 (C-04, Agent)
