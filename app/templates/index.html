@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThesisFlow AI</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-mode="{{ mode }}">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">ThesisFlow</span>
+      <span class="brand-sub">SEC 공시 근거 리서치</span>
+    </div>
+    {% if mode == "demo" %}
+    <div id="mode-banner" class="mode mode-demo" role="status">
+      <strong>데모 모드</strong>
+      <span>빠진 설정: {{ missing | join(", ") }}. 저장소에 든 NVDA·AMD 공시 스냅샷과 녹화한 답으로 동작하며 외부로 요청하지 않습니다.{% if "SEC_USER_AGENT" in missing %} SEC_USER_AGENT는 연락처 이메일이 든 값이어야 합니다 (예: 이름 이메일주소).{% endif %}</span>
+    </div>
+    {% else %}
+    <div id="mode-banner" class="mode mode-real" role="status">
+      <strong>실제 모드</strong>
+      <span>SEC EDGAR와 Claude({{ model }})에 요청합니다.</span>
+    </div>
+    {% endif %}
+  </header>
+
+  <main class="layout">
+    <section class="work" aria-label="질문과 답">
+      <form id="ask" class="ask" novalidate>
+        {% if mode == "demo" %}
+        <label class="field field-wide">
+          <span class="field-label">고정 질문</span>
+          <select id="demo-question"></select>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">종목</span>
+            <output id="demo-tickers" class="readonly"></output>
+          </label>
+          <label class="field">
+            <span class="field-label">분석 기준 시각 (KST, 녹화한 3개)</span>
+            <select id="cutoff-select"></select>
+          </label>
+        </div>
+        {% else %}
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">종목 (쉼표로 여럿)</span>
+            <input id="tickers" autocomplete="off" placeholder="예: KO 또는 NVDA, AMD">
+          </label>
+          <label class="field">
+            <span class="field-label">분석 기준 시각 (KST)</span>
+            <input id="cutoff" autocomplete="off" placeholder="YYYY-MM-DD HH:MM">
+          </label>
+        </div>
+        <label class="field field-wide">
+          <span class="field-label">질문</span>
+          <textarea id="question" rows="2" placeholder="예: 최근 환율 변동이 매출에 어떤 영향을 줬다고 공시에 적혀 있나?"></textarea>
+        </label>
+        {% endif %}
+        <div class="actions">
+          <button id="run" type="submit" class="primary">근거 찾고 답하기</button>
+          <button id="compare" type="button">수치 비교</button>
+          <span id="busy" class="busy" hidden>처리 중…</span>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </form>
+
+      <section id="answer" class="answer" aria-live="polite" hidden>
+        <div class="answer-head">
+          <h2 id="answer-title">답</h2>
+          <p id="answer-meta" class="meta"></p>
+        </div>
+        <p id="verifier" class="verifier"></p>
+        <ol id="claims" class="claims"></ol>
+      </section>
+
+      <section id="comparison" class="comparison" hidden>
+        <div class="answer-head">
+          <h2>수치 비교</h2>
+          <p id="comparison-meta" class="meta"></p>
+        </div>
+        <div class="table-wrap">
+          <table id="calc-table">
+            <thead>
+              <tr><th>기업</th><th>보기</th><th>지표</th><th>기간</th><th class="num">결과</th><th>상태</th><th>계산식</th><th>출처</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <details id="filings" class="filings">
+        <summary>등록된 공시</summary>
+        <div id="filings-body"></div>
+      </details>
+    </section>
+
+    <aside id="passage-panel" class="source" aria-label="원문 구간" hidden>
+      <div class="source-head">
+        <p class="passage-title"></p>
+        <button type="button" id="close-panel" class="ghost" aria-label="원문 닫기">닫기</button>
+      </div>
+      <p class="passage-time"></p>
+      <p class="passage-section"></p>
+      <blockquote class="passage-text"></blockquote>
+      <a class="passage-link" target="_blank" rel="noopener noreferrer">SEC 원문 열기</a>
+    </aside>
+    <aside id="source-empty" class="source source-empty" aria-hidden="true">
+      <p>인용을 누르면 여기에 공시 원문 구간이 열립니다. 인용된 문장은 형광펜으로 표시됩니다.</p>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

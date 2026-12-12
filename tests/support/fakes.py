@@ -77,8 +77,9 @@ def add_filing(payload: dict, *, accession: str, form: str, filingDate: str, rep
 
 
 def clone_company(payload: dict, *, cik: int, ticker: str, name: str) -> dict:
-    """다른 CIK·티커를 가진 같은 내용의 기업 (요청 간격 시험용)."""
-    other = copy.deepcopy(payload)
+    """다른 CIK·티커를 가진 같은 내용의 기업 (요청 간격 시험용). SEC처럼 문서 ID(accession)도 기업마다 다르게 한다."""
+    old_prefix = f"{payload['meta']['cik']:010d}-"
+    other = json.loads(json.dumps(payload).replace(old_prefix, f"{cik:010d}-"))
     other["meta"].update(cik=cik, ticker=ticker, name=name)
     other["submissions"].update(cik=str(cik), name=name, tickers=[ticker])
     other["companyfacts"].update(cik=cik, entityName=name)
