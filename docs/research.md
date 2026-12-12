@@ -166,3 +166,49 @@
 - `Z`를 UTC로 읽으면 접수는 미국 동부 시각 대략 05시~22시에 있고, 그 밖의 시간에는 1건뿐이다. 10-Q·10-K는 동부 시각 15~17시대(장 마감 무렵과 그 뒤)에 몰린다. 업무 시간에 받는 제출 시스템과 맞는다.
 - 동부 시각으로 읽으면 자정~새벽 3시 전에 119건이 접수되고 3~9시에는 1건뿐이라, 업무 시간과 맞지 않는다.
 - 그래서 `Z`를 UTC로 읽는 SRS 1.4·FR-03을 그대로 둔다. SEC 문서로 확인한 것은 아니다. 사람이 `.env`를 채운 뒤 EDGAR 공시 색인 화면에 보이는 접수 시각(동부 시각)과 한 건을 대조하는 것을 R-07의 403 재확인과 함께 구현 첫 확인 목록에 둔다.
+
+## R-10 M2 스택: Next.js·OpenUI·PostgreSQL 판과 OpenUI 렌더러 위험 확인 (확인일 2026-12-13)
+
+확인 방법: npm 레지스트리의 최신 판, PostgreSQL 공식 문서(현재 판 19, 12.3 "Controlling Text Search"), Docker Hub의 `postgres` 공식 이미지 태그를 조회했다. 저장소 밖 임시 폴더에 빈 Next.js 앱을 만들어 OpenUI 렌더러에 고정 프로그램 세 개를 넣고 `next build`와 `next start`로 화면을 열었다 (C-05, M2 계획 R-5). Context7 문서 조회는 월 한도 초과로 쓰지 못했다.
+
+**확인된 사실**
+- 판(npm, 2026-12-13): `next` 16.5.1, `react` 19.3.1, `@openuidev/react-lang` 1.3.0, `@openuidev/react-ui` 0.20.3, `@openuidev/react-headless` 0.20.3, `@openuidev/lang-core` 1.3.0, `@openuidev/browser-bundle` 0.2.4. 모두 MIT. `react-lang`은 peer로 `zod` ^3.25 또는 ^4를 요구한다 (설치된 것은 `zod` 4.6.7).
+- `react-headless`는 채팅 상태와 스트림 어댑터(OpenAI, Vercel AI SDK, AG-UI 등)를 담는다. `react-ui`는 그 위의 화면 구성요소다.
+- PostgreSQL 19 문서에 `websearch_to_tsquery`, `ts_rank_cd`, `ts_headline`이 있다. Docker Hub `postgres` 태그에 15·16·17 계열 alpine 이미지가 있다(조회한 12개 안).
+- 렌더러 시험 (Next.js 16.5.1, `"use client"` 페이지, 구성요소 셋 Panel·Table·Claim을 `defineComponent`·`createLibrary`로 정의):
+  1. 정상 프로그램: 표와 주장이 그려짐. `next build` 정적 생성 통과.
+  2. 없는 구성요소(`Bogus`)와 닫히지 않은 괄호: 페이지는 그대로 살아 있고, `onError`로 `{"source":"parser","code":"unknown-component",...}`가 왔다. 닫히지 않은 표는 괄호를 닫은 것으로 보고 그렸다.
+  3. 내장 함수: `@Sum([1, 2, 3])`을 넣은 프로그램은 표에 `6`을 그렸다. 프로그램 안의 식이 브라우저에서 계산된다.
+
+**Agent 해석**
+- D-48의 브라우저 번들 방식은 Next.js에서는 `@openuidev/react-lang` npm 패키지로 바꾼다. 렌더러가 Next.js 16에서 동작하는 것은 확인했다 (M2 계획 R-5의 "렌더러가 동작하는가"는 해소).
+- 3이 새 위험이다. OpenUI Lang은 사칙연산과 `@Sum`·`@Avg` 같은 내장 함수를 갖고 있어서, Claude가 쓴 프로그램이 계산 기록에 없는 수를 브라우저에서 만들 수 있다. 화면에 보이는 수가 검사기를 거치지 않으므로 T-11c(G4)를 깬다. 설계에서 막아야 한다: 수치는 구성요소가 계산 기록 ID로만 받게 하고, 서버가 프로그램 안의 식·내장 함수를 거부하거나, 화면에 내기 전에 서버가 프로그램을 해석해 값을 대조한다. 어느 쪽인지는 설계(design.md M2 절)에서 정한다.
+- 2에서 닫히지 않은 괄호를 고쳐 그리는 것은 스트리밍 중 일부만 온 프로그램을 그리려는 동작이다. 완성된 답만 보내는 설계(M2 계획 R-4 추천)에서는 해석 오류를 `onError`로 받아 생성형 UI만 빼고 주장 카드는 남기면 된다 (T-11d).
+
+## R-11 M1 검색(SQLite FTS5)과 PostgreSQL 내장 전문 검색 비교 (확인일 2026-12-13)
+
+확인 방법: 저장소 밖 임시 스크립트로, M1 시험 도구(`tests/support/fakes.py`)를 써서 시험용 기업 TST(오라클 고정 자료 3개 문서)와 데모 기업 NVDA·AMD(`demo/sec/`, 구간 1,313개)를 M1 앱에 등록해 SQLite를 만들었다. 같은 구간을 임시 PostgreSQL 컨테이너(`postgres:19-alpine`, PostgreSQL 19.0)에 넣고 `to_tsvector('english', text)` 생성 열과 GIN 색인을 만들었다. M1 검색(`app/search.py`, BM25, 기업마다 상위 6개)과 PostgreSQL 검색(`websearch_to_tsquery('english', 단어 or 단어 ...)`, 같은 불용어·기준 시각·상태 조건, 상위 6개)의 결과를 질의마다 비교했다. 질의는 오라클 시험이 쓰는 셋("quarter", "second quarter record", "revenue")과 데모 질문 3개의 검색어다. 이 PC의 5432번대 포트 하나는 다른 프로젝트의 컨테이너가 쓰고 있어 다른 포트를 썼다.
+
+**확인된 사실**
+- 오라클 고정 자료(TST): 네 질의 모두 두 검색이 찾은 구간 집합이 같다(2~3개 전부). "quarter"는 1위 순서만 다르다. 오라클 시험은 찾은 문서 집합을 본다.
+- 데모 자료: PostgreSQL이 질의에 맞는다고 본 구간은 기업마다 369~503개다. 상위 6개가 M1과 겹친 수(데모 질의 4개 × 기업, 24칸 중)는 순위 함수에 따라 다르다: `ts_rank_cd` 6, `ts_rank_cd(…,1)` 8, `ts_rank_cd(…,2)` 5, `ts_rank` 16, `ts_rank(…,1)` 14, `ts_rank(…,2)` 7, `ts_rank(…,8)` 7.
+
+**Agent 해석**
+- M1 오라클은 찾은 집합이 같아서 저장소를 바꿔도 깨지지 않을 것으로 본다. 구현 뒤 시험 전체로 확인한다 (M2-K3).
+- 실제 공시에서는 순위가 M1과 다르다. PostgreSQL 순위 함수에는 BM25의 역문서 빈도(드문 단어에 더 큰 무게)가 없기 때문으로 본다. M1과 가장 가까운 것은 기본 `ts_rank`(16/24)라서 순위는 `ts_rank`로 한다 (D-61). 어느 쪽이 더 좋은 근거를 찾는지는 재지 않았다. 데모 답은 D-51 때문에 어차피 다시 녹화한다.
+- 공시 구간 검색 정확도를 M1과 같게 하려면 PostgreSQL로 후보를 거른 뒤 앱이 BM25로 다시 순위를 매기는 방법이 있다. 이번 반복에서는 하지 않는다.
+- 합격선 확인 (M2 타당성 평가 추천 6): 데모 질문 3개 × 녹화 기준 시각 3개 × 기업, 12개 조합 모두 PostgreSQL 검색이 구간을 찾았다(조합마다 251~503개). 그래서 근거 0건 관문 때문에 데모가 깨지지 않는다. 질의는 낱말을 `or`로 이어 `websearch_to_tsquery`에 넣었다(아래 R-12의 AND 의미 때문).
+
+## R-12 PostgreSQL·Next.js 문서에서 확인한 이전 함정 (확인일 2026-12-13)
+
+M2 타당성 평가(`docs/milestones/M2-feasibility.md`)가 짚은 외부 사실을 공식 문서에서 다시 확인했다.
+
+**확인된 사실**
+- PostgreSQL 19 문서 12.3: `websearch_to_tsquery`는 따옴표 없는 글을 `&`(AND)로 이은 낱말로 바꾼다(`plainto_tsquery`처럼). OR는 낱말 `or`로 쓴다.
+- PostgreSQL 19 문서 8.1: `real`은 4바이트, 10진 6자리 정밀도다. `double precision`은 8바이트, 15자리다.
+- PostgreSQL 19 문서 부록 C: `END`는 PostgreSQL에서 예약어다.
+- nextjs.org/telemetry: Next.js는 익명 사용 통계를 모으고, 환경 변수 `NEXT_TELEMETRY_DISABLED=1`로 끌 수 있다.
+
+**Agent 해석**
+- M1 표 `facts.val`과 `calc_records.result`는 SQLite `REAL`(8바이트)이다. PostgreSQL `real`로 옮기면 600억 단위 XBRL 값의 자릿수가 바뀌므로 `double precision`으로 옮긴다. 열 이름 `end`는 다른 이름으로 바꾼다. 설계 M2 절에 이전 규칙으로 적는다.
+- 데모 모드의 외부 요청 0건(T-09b)을 지키려면 `web` 컨테이너와 빌드에 `NEXT_TELEMETRY_DISABLED=1`을 둔다.
