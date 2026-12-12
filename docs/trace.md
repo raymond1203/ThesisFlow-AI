@@ -20,7 +20,7 @@
 | FR-06 | 투자 가설의 지지·반대 근거와 추가 확인 사항 | v0 FR06 | 유지 (초안) | | T-06a, T-06b (M2) | | |
 | FR-07 | 검토자(운용역) 승인·반려 (작성자 자기 승인 불가, 미해결 핵심 오류·출처 누락이 있으면 승인 불가) | v0 FR07 | 유지 (초안) | | T-07a~d (M2) | | |
 | FR-08 | 승인된 현재 버전만 출력, 이력 기록, 수정 시 승인 해제 | v0 FR08 | 수정 (초안) | | T-08a~c (M2) | | 출력 형식은 SRS Q-10에서 정함 (v0는 PPTX·PDF) |
-| FR-09 | `ANTHROPIC_API_KEY`나 `SEC_USER_AGENT`가 없으면 데모 모드로 동작 (미국 반도체 예시) | D-11, D-13, D-38 | 신규 | `app/config.py`, `app/main.py`, `app/ingest.py`, `app/answer.py`, `scripts/build_demo.py` | T-09a~d (M1) | | 데모는 NVDA·AMD와 고정 질문 3개 (D-37). 빠진 설정 이름 표시, 답은 질문 × 기준 시각 3개로 녹화, 예시 밖 티커 안내 (D-39) |
+| FR-09 | `ANTHROPIC_API_KEY`나 `SEC_USER_AGENT`가 없으면 데모 모드로 동작 (미국 반도체 예시) | D-11, D-13, D-38 | 신규 | `app/config.py`, `app/main.py`, `app/ingest.py`, `app/answer.py`, `scripts/build_demo.py`, `demo/` (NVDA·AMD 스냅샷, 녹화 9건) | T-09a~d (M1) | | 데모는 NVDA·AMD와 고정 질문 3개 (D-37). 빠진 설정 이름 표시, 답은 질문 × 기준 시각 3개로 녹화, 예시 밖 티커 안내 (D-39) |
 | FR-10 | 실제 모드에서 SEC 공시가 있는 모든 종목을 대상으로 함 | D-13 | 신규 | `app/ingest.py` | T-10a, T-10b (M1, 사람이 `.env`를 채운 뒤 실행, D-38) | | 실제 모드는 Key와 `SEC_USER_AGENT`가 모두 있을 때 (D-38, R-07) |
 | FR-11 | Claude 답변을 글만이 아니라 화면 구성요소(표·카드·차트)로 표시 (생성형 UI) | D-24 | 신규 | | T-11a, T-11b (M2) | | 방식은 도구 호출 JSON + 서버 템플릿, OpenUI 안 씀 (D-37 H-07·H-11) |
 

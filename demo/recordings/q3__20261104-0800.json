@@ -1,0 +1,131 @@
+{
+ "question_id": "q3",
+ "question": "AMD 공시가 밝히는 공급망·생산 관련 위험은 무엇인가?",
+ "tickers": [
+  "AMD"
+ ],
+ "keywords": "supply chain manufacturing third-party foundry wafer capacity risk",
+ "cutoff_kst": "2026-11-04 08:00",
+ "cutoff_utc": "2026-11-03T23:00:00Z",
+ "model": "claude-opus-5-5",
+ "recording_started_at_utc": "2026-12-12T17:54:45Z",
+ "recorded_at_utc": "2026-12-12T17:57:08Z",
+ "passages_sent": [
+  "0000002488-26-000123-p0089",
+  "0000002488-26-000018-p0093",
+  "0000002488-26-000123-p0091",
+  "0000002488-26-000018-p0095",
+  "0000002488-26-000018-p0173",
+  "0000002488-26-000018-p0053"
+ ],
+ "blocks": [
+  {
+   "text": "[사실] AMD는 모든 제품의 실리콘 웨이퍼를 외부 파운드리에 맡기고 있습니다. ",
+   "citations": []
+  },
+  {
+   "text": "AMD utilizes third-party wafer foundries to fabricate the silicon wafers for all of its products. It relies on TSMC for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes, and primarily on GLOBALFOUNDRIES Inc. (GF) for wafers manufactured at process nodes larger than 7 nm.",
+   "citations": [
+    {
+     "cited_text": "We utilize third-party wafer foundries to fabricate the silicon wafers for all of our products. We rely on Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes, and we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm. We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programmable logic devices. We also rely on third-party manufacturers to assemble, test, mark and pack (ATMP) our products. Our third-party package assembly partners are responsible for packaging technology used to fabricate our products. It is important to have reliable relationships with all of these third-party manufacturing suppliers to ensure adequate product supply to respond to customer demand.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=0000002488-26-000123-p0089"
+    }
+   ]
+  },
+  {
+   "text": " 즉 최첨단 공정 제품은 사실상 TSMC 한 곳에 의존합니다.\n\n[사실] 후공정도 외부에 맡깁니다. AMD는 ",
+   "citations": []
+  },
+  {
+   "text": "조립·테스트·마킹·패키징(ATMP)을 제3자 제조업체에 의존하며, 패키지 조립 파트너가 제품 제조에 쓰이는 패키징 기술을 책임진다",
+   "citations": [
+    {
+     "cited_text": "We utilize third-party wafer foundries to fabricate the silicon wafers for all of our products. We rely on Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes, and we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm. We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programmable logic devices. We also rely on third-party manufacturers to assemble, test, mark and pack (ATMP) our products. Our third-party package assembly partners are responsible for packaging technology used to fabricate our products. It is important to have reliable relationships with all of these third-party manufacturing suppliers to ensure adequate product supply to respond to customer demand.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=0000002488-26-000123-p0089"
+    }
+   ]
+  },
+  {
+   "text": "고 밝혔습니다. 또한 ",
+   "citations": []
+  },
+  {
+   "text": "제품 조립과 최종 테스트는 거의 모두 중국, 말레이시아, 대만에 있는 제3자 운영 시설에서 이루어집니다.",
+   "citations": [
+    {
+     "cited_text": "Our worldwide operations are subject to political, legal and economic risks and natural disasters, which could have a material adverse effect on us.\nWe maintain operations around the world, including in the United States, Canada, Europe, Australia, Latin America and Asia. We rely on third-party wafer foundries in the United States, Europe and Asia. Nearly all product assembly and final testing of our products is performed at third-party operated manufacturing facilities, in China, Malaysia and Taiwan. Our shipping services are provided by third-party subcontractors. We also have international sales operations. International sales, as a percent of net revenue, were 67% for the year ended December 27, 2025. We expect that international sales will continue to be a significant portion of total sales in the foreseeable future.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm#p=0000002488-26-000018-p0173"
+    }
+   ]
+  },
+  {
+   "text": "\n\n[사실] 일부 공급업체와는 장기 확정 계약이 없습니다. ",
+   "citations": []
+  },
+  {
+   "text": "상당수 제조 서비스를 구매주문 기준으로 조달하기 때문에, 이 업체들은 기존 주문을 넘는 최소 수량을 공급할 의무가 없습니다.",
+   "citations": [
+    {
+     "cited_text": "We do not have long-term commitment contracts with some of our third-party manufacturing suppliers. We obtain many of these manufacturing services on a purchase order basis and these manufacturers are not required to provide us with any specified minimum quantity of product beyond the quantities in an existing purchase order. Accordingly, we depend on these suppliers to allocate to us a portion of their manufacturing capacity sufficient to meet our needs, to produce products of acceptable quality and at acceptable manufacturing yields and to deliver those products to us on a timely basis and at acceptable prices. The manufacturers we use also fabricate wafers and ATMP products for other companies, including certain of our competitors. They could choose to prioritize capacity for other customers, increase the prices that they charge us on short notice, require onerous prepayments, or reduce or eliminate deliveries to us, which could have a material adverse effect on our business. If we overestimate our customer demand or experience a decrease in customer demand, either could result in excess inventory and an increase in our production costs. We are party to a wafer supply agreement with GF where GF will provide a minimum annual capacity allocation to us and set pricing through 2026. If our actual wafer requirements are less than the number of wafers required to meet the applicable annual wafer purchase target, we could have excess inventory or higher inventory unit costs, both of which may adversely impact our gross margin and our results of operations.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=0000002488-26-000123-p0091"
+    }
+   ]
+  },
+  {
+   "text": " 공시는 이들이 ",
+   "citations": []
+  },
+  {
+   "text": "경쟁사를 포함한 다른 고객에게 생산능력을 우선 배정하거나, 단기 통보로 가격을 올리거나, 과도한 선급금을 요구하거나, AMD에 대한 납품을 줄이거나 중단할 수 있으며, 이는 사업에 중대한 악영향을 줄 수 있다",
+   "citations": [
+    {
+     "cited_text": "We do not have long-term commitment contracts with some of our third-party manufacturing suppliers. We obtain many of these manufacturing services on a purchase order basis and these manufacturers are not required to provide us with any specified minimum quantity of product beyond the quantities in an existing purchase order. Accordingly, we depend on these suppliers to allocate to us a portion of their manufacturing capacity sufficient to meet our needs, to produce products of acceptable quality and at acceptable manufacturing yields and to deliver those products to us on a timely basis and at acceptable prices. The manufacturers we use also fabricate wafers and ATMP products for other companies, including certain of our competitors. They could choose to prioritize capacity for other customers, increase the prices that they charge us on short notice, require onerous prepayments, or reduce or eliminate deliveries to us, which could have a material adverse effect on our business. If we overestimate our customer demand or experience a decrease in customer demand, either could result in excess inventory and an increase in our production costs. We are party to a wafer supply agreement with GF where GF will provide a minimum annual capacity allocation to us and set pricing through 2026. If our actual wafer requirements are less than the number of wafers required to meet the applicable annual wafer purchase target, we could have excess inventory or higher inventory unit costs, both of which may adversely impact our gross margin and our results of operations.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=0000002488-26-000123-p0091"
+    }
+   ]
+  },
+  {
+   "text": "고 경고합니다.\n\n[사실] GF와는 최소 물량 약정이 있어 반대 방향의 위험도 있습니다. AMD는 ",
+   "citations": []
+  },
+  {
+   "text": "GF가 2026년까지 최소 연간 생산능력을 배정하고 가격을 정하는 웨이퍼 공급 계약을 맺고 있습니다. 실제 웨이퍼 수요가 연간 구매 목표에 못 미치면 재고 과잉이나 재고 단가 상승이 생겨 매출총이익률과 실적에 악영향을 줄 수 있습니다.",
+   "citations": [
+    {
+     "cited_text": "We do not have long-term commitment contracts with some of our third-party manufacturing suppliers. We obtain many of these manufacturing services on a purchase order basis and these manufacturers are not required to provide us with any specified minimum quantity of product beyond the quantities in an existing purchase order. Accordingly, we depend on these suppliers to allocate to us a portion of their manufacturing capacity sufficient to meet our needs, to produce products of acceptable quality and at acceptable manufacturing yields and to deliver those products to us on a timely basis and at acceptable prices. The manufacturers we use also fabricate wafers and ATMP products for other companies, including certain of our competitors. They could choose to prioritize capacity for other customers, increase the prices that they charge us on short notice, require onerous prepayments, or reduce or eliminate deliveries to us, which could have a material adverse effect on our business. If we overestimate our customer demand or experience a decrease in customer demand, either could result in excess inventory and an increase in our production costs. We are party to a wafer supply agreement with GF where GF will provide a minimum annual capacity allocation to us and set pricing through 2026. If our actual wafer requirements are less than the number of wafers required to meet the applicable annual wafer purchase target, we could have excess inventory or higher inventory unit costs, both of which may adversely impact our gross margin and our results of operations.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=0000002488-26-000123-p0091"
+    }
+   ]
+  },
+  {
+   "text": " 아울러 ",
+   "citations": []
+  },
+  {
+   "text": "고객 수요를 과대 추정하거나 수요가 줄면 재고 과잉과 생산비 증가로 이어질 수 있다",
+   "citations": [
+    {
+     "cited_text": "We do not have long-term commitment contracts with some of our third-party manufacturing suppliers. We obtain many of these manufacturing services on a purchase order basis and these manufacturers are not required to provide us with any specified minimum quantity of product beyond the quantities in an existing purchase order. Accordingly, we depend on these suppliers to allocate to us a portion of their manufacturing capacity sufficient to meet our needs, to produce products of acceptable quality and at acceptable manufacturing yields and to deliver those products to us on a timely basis and at acceptable prices. The manufacturers we use also fabricate wafers and ATMP products for other companies, including certain of our competitors. They could choose to prioritize capacity for other customers, increase the prices that they charge us on short notice, require onerous prepayments, or reduce or eliminate deliveries to us, which could have a material adverse effect on our business. If we overestimate our customer demand or experience a decrease in customer demand, either could result in excess inventory and an increase in our production costs. We are party to a wafer supply agreement with GF where GF will provide a minimum annual capacity allocation to us and set pricing through 2026. If our actual wafer requirements are less than the number of wafers required to meet the applicable annual wafer purchase target, we could have excess inventory or higher inventory unit costs, both of which may adversely impact our gross margin and our results of operations.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=0000002488-26-000123-p0091"
+    }
+   ]
+  },
+  {
+   "text": "고 밝혔습니다.\n\n[사실] 지리적 위험도 공시돼 있습니다. ",
+   "citations": []
+  },
+  {
+   "text": "전 세계 사업은 정치·법률·경제적 위험과 자연재해에 노출되어 있어 중대한 악영향을 받을 수 있으며, 운송 서비스도 제3자 하청업체가 제공합니다.",
+   "citations": [
+    {
+     "cited_text": "Our worldwide operations are subject to political, legal and economic risks and natural disasters, which could have a material adverse effect on us.\nWe maintain operations around the world, including in the United States, Canada, Europe, Australia, Latin America and Asia. We rely on third-party wafer foundries in the United States, Europe and Asia. Nearly all product assembly and final testing of our products is performed at third-party operated manufacturing facilities, in China, Malaysia and Taiwan. Our shipping services are provided by third-party subcontractors. We also have international sales operations. International sales, as a percent of net revenue, were 67% for the year ended December 27, 2025. We expect that international sales will continue to be a significant portion of total sales in the foreseeable future.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm#p=0000002488-26-000018-p0173"
+    }
+   ]
+  },
+  {
+   "text": "\n\n[해석] 2025 회계연도 10-K와 2026년 2분기 10-Q의 공급망 위험 문구는 사실상 동일합니다. 따라서 공시상 위험 구조에는 큰 변화가 없었던 것으로 보입니다. 다만 같은 기간 매출이 FY2026 Q2에 전년 같은 분기 대비 50.1% 늘었습니다. 수요가 빠르게 늘수록 외부 파운드리의 생산능력 배정과 가격 조건이 실적에 미치는 영향은 더 커질 수 있습니다. 이는 공시가 직접 밝힌 내용이 아니라 추론입니다.\n\n[가정] GF 계약은 2026년까지 가격과 물량을 정해 두고 있습니다. 그 이후 갱신 여부나 조건이 어떻게 될지는 제공된 공시에서 확인되지 않으므로, 계약 만료 뒤 비용이나 물량 조건이 바뀔 가능성은 불확실합니다.",
+   "citations": []
+  }
+ ]
+}

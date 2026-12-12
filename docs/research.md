@@ -122,6 +122,7 @@
 - `www.sec.gov` 쪽 요청 두 건이 모두 HTTP 403이었다: 티커 목록 `https://www.sec.gov/files/company_tickers.json`, 공시 원문 `https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm`. 응답 쪽 제목은 "Request Rate Threshold Exceeded". 같은 시각 `data.sec.gov`의 `submissions` 세 건은 HTTP 200.
 - 한 기업(CIK 0001045810)의 최신 10-K 원문(`primaryDocument`)은 `submissions`의 `size` 기준 11,461,765바이트다.
 - (확인일 2026-12-13, 구현 첫 확인) 사람이 `.env`에 넣은 `SEC_USER_AGENT` 값(6자, `@` 없음. 값은 기록하지 않음)으로 보낸 요청: `data.sec.gov`의 `submissions` 1건은 HTTP 200, `www.sec.gov`의 티커 목록 2건(`Accept-Encoding` 있음·없음)은 HTTP 403. 연락처가 든 User-Agent와 비교한 요청은 아직 없다.
+- (확인일 2026-12-13) 사람이 `SEC_USER_AGENT`를 이메일 주소가 든 값으로 고친 뒤 같은 코드로 보낸 요청: `www.sec.gov` 티커 목록 1건과 공시 원문 6건(NVDA·AMD의 10-K 1건 + 10-Q 2건씩) 모두 HTTP 200, `data.sec.gov`의 `submissions`·`companyfacts` 각 2건도 200. 같은 티커 목록 주소에서 403(연락처 없는 값)과 200(연락처 든 값)을 가른 차이는 User-Agent 값뿐이었다. 그래도 SEC가 403을 준 규칙을 밝힌 것은 아니다.
 - `submissions`에는 정정본이 원본을 가리키는 필드가 없다. 표본 1건(CIK 0000002488): 10-K/A `0000002488-26-000021`과 원본 10-K `0000002488-26-000018`의 `reportDate`가 같다(2025-12-27). 다른 두 기업(CIK 0000050863, 0000804328)의 `recent`에는 정정본이 없었다.
 
 **Agent 해석**

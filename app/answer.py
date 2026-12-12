@@ -92,7 +92,7 @@ class AnswerService:
                 "betas": [FALLBACK_BETA], "fallbacks": "default"}
 
     def keywords(self, question: str) -> str:
-        params = {**self._common(), "max_tokens": 2000, "output_config": {"effort": "low"},
+        params = {**self._common(), "max_tokens": 8000, "output_config": {"effort": "low"},
                   "system": TRANSLATE_SYSTEM, "messages": [{"role": "user", "content": question}]}
         response = call_with_retry(self.llm, "translate", params, self.log)
         return " ".join(b.text for b in response.blocks).strip()

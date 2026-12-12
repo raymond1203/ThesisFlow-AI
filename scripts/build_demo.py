@@ -113,22 +113,43 @@ def plan(started_utc: datetime) -> list[dict]:
     return planned
 
 
+SESSION = ROOT / "data" / "demo-recording-session.json"
+
+
 def record() -> None:
-    started = datetime.now(timezone.utc)
+    """녹화 시작 시각을 data/에 남겨, 중간에 멈추면 같은 기준 시각으로 남은 녹화만 이어서 한다."""
+    if SESSION.exists():
+        started = parse_utc(json.loads(SESSION.read_text(encoding="utf-8"))["recording_started_at_utc"])
+        print(f"이어서 녹화: 시작 시각 {utc_iso(started)}")
+    else:
+        started = datetime.now(timezone.utc)
+        SESSION.parent.mkdir(parents=True, exist_ok=True)
+        SESSION.write_bytes(json.dumps({"recording_started_at_utc": utc_iso(started)}).encode("utf-8"))
     planned = plan(started)
+    (DEMO / "questions.json").write_bytes(json.dumps(planned, ensure_ascii=False, indent=1).encode("utf-8"))
     settings = load_settings_from_env()
     assert settings.mode == "real", f"실제 모드 설정이 없음: {settings.missing}"
     from app.llm import AnthropicLLM
 
-    llm = Budget(AnthropicLLM(settings), RECORDING_BUDGET)
+    log = make_logger(settings.data_dir / "logs" / "app.log")
+    llm = Budget(AnthropicLLM(settings, log, timeout=300.0), RECORDING_BUDGET - recorded_calls())
     settings, search, calcs, answers, companies = demo_services(llm)
     (DEMO / "recordings").mkdir(parents=True, exist_ok=True)
     for q in planned:
         for cutoff in q["cutoffs"]:
+            path = DEMO / "recordings" / recording_name(q["id"], cutoff)
+            if path.exists():
+                print(f"있음 {path.name}")
+                continue
             cutoff_utc = utc_iso(parse_cutoff_kst(cutoff))
             found = search.search(q["keywords"], q["tickers"], cutoff_utc)
             records = [r.to_dict() for r in calcs.compare([companies[t] for t in q["tickers"]], cutoff_utc)]
-            answer = answers.answer(q["question"], found.passages, records)
+            try:
+                answer = answers.answer(q["question"], found.passages, records)
+            finally:
+                add_recorded_calls(llm.used)
+                llm.limit -= llm.used
+                llm.used = 0
             data = {
                 "question_id": q["id"], "question": q["question"], "tickers": q["tickers"], "keywords": q["keywords"],
                 "cutoff_kst": cutoff, "cutoff_utc": cutoff_utc, "model": answer.model,
@@ -137,11 +158,19 @@ def record() -> None:
                 "blocks": [{"text": b.text, "citations": [{"cited_text": c.cited_text, "source": c.source}
                                                           for c in b.citations]} for b in answer.blocks],
             }
-            path = DEMO / "recordings" / recording_name(q["id"], cutoff)
             path.write_bytes(json.dumps(data, ensure_ascii=False, indent=1).encode("utf-8"))
-            print(f"녹화 {path.name}: 블록 {len(answer.blocks)}개, 모델 {answer.model}, 누적 호출 {llm.used}회")
-    (DEMO / "questions.json").write_bytes(json.dumps(planned, ensure_ascii=False, indent=1).encode("utf-8"))
-    print(f"끝. Claude 호출 {llm.used}회 / 한도 {RECORDING_BUDGET}회")
+            print(f"녹화 {path.name}: 블록 {len(answer.blocks)}개, 모델 {answer.model}, 누적 호출 {recorded_calls()}회")
+    print(f"끝. Claude 호출 누적 {recorded_calls()}회 / 한도 {RECORDING_BUDGET}회")
+
+
+def recorded_calls() -> int:
+    return json.loads(SESSION.read_text(encoding="utf-8")).get("calls", 0) if SESSION.exists() else 0
+
+
+def add_recorded_calls(n: int) -> None:
+    data = json.loads(SESSION.read_text(encoding="utf-8"))
+    data["calls"] = data.get("calls", 0) + n
+    SESSION.write_bytes(json.dumps(data).encode("utf-8"))
 
 
 if __name__ == "__main__":

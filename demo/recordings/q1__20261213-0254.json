@@ -1,0 +1,157 @@
+{
+ "question_id": "q1",
+ "question": "NVIDIA 공시는 데이터센터 매출이 늘어난 까닭으로 무엇을 드는가?",
+ "tickers": [
+  "NVDA"
+ ],
+ "keywords": "data center revenue increase demand compute networking customers growth",
+ "cutoff_kst": "2026-12-13 02:54",
+ "cutoff_utc": "2026-12-12T17:54:00Z",
+ "model": "claude-opus-5-5",
+ "recording_started_at_utc": "2026-12-12T17:54:45Z",
+ "recorded_at_utc": "2026-12-12T17:55:36Z",
+ "passages_sent": [
+  "0001045810-26-000021-p0168",
+  "0001045810-26-000021-p0181",
+  "0001045810-26-000101-p0084",
+  "0001045810-26-000101-p0064",
+  "0001045810-26-000075-p0049",
+  "0001045810-26-000075-p0062"
+ ],
+ "blocks": [
+  {
+   "text": "[사실] FY2026 10-K는 ",
+   "citations": []
+  },
+  {
+   "text": "2026 회계연도 매출 성장이 가속 컴퓨팅과 AI 솔루션용 데이터센터 컴퓨트 및 네트워킹 플랫폼에서 비롯됐다",
+   "citations": [
+    {
+     "cited_text": "Revenue growth in fiscal year 2026 was driven by data center compute and networking platforms for accelerated computing and AI solutions. Our Blackwell architectures represented the majority of our Data Center revenue.\nThe availability of data centers, energy, and capital to support the buildout of NVIDIA AI infrastructure by our customers and partners is crucial, and any shortage of these or other necessary resources could impact our future revenue and financial performance. Expanding energy capacity to meet demand is a complex, multi-year process that involves significant regulatory, technical, and construction challenges. In addition, access to capital can be particularly constrained for less-capitalized companies, which may face difficulties securing financing for large-scale infrastructure projects. These limitations could delay customer and partner deployments or reduce the scale of accelerated computing and AI adoption.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#p=0001045810-26-000021-p0168"
+    }
+   ]
+  },
+  {
+   "text": "고 설명하며, ",
+   "citations": []
+  },
+  {
+   "text": "Blackwell 아키텍처가 데이터센터 매출의 대부분을 차지했다",
+   "citations": [
+    {
+     "cited_text": "Revenue growth in fiscal year 2026 was driven by data center compute and networking platforms for accelerated computing and AI solutions. Our Blackwell architectures represented the majority of our Data Center revenue.\nThe availability of data centers, energy, and capital to support the buildout of NVIDIA AI infrastructure by our customers and partners is crucial, and any shortage of these or other necessary resources could impact our future revenue and financial performance. Expanding energy capacity to meet demand is a complex, multi-year process that involves significant regulatory, technical, and construction challenges. In addition, access to capital can be particularly constrained for less-capitalized companies, which may face difficulties securing financing for large-scale infrastructure projects. These limitations could delay customer and partner deployments or reduce the scale of accelerated computing and AI adoption.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#p=0001045810-26-000021-p0168"
+    }
+   ]
+  },
+  {
+   "text": "고 밝힙니다.\n\n[사실] 세부 동인으로는 ",
+   "citations": []
+  },
+  {
+   "text": "데이터센터 컴퓨팅 매출 증가는 Blackwell 컴퓨팅 플랫폼 수요가",
+   "citations": [
+    {
+     "cited_text": "A discussion regarding our financial condition and results of operations for fiscal year 2026 compared to fiscal year 2025 is presented below. A discussion regarding our financial condition and results of operations for fiscal year 2025 compared to fiscal year 2024 can be found under Item 7 in our Annual Report on Form 10-K for the fiscal year ended January 26, 2025, filed with the SEC on February 26, 2025, which is available free of charge on the SEC’s website at http://www.sec.gov and at our investor relations website, http://investor.nvidia.com.\nThe following table sets forth, for the periods indicated, certain items in our Consolidated Statements of Income expressed as a percentage of revenue.\nResearch and development8.6 9.9\nSales, general and administrative2.1 2.7\nTotal operating expenses10.7 12.6\nIncome before income tax65.5 64.4\nRevenue by Reportable Segments\nOperating Income by Reportable Segments\nCompute & Networking revenue – The year over year increase was driven by the major platform shifts – accelerated computing and AI. Revenue from Data Center computing grew 59% driven by demand for our Blackwell computing platform. Revenue from Data Center networking grew 142% driven by the introduction and continued ramp of NVLink compute fabric for GB200 and GB300 systems and the growth of Ethernet and InfiniBand platforms.\nGraphics revenue – The year over year increase was driven by sales of our Blackwell architecture.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#p=0001045810-26-000021-p0181"
+    }
+   ]
+  },
+  {
+   "text": " 이끌었고, ",
+   "citations": []
+  },
+  {
+   "text": "데이터센터 네트워킹 매출 증가는 GB200·GB300 시스템용 NVLink 컴퓨트 패브릭의 도입과 지속적인 확대, 그리고 Ethernet·InfiniBand 플랫폼의 성장이",
+   "citations": [
+    {
+     "cited_text": "A discussion regarding our financial condition and results of operations for fiscal year 2026 compared to fiscal year 2025 is presented below. A discussion regarding our financial condition and results of operations for fiscal year 2025 compared to fiscal year 2024 can be found under Item 7 in our Annual Report on Form 10-K for the fiscal year ended January 26, 2025, filed with the SEC on February 26, 2025, which is available free of charge on the SEC’s website at http://www.sec.gov and at our investor relations website, http://investor.nvidia.com.\nThe following table sets forth, for the periods indicated, certain items in our Consolidated Statements of Income expressed as a percentage of revenue.\nResearch and development8.6 9.9\nSales, general and administrative2.1 2.7\nTotal operating expenses10.7 12.6\nIncome before income tax65.5 64.4\nRevenue by Reportable Segments\nOperating Income by Reportable Segments\nCompute & Networking revenue – The year over year increase was driven by the major platform shifts – accelerated computing and AI. Revenue from Data Center computing grew 59% driven by demand for our Blackwell computing platform. Revenue from Data Center networking grew 142% driven by the introduction and continued ramp of NVLink compute fabric for GB200 and GB300 systems and the growth of Ethernet and InfiniBand platforms.\nGraphics revenue – The year over year increase was driven by sales of our Blackwell architecture.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#p=0001045810-26-000021-p0181"
+    }
+   ]
+  },
+  {
+   "text": " 이끌었다고 적혀 있습니다. 더 넓게는 ",
+   "citations": []
+  },
+  {
+   "text": "가속 컴퓨팅과 AI라는 주요 플랫폼 전환",
+   "citations": [
+    {
+     "cited_text": "A discussion regarding our financial condition and results of operations for fiscal year 2026 compared to fiscal year 2025 is presented below. A discussion regarding our financial condition and results of operations for fiscal year 2025 compared to fiscal year 2024 can be found under Item 7 in our Annual Report on Form 10-K for the fiscal year ended January 26, 2025, filed with the SEC on February 26, 2025, which is available free of charge on the SEC’s website at http://www.sec.gov and at our investor relations website, http://investor.nvidia.com.\nThe following table sets forth, for the periods indicated, certain items in our Consolidated Statements of Income expressed as a percentage of revenue.\nResearch and development8.6 9.9\nSales, general and administrative2.1 2.7\nTotal operating expenses10.7 12.6\nIncome before income tax65.5 64.4\nRevenue by Reportable Segments\nOperating Income by Reportable Segments\nCompute & Networking revenue – The year over year increase was driven by the major platform shifts – accelerated computing and AI. Revenue from Data Center computing grew 59% driven by demand for our Blackwell computing platform. Revenue from Data Center networking grew 142% driven by the introduction and continued ramp of NVLink compute fabric for GB200 and GB300 systems and the growth of Ethernet and InfiniBand platforms.\nGraphics revenue – The year over year increase was driven by sales of our Blackwell architecture.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#p=0001045810-26-000021-p0181"
+    }
+   ]
+  },
+  {
+   "text": "을 Compute & Networking 매출 증가의 배경으로 듭니다.\n\n[사실] FY2027 2분기 10-Q에서도 ",
+   "citations": []
+  },
+  {
+   "text": "2분기와 상반기 매출 성장은 가속 컴퓨팅과 AI 솔루션용 데이터센터 제품이 이끌었다",
+   "citations": [
+    {
+     "cited_text": "NVIDIA pioneered accelerated computing to help solve the most challenging computational problems. Since our original focus on PC graphics, we have expanded to several other large and important computationally intensive fields. Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, autonomous vehicles, robotics, and digital twin applications. NVIDIA is now a data center-scale AI infrastructure company reshaping all industries.\nOur two operating segments are “Compute & Networking” and “Graphics.” Refer to Note 13 of the Notes to Condensed Consolidated Financial Statements in Part I, Item 1 of this Quarterly Report on Form 10-Q for additional information.\nHeadquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in Delaware in April 1998.\nRecent Developments, Future Objectives and Challenges\nRevenue growth in the second quarter and the first half of fiscal year 2027 was driven by data center products for accelerated computing and AI solutions. Blackwell continued to account for the majority of our system shipments.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm#p=0001045810-26-000075-p0049"
+    }
+   ]
+  },
+  {
+   "text": "고 설명합니다. 같은 공시는 ",
+   "citations": []
+  },
+  {
+   "text": "Blackwell이 시스템 출하의 대부분을 계속 차지했다",
+   "citations": [
+    {
+     "cited_text": "NVIDIA pioneered accelerated computing to help solve the most challenging computational problems. Since our original focus on PC graphics, we have expanded to several other large and important computationally intensive fields. Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, autonomous vehicles, robotics, and digital twin applications. NVIDIA is now a data center-scale AI infrastructure company reshaping all industries.\nOur two operating segments are “Compute & Networking” and “Graphics.” Refer to Note 13 of the Notes to Condensed Consolidated Financial Statements in Part I, Item 1 of this Quarterly Report on Form 10-Q for additional information.\nHeadquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in Delaware in April 1998.\nRecent Developments, Future Objectives and Challenges\nRevenue growth in the second quarter and the first half of fiscal year 2027 was driven by data center products for accelerated computing and AI solutions. Blackwell continued to account for the majority of our system shipments.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm#p=0001045810-26-000075-p0049"
+    }
+   ]
+  },
+  {
+   "text": "고 밝힙니다.\n\n[사실] FY2027 3분기 10-Q는 ",
+   "citations": []
+  },
+  {
+   "text": "Blackwell 수요가 성장을 이끌었고, 3분기에 차세대 Rubin 시스템의 고객 대상 양산 출하를 시작했다",
+   "citations": [
+    {
+     "cited_text": "NVIDIA pioneered accelerated computing to help solve the most challenging computational problems. Since our original focus on PC graphics, we have expanded to several other large and important computationally intensive fields. Fueled by the sustained demand for exceptional 3D graphics and the scale of the gaming market, NVIDIA has leveraged its GPU architecture to create platforms for scientific computing, AI, data science, autonomous vehicles, robotics, and digital twin applications. NVIDIA is now a data center-scale AI infrastructure company reshaping all industries.\nOur two operating segments are “Compute & Networking” and “Graphics.” Refer to Note 13 of the Notes to Condensed Consolidated Financial Statements in Part I, Item 1 of this Quarterly Report on Form 10-Q for additional information.\nHeadquartered in Santa Clara, California, NVIDIA was incorporated in California in April 1993 and reincorporated in Delaware in April 1998.\nRecent Developments, Future Objectives, and Challenges\nRevenue growth in the third quarter and first nine months of fiscal year 2027 was driven by data center products for accelerated computing and AI solutions. Demand for Blackwell drove our growth, and, in our third quarter of fiscal year 2027, we commenced production shipments to customers of our next-generation Rubin systems.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm#p=0001045810-26-000101-p0064"
+    }
+   ]
+  },
+  {
+   "text": "고 밝힙니다. 또 Compute & Networking 매출 증가는 ",
+   "citations": []
+  },
+  {
+   "text": "Blackwell Ultra 인프라 수요와 차세대 Rubin 시스템 도입이",
+   "citations": [
+    {
+     "cited_text": "Compute & Networking revenue – The year-over-year increase in the third quarter and first nine months of fiscal year 2027 was driven by demand for our Blackwell Ultra infrastructure and the introduction of our next-generation Rubin systems.\nGraphics revenue – The year-over-year increase in the third quarter and first nine months of fiscal year 2027 was driven by sales of our Blackwell architecture.\nReportable segment operating income – The year-over-year increase in Compute & Networking segment operating income in the third quarter of fiscal year 2027 was driven by the growth in revenue. The year-over-year increase in Compute & Networking segment operating income in the first nine months of fiscal year 2027 was driven by the growth in revenue and the non-recurrence of a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026. The year-over-year increase in Graphics segment operating income in the third quarter and first nine months of fiscal year 2027 was driven by the growth in revenue.\nConcentration of Revenue",
+     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm#p=0001045810-26-000101-p0084"
+    }
+   ]
+  },
+  {
+   "text": " 이끌었다고 설명합니다.\n\n[사실] 공시는 성장의 전제 조건도 함께 언급합니다. ",
+   "citations": []
+  },
+  {
+   "text": "고객과 파트너의 NVIDIA AI 인프라 구축을 뒷받침할 데이터센터, 에너지, 자본의 가용성이 매우 중요하며, 이러한 자원이 부족하면 향후 매출과 재무 성과에 영향을 줄 수 있다",
+   "citations": [
+    {
+     "cited_text": "Revenue growth in fiscal year 2026 was driven by data center compute and networking platforms for accelerated computing and AI solutions. Our Blackwell architectures represented the majority of our Data Center revenue.\nThe availability of data centers, energy, and capital to support the buildout of NVIDIA AI infrastructure by our customers and partners is crucial, and any shortage of these or other necessary resources could impact our future revenue and financial performance. Expanding energy capacity to meet demand is a complex, multi-year process that involves significant regulatory, technical, and construction challenges. In addition, access to capital can be particularly constrained for less-capitalized companies, which may face difficulties securing financing for large-scale infrastructure projects. These limitations could delay customer and partner deployments or reduce the scale of accelerated computing and AI adoption.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#p=0001045810-26-000021-p0168"
+    }
+   ]
+  },
+  {
+   "text": "는 것입니다.\n\n[해석] 계산 표에서 매출 증가율은 FY2026 65.5%, FY2027 Q3 전년 같은 분기 대비 103.2%입니다. 공시가 드는 성장 동인이 Blackwell에서 Blackwell Ultra, 다시 Rubin으로 이어지는 제품 세대 전환으로 옮겨 가고 있는 흐름과 맞아 보입니다. 다만 제공된 발췌에는 제품별 매출 기여도가 나와 있지 않아, 각 세대가 성장에 얼마나 기여했는지는 확인할 수 없습니다.\n\n[가정] 공시가 에너지·자본 제약을 위험 요인으로 명시한 점을 보면, 앞으로의 데이터센터 매출 성장은 수요뿐 아니라 고객 측 인프라 구축 속도에도 좌우될 수 있습니다. 이는 공시의 위험 서술에 근거한 추정일 뿐이며, 실제 영향은 확실하지 않습니다.",
+   "citations": []
+  }
+ ]
+}

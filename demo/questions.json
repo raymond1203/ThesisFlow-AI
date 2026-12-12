@@ -1,0 +1,42 @@
+[
+ {
+  "id": "q1",
+  "tickers": [
+   "NVDA"
+  ],
+  "question": "NVIDIA 공시는 데이터센터 매출이 늘어난 까닭으로 무엇을 드는가?",
+  "keywords": "data center revenue increase demand compute networking customers growth",
+  "cutoffs": [
+   "2026-12-10 06:41",
+   "2026-12-10 06:42",
+   "2026-12-13 02:54"
+  ]
+ },
+ {
+  "id": "q2",
+  "tickers": [
+   "NVDA",
+   "AMD"
+  ],
+  "question": "NVIDIA와 AMD의 매출 성장과 영업이익률을 공시 근거로 비교하면?",
+  "keywords": "revenue growth gross margin operating income operating expenses increase",
+  "cutoffs": [
+   "2026-12-10 06:41",
+   "2026-12-10 06:42",
+   "2026-12-13 02:54"
+  ]
+ },
+ {
+  "id": "q3",
+  "tickers": [
+   "AMD"
+  ],
+  "question": "AMD 공시가 밝히는 공급망·생산 관련 위험은 무엇인가?",
+  "keywords": "supply chain manufacturing third-party foundry wafer capacity risk",
+  "cutoffs": [
+   "2026-11-04 08:00",
+   "2026-11-04 08:01",
+   "2026-12-13 02:54"
+  ]
+ }
+]
