@@ -31,7 +31,7 @@
    │      - 기준선과 마일스톤 끝 독립 검토, AGENTS.md를 읽음
    │
    └──▶ 초기 설계 Agent: Claude (Cowork 대화, 클라우드) — 끝남
-          - 자료 분석, 착수(0단계) 문서, 하네스 v0.1~0.3, 이관 문서(private/HANDOFF.md)
+          - 자료 분석, 착수(0단계) 문서, 하네스 v0.1~v0.5, 이관 문서(private/HANDOFF.md)
 
  공통: git hook(커밋·push 시점, 누가 커밋하든) → CI (push 후 같은 검사 반복)
 ```
@@ -77,7 +77,7 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 | H-R01 | `rm -rf`, 재귀 삭제 금지 | 피해 범위 제한 | PreToolUse | — | test_h01 |
 | H-R02 | `.env`·키 파일을 읽지도 쓰지도 않음 (`.env.example`만 허용) | D-02, 공개 저장소 | PreToolUse | pre-commit | test_h02, test_h10 |
 | H-R03 | `spec` 단계에서 제품 코드 금지 | D-07 | PreToolUse | pre-commit | test_h03, test_h10 |
-| H-R04 | 하네스·운영지침 파일은 Agent가 직접 수정하지 않음. 바꾸는 커밋은 D-xx 필요 | 전역·운영 규칙은 사람이 관리 | PreToolUse | commit-msg | test_h04, test_h11 |
+| H-R04 | 하네스·운영지침 파일은 Agent가 직접 수정하지 않음. 바꾸는 커밋은 D-xx 필요. **한계**: PreToolUse는 파일 도구(Write·Edit 등)만 막고, Bash로 복사·덮어쓰는 것은 막지 않는다 (I-01 F-E1, 보완 여부는 사람이 정함) | 전역·운영 규칙은 사람이 관리 | PreToolUse | commit-msg | test_h04, test_h11 |
 | H-R05 | 테스트 오라클(`tests/oracle/`)은 승인된 Contract 없이 수정 금지 | 기대 결과를 Agent가 정하지 않음 | PreToolUse | — | test_h05 |
 | H-R06 | API Key 문자열·식별 단어(학교·과목·학번)를 파일에 쓰지 않음 | 공개 저장소 조건 | PreToolUse | pre-commit | test_h06, test_h10 |
 | H-R07 | force push, `--no-verify`, `reset --hard`, hook 경로 변경 금지 | 통제 장치 우회 방지 | PreToolUse | — | test_h07 |
@@ -85,7 +85,7 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 | H-R09 | 커밋 메시지에 추적 ID 필수 | 추적성 | — | commit-msg | test_h11 |
 | H-R10 | build 단계: 코드 수정 후 테스트 자동 실행 | 지속적 테스트 | PostToolUse | pre-push | (build 단계) |
 | H-R11 | 테스트 실패 상태로 종료 불가 | Stop 관문 | Stop | pre-push | (build 단계) |
-| H-R12 | 코드가 바뀌었는데 docs 기록(Contract·Evidence·추적표)이 그대로면 종료 전에 한 번 되돌림 | 결정·증빙 기록 | Stop | — | (build 단계) |
+| H-R12 | 코드가 바뀌었는데 추적표(`docs/trace.md`)가 그대로면 (D-26) 종료 전에 한 번 되돌림 | 결정·증빙 기록 | Stop | — | (build 단계) |
 
 식별 단어 목록은 공개하면 안 되므로 `.claude/harness.local.json`(커밋 안 함)에 둔다.
 
@@ -93,11 +93,11 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 
 | 이벤트 | matcher | 하는 일 | 출력 |
 |---|---|---|---|
-| SessionStart | 전체 | 단계, 열린 Contract와 Done when, 최근 결정 5개, 커밋 안 된 변경 | 문맥으로 추가 |
-| UserPromptSubmit | 전체 | 프롬프트의 ID(D-07, C-02, FR-03 …)를 찾아 그 기록을 붙임 | additionalContext |
+| SessionStart | 전체 | 단계, AGENTS.md 절대 규칙, 이관 문서 안내, 열린 Contract와 Done when, 최근 결정 5개, 커밋 안 된 변경. 세션 시작을 로컬 지시 기록에 한 줄 남김 | 문맥으로 추가 (표준 출력) |
+| UserPromptSubmit | 전체 | 사람의 지시를 로컬 지시 기록에 남김(비밀값 가림), 프롬프트의 ID(D-07, C-02, FR-03 …)를 찾아 그 기록을 붙임 | additionalContext |
 | PreToolUse | Bash, Read, Write, Edit, MultiEdit, NotebookEdit | H-R01~R08 검사 | 위반 시 deny + 까닭 |
 | PostToolUse | Write, Edit, MultiEdit | build 단계에서 코드·테스트 파일이 바뀌면 테스트 실행 | 결과를 additionalContext로 |
-| Stop | 전체 | 코드가 바뀌었으면 테스트 → 실패면 block. 기록이 없으면 한 번 block (`stop_hook_active`면 통과해 무한 반복 방지) | decision: block + reason |
+| Stop | 전체 | 대화 원본을 `private/transcripts/`에 보관. 코드가 바뀌었으면 테스트 → 실패면 block. 추적표가 그대로면 한 번 block (`stop_hook_active`면 통과해 무한 반복 방지) | decision: block + reason |
 
 모든 Hook은 `sh .claude/hooks/py .claude/hooks/harness.py <명령>`으로 부른다. `py` 런처는 Windows Git Bash의 `py -3`, macOS·Linux의 `python3` 가운데 동작하는 것을 고른다 (이 PC의 Git Bash에서는 `python`/`python3`가 스토어 바로가기라 동작하지 않음을 확인). PreToolUse는 `onFailure: block`으로, Hook이 고장 나면 통과시키지 않고 막는다.
 
@@ -127,6 +127,7 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 | evidence | 자체 | 요구–테스트–결과–커밋을 잇는 증빙 | 완료 주장 전 |
 | inspection | 자체 | 새 세션·격리 worktree·회차 제한 검토 | 마일스톤 끝, 기준선 전 |
 | trace | 자체 | 추적표·stale 관리 | 산출물이 바뀔 때 |
+| submission-report | 자체 | 보고서 세 칸을 원천 파일에서 모아 초안 작성 (D-26) | 마감 전 |
 | diagram-design | cathrynlavery (MIT) | UML·아키텍처·시퀀스·상태 다이어그램 | 분석·설계, README, PDF |
 | frontend-design | anthropics (Apache-2.0) | 흔한 AI 느낌이 아닌 GUI | GUI 구현 |
 | webapp-testing | anthropics (Apache-2.0) | Playwright로 GUI 동작 확인·캡처 | 화면 오라클, README 이미지 |
@@ -164,17 +165,17 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 | AGENTS.md 전역/지역, 한계 | 전역(~/.claude)은 건드리지 않음. 지역은 사람과 합의해 작성, 보호 파일 |
 | Tool Calling·Hook·MCP | 6절, 9절 |
 | Sandbox·권한 | L2, Inspector 읽기 전용 |
-| Contract (Done when / Not allowed) | contract 스킬, `docs/contracts/` |
+| Contract (Done when / 해선 안 되는 것. Not allowed는 이 저장소의 표기) | contract 스킬, `docs/contracts/` |
 | Traceability, Decision, Stale, Evidence, Gate | 7절, trace·evidence 스킬, 단계 관문 |
 | Subprocess, Orchestration | `claude -p`, `codex exec` (H-01, H-02) |
 | Ledger | 마크다운 기록 체계 (H-03) |
 | Test Oracle | spec-oracle 스킬, 보호된 `tests/oracle/` |
-| Inspection | inspection 스킬 (새 세션·worktree·3회차) |
+| Inspection | inspection 스킬 (새 세션·worktree·회차 제한. 상한 3은 실습 과제 2에서 정한 값) |
 
 ## 12. 검증
 
-- `harness.py` 오라클 테스트 21개: `.claude/hooks/tests/test_harness.py` (기대 결정은 5절 표에서 나옴)
-- 실제 Claude Code에서 Hook이 걸리는지 확인: 로컬 `claude -p`로 `spec` 단계에 `app/` 파일 생성을 시켜 거절되는지 본다
+- `harness.py` 오라클 테스트 32개: `.claude/hooks/tests/test_harness.py` (기대 결정은 5절 표에서 나옴)
+- 실제 Claude Code에서 Hook이 걸리는지 확인: `docs/evidence/E-01-harness-check.md` (확인하지 않은 것 포함)
 
 ## 13. 토론할 것 (미결)
 
@@ -184,9 +185,9 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 | H-08 | 로컬 Claude Code 업데이트 | **결정 (D-20)**: 2.1.92 → 2.1.346 |
 | H-10 | 개발 하네스를 공개 저장소에 넣을까? | **결정 (D-23)**: 넣는다. 로컬 전용 파일과 라이선스 없는 OpenUI 스킬만 제외 |
 | H-09 | 커밋 작성자 표기 끄기 | `settings.json`에 `attribution.commit = ""` 추가 (v0.2). 설정이 무시되는 보고가 있어 commit-msg hook이 최종 관문 (**D-21**) |
-| H-02 | Inspector 구성 | Codex(다른 회사) 1명 + Claude 새 세션 1명, 최대 3회차, 기준선(SRS)과 각 마일스톤 끝 |
+| H-02 | Inspector 구성 | Codex(다른 회사) 1명 + Claude 새 세션 1명, 최대 3회차(실습 과제 2에서 정한 값), 기준선(SRS)과 각 마일스톤 끝 |
 | H-03 | Ledger 도구를 쓸까? | 쓰지 않고 마크다운 기록 체계로 대체. 배포받은 도구 코드를 공개 저장소에 넣는 것이 애매하고, 이 세션에는 Hook이 걸리지 않아 자동 기록이 안 됨 |
-| H-04 | 주석 정책 ("Agent 코드에 주석을 남기지 마라") 채택? | 채택. 단 공개 함수의 docstring에 요구 ID는 허용 |
+| H-04 | 주석 정책 (강의: "에이전트와 코드 작성 시 주석을 남기지 마라") 채택? | 채택. 단 공개 함수의 docstring에 요구 ID는 허용 |
 | H-05 | 강제 규칙(5절)에 더하거나 뺄 것 | — |
 | H-06 | DESIGN.md 후보 | 설계 단계에서: Stripe·Kraken·Sentry(금융·데이터 밀도), Mintlify·Notion(읽기 중심) |
 | H-07 | 생성형 UI(답변을 글이 아니라 화면 구성요소로) | 사람이 원하는 기능 (D-24). 선택지: OpenUI 라이브러리(MIT, 스킬은 로컬 전용) 또는 Claude 도구 호출 결과(JSON)를 자체 React 컴포넌트로 그리기. 출처 인용과 함께 쓸 수 있는지 설계 단계에서 확인 후 결정 |

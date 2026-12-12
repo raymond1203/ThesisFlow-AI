@@ -43,12 +43,30 @@ oracle_edit: no
 | A-10 | pre-commit 식별어 검사 + 전체 검색 | E-final |
 | A-11 | PDF 쪽수, 첫머리 4줄 | PDF |
 | A-12 | `docs/trace.md`에서 표 작성, 미구현·변경 행이 있는지 | PDF |
-| A-13 | `docs/harness-design.md` 10절, `docs/decisions.md`의 "정한 사람" | PDF |
+| A-13 | `docs/sessions.md`(Agent 세션 원장), `docs/harness-design.md` 10절, `docs/decisions.md`의 "정한 사람" (D-26, D-28) | PDF |
 | A-14 | `docs/worklog.md` → 사람이 읽고 직접 고침 | PDF |
 | A-15 | PDF에 문장 포함 (초안: 로컬 `private/assignment-final.md`). README에도 넣을지는 사람이 결정 | PDF |
-| A-16 | `docs/milestones/`(계획·M1 기준·증빙·Inspection) ↔ 최종 기능 비교표 | 문서, PDF |
+| A-16 | `docs/milestones/`(계획·M1 기준·증빙·Inspection) ↔ 최종 기능 비교표. 아래 A-16 체크리스트 | 문서, PDF |
 | A-17 | `git log --format=%B` 전체에서 `co-authored-by`, `generated with` 검색 → 0건 | E-final |
 | A-18 | `docs/evidence/E-final-*.md` | — |
+
+### A-16 체크리스트 (실습 과제 1·2의 원래 양식, I-01 F-C1)
+
+실습 과제 1에 해당하는 **계획** (`docs/milestones/`):
+- [ ] 개발하려는 Tool 소개
+- [ ] Tool 개발의 Motivation
+- [ ] LLM Agents를 이용한 Architecture Diagram 또는 Design Abstraction 이미지 1개
+- [ ] LLM Agents를 이용한 타당성 평가 결과 (수업 양식: 목적에 맞는가 / 근거가 있는가 / 만들 수 있는가 / 확인할 수 있는가)
+- [ ] 첫 마일스톤 기준 (수업 양식: 구현 범위 / 제외 범위 / 확인 기준. 원래 과제는 최종 구현 6주 가정 — 이번 일정에 맞춰 바꾼 까닭을 적음)
+
+실습 과제 2에 해당하는 **MVP 마일스톤 결과** (`docs/milestones/`):
+- [ ] 기준과 결과 (통과·실패를 가를 수 없는 기준은 고치고 고친 까닭을 한 줄로)
+- [ ] 증빙: 무엇으로, 어느 커밋, 결과, 확인하지 않은 것
+- [ ] Inspection 요약 + Inspection 결과 원문(Agent 원문 그대로, `docs/inspection/`)
+- [ ] 달라진 것
+
+최종 비교:
+- [ ] 위 계획·MVP 기준 ↔ 최종 결과 비교표 (어디까지 고도화했는가)
 
 ## Not allowed
 - 요구 항목을 지우거나 확인 없이 "충족"으로 표시하기 (못 한 것은 못 했다고 까닭과 함께 쓴다)
@@ -65,3 +83,4 @@ oracle_edit: no
 ## 변경 이력
 - 2026-12-12: 열림 (사람이 과제 원문을 다시 강조)
 - 2026-12-12: A-15·A-16 첨부물을 사람이 정함 (D-30)
+- 2026-12-12: I-01 지적 반영 — A-13 원천에 sessions.md, A-16 체크리스트 (F-C1, F-F1)

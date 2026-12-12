@@ -7,19 +7,22 @@
 ## R-01 벤치마크: LinqAlpha (확인일 2026-12-12)
 
 **확인된 사실**
-- 기관 투자자(헤지펀드, 자산운용사, 투자은행)용 AI 투자 리서치 플랫폼. 멀티 에이전트 구조로 실적발표 콜, 공시, 브로커 리포트에서 인사이트를 추출한다고 소개함.
+- 기관 투자자(헤지펀드, 자산운용사, 투자은행)용 멀티 에이전트 AI 투자 리서치 플랫폼.
+  - https://www.linqalpha.com/ (2026-12-12 재확인)
+- ~~실적발표 콜, 공시, 브로커 리포트에서 인사이트를 추출한다고 소개함.~~ **확인 안 됨** (2026-12-12 재확인: 처음 인용한 쪽이 404이고 홈페이지에도 이 문구가 없음, I-01 F-D1)
   - https://defunct.fintechfestival.sg/sponsors/linqalpha
 - 공식 홈페이지가 밝힌 모듈 5개: Market Signal Monitoring(실시간 알림 대시보드), Company Screening(재무 기준 필터링), Fundamental Analysis(AI 기반 재무 인사이트), Sentiment & Trend Tracking, Competitive Landscape Analysis(경쟁사 비교).
   - https://www.linqalpha.com/
 - 홈페이지 보안 항목: 데이터 비보존(Zero Data Retention), 전송·저장 암호화, 데이터 접근 감사 로그, 토큰 기반 API 게이트웨이, MFA.
   - https://www.linqalpha.com/
-- 재무 데이터 분석에서 수치 환각(numerical hallucination)을 다루는 것을 내세움.
+- ~~재무 데이터 분석에서 수치 환각(numerical hallucination)을 다루는 것을 내세움.~~ **확인 안 됨** (2026-12-12 재확인: 인용한 쪽이 빈 응답이고 홈페이지·Techstars 기사에도 없음, I-01 F-D1)
   - https://tracxn.com/d/companies/linqalpha/__J0YFmYO6eOoJbBjY2hr1-OblBhOvY8Fn97AhHyp_YgI
-- 2026년 7월 Series A 2,200만 달러 투자 유치. 각 기관의 투자 프레임워크를 학습하는 전문 AI 에이전트를 내세움.
+- 2026년 7월 Series A 2,200만 달러 투자 유치. 각 기관의 투자 프레임워크로 학습한("trained on their own investment framework") AI 에이전트를 내세움.
   - https://www.techstars.com/blog/startup-spotlight/linqalpha-raises-dollar22m-to-build-the-intelligence-layer-for-public-markets
 
 **Agent 해석**
-- 홈페이지에는 출처 표시·검증 기능에 대한 설명이 없음. 기획 v0가 차별점으로 잡은 "주장별 출처 연결, 분석 기준일 통제, 사람 승인"은 여전히 차별점으로 쓸 수 있음.
+- 홈페이지에는 출처 표시·검증 기능에 대한 설명이 없음.
+- 기획 v0는 LinqAlpha의 "출처가 있는 분석 결과"를 오히려 **참고할 구조**로 보았고, v0가 내세운 차별점은 국내 소형 팀의 보고서 양식·특정 업종 집중·업종별 검증 사례 축적이었다. "주장별 출처 연결, 분석 기준일 통제, 사람 승인"은 v0의 품질 대응 방식이며, 이것을 이번 회전의 차별점으로 쓰는 것은 Agent의 해석이다 (I-01 F-B1에서 바로잡음).
 - 모듈 5개 중 이번 회전에서 현실적인 것은 Fundamental Analysis(질의응답·분석 초안)와 Competitive Landscape(경쟁사 수치 비교). 시그널 모니터링·센티먼트는 실시간 데이터와 상시 운영이 필요해 후속 회전 후보.
 
 ---
@@ -31,7 +34,7 @@
   - https://sec.gov/page/edgar-application-programming-interfaces-old
   - https://www.sec.gov/search-filings/edgar-application-programming-interfaces
 - 제출 이력: `https://data.sec.gov/submissions/CIK##########.json` (CIK는 10자리, 앞자리 0 포함).
-- 공정 접근 정책: 초당 최대 10회 요청. User-Agent 헤더에 회사명·연락처 이메일을 선언해야 함. 선언하지 않으면 403으로 막힘.
+- 공정 접근 정책: 초당 최대 10회 요청. User-Agent 헤더 선언을 요청함("Please declare your user agent", 예시는 회사명·연락처 이메일). ~~선언하지 않으면 403으로 막힘~~ → 공식 쪽에 없는 내용 (2026-12-12 재확인, I-01 F-D1). 실제 동작은 1단계에서 응답으로 확인.
   - https://www.sec.gov/edgar/searchedgar/accessing-edgar-data.htm
   - https://www.sec.gov/os/accessing-edgar-data
 - XBRL 관련 경로: companyfacts(`/api/xbrl/companyfacts/CIK{cik}.json`), companyconcept(`/api/xbrl/companyconcept/CIK{cik}/{taxonomy}/{tag}.json`).
@@ -47,7 +50,7 @@
 ## R-03 LLM: Claude API의 출처 인용 기능 (확인일 2026-12-12)
 
 **확인된 사실**
-- Search result 콘텐츠 블록: 직접 가져온 자료를 넘기면 Claude가 출처(source, title)를 붙여 인용함. RAG 애플리케이션용. 정식 Messages API 기능이며 별도 베타 헤더 불필요. Claude Haiku 3을 제외한 현행 모델이 지원.
+- Search result 콘텐츠 블록: 직접 가져온 자료를 넘기면 Claude가 출처(source, title)를 붙여 인용함. RAG 애플리케이션용. 정식 Messages API 기능이며 별도 베타 헤더 불필요. 공식 문서는 모든 모델에서 쓸 수 있다고 함 (처음 적은 'Claude Haiku 3 제외'는 문서에 없음, 2026-12-12 재확인, I-01 F-D1).
   - https://platform.claude.com/docs/build-with-claude/search-results
 - 자료를 넘기는 방법 두 가지: 사용자 도구 호출의 결과로 반환, 또는 사용자 메시지에 직접 포함.
   - https://platform.claude.com/docs/en/build-with-claude/search-results.md
@@ -66,6 +69,25 @@
   - https://www.activepieces.com/blog/best-free-stock-apis-for-hobbyists-and-small-teams
 - Finnhub 무료 등급은 분당 60회, 실시간 시세는 지연 제공, 과거 데이터는 제한적.
   - https://dev.to/nexgendata/best-free-stock-market-apis-and-data-tools-in-2026-a-developers-honest-comparison-1926
+- (2026-12-12 재확인) 두 출처 모두 공급사 공식 쪽이 아니고, dev.to 글은 Alpha Vantage 무료 등급을 "분당 5회"로 적어 엇갈림. 주가 데이터를 범위에 넣기로 하면 공급사 공식 쪽으로 다시 확인한다 (I-01 F-D2).
 
 **Agent 해석**
 - 재무제표 수치는 SEC로 충분함. 주가가 필요한 지표(PER 등)를 넣을지는 범위 결정 사항(2단계).
+
+---
+
+## R-05 Claude Code의 AGENTS.md 인식과 Hook 입력 (확인일 2026-12-12)
+
+확인 방법: 공식 문서를 서브에이전트가 읽고 인용함 (I-01 F-E4).
+
+**확인된 사실**
+- 루트 `AGENTS.md`는 작업 폴더와 그 위에 `CLAUDE.md`, `CLAUDE.local.md`, `.claude/CLAUDE.md`가 없을 때 프로젝트 지침으로 읽힌다. AGENTS.md를 직접 읽으려면 Claude Code v2.1.277 이상이 필요하다. 설정으로 둘 다 읽게 할 수도 있다.
+  - https://code.claude.com/docs/en/memory.md (AGENTS.md 절)
+- SessionStart Hook의 일반 텍스트 표준 출력은 문맥에 더해진다. SessionStart 입력에는 `source`가 있고 `model`은 없을 수 있다. Stop 입력에는 `transcript_path`, `stop_hook_active`가 있다.
+  - https://code.claude.com/docs/en/hooks.md
+- `includeCoAuthoredBy`는 폐기 예정이며 `attribution`(commit, pr)을 쓴다.
+  - https://code.claude.com/docs/en/settings-reference.md
+
+**Agent 해석**
+- 이 저장소는 v0.4에서 `.claude/CLAUDE.md`를 지웠고 상위 폴더에도 CLAUDE.md가 없으며 Claude Code는 2.1.346이라, 새 세션에서 AGENTS.md가 읽히는 조건이다 (D-19의 근거).
+- 세션 시작 기록의 "모델 알 수 없음"(E-01)은 SessionStart 입력에 `model`이 없을 수 있다는 문서 내용과 맞다.

@@ -13,7 +13,7 @@
 | S-02 | 2026-12-12 21:4x–21:57 | Claude Code 2.1.346 (로컬) | 이 폴더, 하네스 v0.3→v0.4 적용 | 사람의 지시로 설치 스크립트를 실행해 하네스 v0.4 반영, `tools/`·`_install/` 삭제, 결정·작업 기록 갱신(D-22·D-26 사람 승인 반영, D-27 기록), 하네스 설계 문서의 반영 이력 정리 | `.claude/` v0.4, `docs/decisions.md`, `docs/worklog.md`, `docs/harness-design.md` | D-15, D-22, D-26, D-27 |
 | S-03 | 2026-12-12 22:15– (진행 중) | Claude Code 2.1.346 (로컬). S-02와 같은 대화(세션 `0f763d26`)를 이어 씀. 모델은 사람이 Opus 5.5로 바꿈 | 이 폴더, 하네스 v0.4→v0.5 적용 | 하네스 v0.5 반영, `tools/`·`_install-applied-*/` 삭제, 이관 문서 읽기, C-03 인수 검토 (진행 중) | `.claude/` v0.5, `docs/decisions.md`(D-29), `docs/worklog.md`, `docs/harness-design.md` | D-28, D-29, C-03 |
 
-S-02의 대화 원본은 Claude Code가 로컬에 보관 중이며, 당시에는 Hook의 한글 처리 버그로 지시 기록이 남지 않았다 (D-28에서 수정). C-03에서 원본을 `private/transcripts/`로 옮긴다.
+S-02의 대화 원본은 Claude Code가 로컬에 보관 중이며, 당시에는 Hook의 한글 처리 버그로 지시 기록이 남지 않았다 (D-28에서 수정). S-02와 S-03은 같은 Claude Code 대화(`0f763d26`)라서, v0.5 반영 뒤 Stop Hook이 원본을 `private/transcripts/20261212-0f763d26.jsonl`로 자동 보관했다 (E-01, C-03).
 
 ## S-01 라운드 기록 (Cowork)
 
