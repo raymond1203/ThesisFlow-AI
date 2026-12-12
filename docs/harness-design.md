@@ -137,7 +137,7 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 | systematic-debugging | obra/superpowers (MIT) | 원인부터 찾음 | 실패 시 |
 | verification-before-completion | obra/superpowers (MIT) | 증거 없이 완료 주장 금지 | 완료 전 |
 | using-git-worktrees | obra/superpowers (MIT) | Inspection 격리 | Inspection |
-| openui | thesysdev (라이선스 없음) | 생성형 UI 앱 구성 지침 | **로컬 전용 설치** (D-17, D-24). 제품에는 쓰지 않음 (D-37 H-07) |
+| openui | thesysdev (라이선스 없음) | 생성형 UI 앱 구성 지침 | **로컬 전용 설치** (D-17, D-24). 스킬은 계속 로컬 참고만. 제품은 MIT인 OpenUI 브라우저 번들을 씀 (D-48, D-37 H-07을 바꿈) |
 | DESIGN.md | VoltAgent/awesome-design-md (MIT) | 화면 디자인 일관성 | 쓰지 않음. 루트에 자체 `DESIGN.md`를 씀 (D-37 H-06) |
 
 ## 9. MCP (7단계에서 구현)
@@ -190,4 +190,4 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 | H-04 | 주석 정책 (강의: "에이전트와 코드 작성 시 주석을 남기지 마라") 채택? | **결정 (D-37)**: 채택. 단 공개 함수의 docstring에 요구 ID는 허용 |
 | H-05 | 강제 규칙(5절)에 더하거나 뺄 것 | **결정 (D-37)**: 바꾸지 않음. 알려진 한계는 기록만 한다: F-E1(Bash로 보호 파일을 덮어쓰는 것은 못 막음), F-E2(읽기 전용 hook 경로 조회도 거절), 커밋 명령과 한 줄에 있는 뒤쪽 `-n`(예: `grep -n`)이나 그 옵션 이름이 든 글자를 hook 우회로 오인해 거절. 피하는 법: 커밋은 따로 실행하고, 그런 글자를 쓰는 스크립트는 파일로 만들어 실행 |
 | H-06 | DESIGN.md 후보 | **결정 (D-37)**: 외부 후보를 쓰지 않고 자체 `DESIGN.md`(밝은 바탕, 정보 밀도 높은 금융 리서치 화면, 출처 표시를 가장 눈에 띄게) |
-| H-07 | 생성형 UI(답변을 글이 아니라 화면 구성요소로) | **결정 (D-37)**: Claude가 화면 구성을 도구 호출 JSON으로 고르고, 값은 코드가 계산 기록에서 채워 서버 템플릿(H-11)으로 그림. OpenUI 안 씀. 인용과 도구 호출을 한 요청에 함께 쓸 수 있는지는 M2 구현 때 확인(안 되면 구성 선택을 따로 호출) |
+| H-07 | 생성형 UI(답변을 글이 아니라 화면 구성요소로) | **D-48로 바뀜**: OpenUI 브라우저 번들(MIT)을 넣고 Claude가 OpenUI Lang을 씀. 바꾸기 전 **결정 (D-37)**: Claude가 화면 구성을 도구 호출 JSON으로 고르고, 값은 코드가 계산 기록에서 채워 서버 템플릿(H-11)으로 그림. OpenUI 안 씀. 인용과 도구 호출을 한 요청에 함께 쓸 수 있는지는 M2 구현 때 확인(안 되면 구성 선택을 따로 호출) |

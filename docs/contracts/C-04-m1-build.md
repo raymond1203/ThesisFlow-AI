@@ -32,3 +32,4 @@ M1 계획(`docs/milestones/M1-plan.md` 5절)의 범위를 구현한다. 티커�
 - 2026-12-13: 사람이 승인, 실제 모드 시험 Claude 호출 10회 허락 (D-43)
 - 2026-12-13: 하네스가 `tests/oracle/`의 새 파일도 막아, 오라클을 처음 쓰는 동안만 `oracle_edit: approved` (D-44)
 - 2026-12-13: 오라클 시험을 커밋(d174eaf)하고 `oracle_edit: no`로 되돌림. 판정 규칙·고정 자료는 `tests/oracle/`, 측정 도구(가짜 SEC·가짜 Claude·네트워크 차단)는 `tests/support/` (설계 8절)
+- 2026-12-13: M1은 계획대로 입력 폼 화면으로 마감한다. 사람이 M1 화면을 보고 채팅창을 원래 의도로 짚어, 채팅창·OpenUI는 C-04를 닫은 뒤 여는 M2 Contract에서 한다 (D-46, D-47, D-48). Done when은 바꾸지 않음
