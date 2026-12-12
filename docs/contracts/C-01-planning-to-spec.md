@@ -3,7 +3,7 @@ status: 열림
 opened: 2026-12-12
 owner: Agent (초안·조사) / 사람 (결정·승인)
 approved_by: 사람 (D-07)
-links: D-07, D-09, D-14, D-32, D-33, D-34, D-35
+links: D-07, D-09, D-14, D-32, D-33, D-34, D-35, D-36, D-37, D-38
 oracle_edit: no
 
 ## Goal
@@ -25,7 +25,13 @@ oracle_edit: no
 
 ## Evidence
 - 문제 정의서 v1.0 확정: D-34 (2026-12-12). 이번 개발의 위치 D-32, 범위 D-33
+- 하네스 미결 H-01~H-07 결정: H-01은 D-16, H-02~H-07은 D-37 (`docs/harness-design.md` 13절)
+- SRS v1.0: FR-01~FR-11, NFR-01~NFR-09, IF-01~IF-05 모두 판정 기준이 있고 v0 요구·유스케이스·인수 시험의 처리가 5절과 추적표에 있음. 판정 기준 질문 D-36, D-38
+- 설계 v1.0: `docs/design.md` (유스케이스·클래스·상태·시퀀스·아키텍처·데이터·인터페이스, 요구 ID 표기). 설계 선택 D-37
+- M1 계획(실습 1 양식)과 LLM Agent 타당성 평가: `docs/milestones/M1-plan.md`, `M1-feasibility.md`
+- 남은 것: 새 세션 Inspection(I-02), 지적 처리, 단계 전환 결정
 
 ## 변경 이력
 - 2026-12-12: 열림
 - 2026-12-12: 일정·산출물 형태를 사람이 정함 — 분석 모델과 설계를 `docs/design.md` 한 문서로 (D-35)
+- 2026-12-13: 설계 선택·판정 기준 보충 승인(D-37, D-38) 반영, Evidence 갱신
