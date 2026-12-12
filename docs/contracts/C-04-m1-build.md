@@ -25,7 +25,7 @@ M1 계획(`docs/milestones/M1-plan.md` 5절)의 범위를 구현한다. 티커�
 - 사람의 연락처를 지어 넣기, 사람 승인 없는 push
 
 ## Evidence
-- (완료 시) E-03: M1-K1~K12 판정, 커밋, `uv run pytest` 출력, 화면 캡처
+- E-03 (`docs/evidence/E-03-m1-check.md`): 커밋 `027584c`에서 M1-K1~K8·K10~K12 충족, M1-K9는 push 승인 뒤. M1 결과 `docs/milestones/M1-result.md`. I-03 처리 뒤 닫음
 
 ## 변경 이력
 - 2026-12-13: Agent가 제안 (C-01 완료 뒤, D-42)
