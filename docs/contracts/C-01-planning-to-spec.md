@@ -3,7 +3,7 @@ status: 열림
 opened: 2026-12-12
 owner: Agent (초안·조사) / 사람 (결정·승인)
 approved_by: 사람 (D-07)
-links: D-07, D-09, D-14, D-32, D-33, D-34, D-35, D-36, D-37, D-38, D-39, D-40
+links: D-07, D-09, D-14, D-32, D-33, D-34, D-35, D-36, D-37, D-38, D-39, D-40, D-41
 oracle_edit: no
 
 ## Goal
@@ -31,8 +31,8 @@ oracle_edit: no
 - M1 계획(실습 1 양식)과 LLM Agent 타당성 평가: `docs/milestones/M1-plan.md`, `M1-feasibility.md`
 - Inspection I-02 1회차: `docs/inspection/I-02-R1-claude.md`(수정 요청 15건), `I-02-R1-codex.md`(수정 요청 2건), 처리 결과 `I-02-R1-response.md`. 판정 기준을 바꾼 처리안은 사람 승인(D-39)
 - Inspection I-02 2회차: `docs/inspection/I-02-R2-claude.md`(1회차 15건 중 14건 해결, 새 지적 낮음 5건), `I-02-R2-codex.md`(1회차 2건 해결, 새 지적 3건 가운데 2건은 Claude와 같음), 처리 `I-02-R2-response.md`. 판정 기준에 닿는 처리안은 사람 승인(D-40)
-- Inspection I-02 3회차(마지막): `docs/inspection/I-02-R3-codex.md`(2회차 3건 해결, 새 지적 낮음 1건: 이 Evidence가 늦음), `I-02-R3-claude.md`(2회차 5건 해결, 새 지적 낮음 2건), 처리 `I-02-R3-response.md`
-- 남은 것: 3회차 Claude F-1·참고 5의 처리를 사람이 정함, 단계 전환 결정
+- Inspection I-02 3회차(마지막): `docs/inspection/I-02-R3-codex.md`(2회차 3건 해결, 새 지적 낮음 1건: 이 Evidence가 늦음), `I-02-R3-claude.md`(2회차 5건 해결, 새 지적 낮음 2건), 처리 `I-02-R3-response.md`. 판정 기준에 닿는 처리안은 사람 승인(D-41). 3회차 지적은 모두 처리됨
+- 남은 것: 단계 전환 결정
 
 ## 변경 이력
 - 2026-12-12: 열림
@@ -40,4 +40,4 @@ oracle_edit: no
 - 2026-12-13: 2026-12-12에 승인된 설계 선택·판정 기준 보충(D-37, D-38)을 반영, Evidence 갱신
 - 2026-12-13: I-02 1회차 보고서 원문과 지적 처리 (D-39)
 - 2026-12-13: I-02 2회차 Claude·Codex 보고서 원문과 지적 처리 (D-40)
-- 2026-12-13: I-02 3회차 Codex·Claude 보고서 원문과 처리
+- 2026-12-13: I-02 3회차 Codex·Claude 보고서 원문과 처리 (D-41)
