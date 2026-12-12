@@ -30,12 +30,14 @@ oracle_edit: no
 - 설계 v1.0: `docs/design.md` (유스케이스·클래스·상태·시퀀스·아키텍처·데이터·인터페이스, 요구 ID 표기). 설계 선택 D-37
 - M1 계획(실습 1 양식)과 LLM Agent 타당성 평가: `docs/milestones/M1-plan.md`, `M1-feasibility.md`
 - Inspection I-02 1회차: `docs/inspection/I-02-R1-claude.md`(수정 요청 15건), `I-02-R1-codex.md`(수정 요청 2건), 처리 결과 `I-02-R1-response.md`. 판정 기준을 바꾼 처리안은 사람 승인(D-39)
-- Inspection I-02 2회차: `docs/inspection/I-02-R2-claude.md`(1회차 15건 중 14건 해결, 새 지적 낮음 5건), 처리 `I-02-R2-response.md`. 판정 기준에 닿는 처리안은 사람 승인(D-40)
-- 남은 것: Codex 2회차 처리, 필요하면 3회차, 단계 전환 결정
+- Inspection I-02 2회차: `docs/inspection/I-02-R2-claude.md`(1회차 15건 중 14건 해결, 새 지적 낮음 5건), `I-02-R2-codex.md`(1회차 2건 해결, 새 지적 3건 가운데 2건은 Claude와 같음), 처리 `I-02-R2-response.md`. 판정 기준에 닿는 처리안은 사람 승인(D-40)
+- Inspection I-02 3회차(마지막): `docs/inspection/I-02-R3-codex.md`(2회차 3건 해결, 새 지적 낮음 1건: 이 Evidence가 늦음), 처리 `I-02-R3-response.md`. Claude 3회차는 사람이 시작하면 진행
+- 남은 것: Claude 3회차와 그 처리, 3회차 뒤 남는 지적은 사람이 정함, 단계 전환 결정
 
 ## 변경 이력
 - 2026-12-12: 열림
 - 2026-12-12: 일정·산출물 형태를 사람이 정함 — 분석 모델과 설계를 `docs/design.md` 한 문서로 (D-35)
 - 2026-12-13: 2026-12-12에 승인된 설계 선택·판정 기준 보충(D-37, D-38)을 반영, Evidence 갱신
 - 2026-12-13: I-02 1회차 보고서 원문과 지적 처리 (D-39)
-- 2026-12-13: I-02 2회차 Claude 보고서 원문과 지적 처리 (D-40)
+- 2026-12-13: I-02 2회차 Claude·Codex 보고서 원문과 지적 처리 (D-40)
+- 2026-12-13: I-02 3회차 Codex 보고서 원문과 처리
