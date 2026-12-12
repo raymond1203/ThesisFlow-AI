@@ -91,3 +91,23 @@
 **Agent 해석**
 - 이 저장소는 v0.4에서 `.claude/CLAUDE.md`를 지웠고 상위 폴더에도 CLAUDE.md가 없으며 Claude Code는 2.1.346이라, 새 세션에서 AGENTS.md가 읽히는 조건이다 (D-19의 근거).
 - 세션 시작 기록의 "모델 알 수 없음"(E-01)은 SessionStart 입력에 `model`이 없을 수 있다는 문서 내용과 맞다.
+
+---
+
+## R-06 SEC EDGAR 응답 필드 실측 (확인일 2026-12-12)
+
+확인 방법: 한 기업(CIK 0001045810)의 `submissions`와 `companyfacts`를 한 번씩 받아 필드를 읽음. User-Agent는 연락처 없이 프로젝트 이름만 넣었고 두 요청 모두 HTTP 200 (C-01, SRS FR-02·FR-03의 근거).
+
+**확인된 사실**
+- `submissions`의 `filings.recent`는 열 배열 구조다: `accessionNumber`, `filingDate`, `reportDate`, `acceptanceDateTime`, `form`, `primaryDocument`, `isXBRL` 등. `acceptanceDateTime`은 UTC 시각(예: `2026-12-09T21:41:29.000Z`).
+- `recent`에는 최근 약 1,000건이 있고, 그 전 제출은 `filings.files`의 별도 파일에 있다.
+- 업무 시간 뒤에 접수된 제출은 `acceptanceDateTime`의 날짜보다 `filingDate`가 늦다(예: 접수 `2023-08-25T23:36:34Z`, filingDate `2023-08-28`).
+- `companyfacts`의 값마다 `start`, `end`, `val`, `accn`, `fy`, `fp`, `form`, `filed`(날짜만), `frame`(달력 기간, 예: `CY2026Q3`, 없는 값도 있음)이 있다. 단위는 `units` 아래(예: `USD`).
+- 같은 기간의 같은 항목이 여러 제출(`accn`)에 반복해 나온다(뒤 보고서의 비교 수치, 재작성).
+- 같은 개념의 태그가 시기마다 다를 수 있다(예: 매출이 `Revenues` 또는 `RevenueFromContractWithCustomerExcludingAssessedTax`).
+- 회계연도가 달력과 다를 수 있다(예: `fy` 2027 `fp` Q3의 `frame`이 `CY2026Q3`).
+
+**Agent 해석**
+- 공시의 이용 가능 시각은 `acceptanceDateTime`으로 정할 수 있다. 수치(XBRL)는 `accn`으로 그 제출의 `acceptanceDateTime`을 찾아 쓰고, 못 찾으면 `filed` 날짜의 끝(미국 동부 23:59:59)으로 두면 실제 접수보다 이르지 않다.
+- 같은 기간 값이 여럿이면 기준 시각 이전에 접수된 것 가운데 가장 늦은 것을 써야 시점 혼입(P3)이 없다.
+- 기업 간 비교는 회계연도 차이 때문에 `frame` 기준이 필요하다. 지표마다 태그 대응표가 필요하다.
