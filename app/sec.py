@@ -49,19 +49,17 @@ class SecClient:
         self._clock = clock
         self._log_path = log_path
         self._last: float | None = None
-        self._slot_lock = threading.Lock()
+        self._send_lock = threading.Lock()
         log_path.parent.mkdir(parents=True, exist_ok=True)
 
-    def _throttle(self) -> float:
-        """보낼 시각을 잠금 안에서 예약한다. 동시에 부른 요청도 MIN_INTERVAL씩 떨어져 나간다 (IF-02)."""
-        with self._slot_lock:
-            now = self._clock.now()
-            slot = now if self._last is None else max(now, self._last + MIN_INTERVAL)
-            self._last = slot
-        wait = slot - self._clock.now()
-        if wait > 0:
-            self._clock.sleep(wait)
-        return slot
+    def _wait_for_turn(self) -> float:
+        """`_send_lock` 안에서만 부른다. 앞 요청을 보낸 뒤 MIN_INTERVAL이 지나야 보낸다 (IF-02)."""
+        if self._last is not None:
+            wait = self._last + MIN_INTERVAL - self._clock.now()
+            if wait > 0:
+                self._clock.sleep(wait)
+        self._last = self._clock.now()
+        return self._last
 
     def _log(self, url: str, status, attempt: int, sent: float) -> None:
         record = {"at": epoch_to_utc(sent).isoformat().replace("+00:00", "Z"),
@@ -71,14 +69,15 @@ class SecClient:
 
     def get(self, url: str) -> httpx.Response:
         for attempt in range(len(RETRY_WAITS) + 1):
-            sent = self._throttle()
-            try:
-                response = self._http.get(url)
-                status = response.status_code
-            except httpx.TimeoutException:
-                response, status = None, "timeout"
-            except httpx.TransportError:
-                response, status = None, "connection"
+            with self._send_lock:
+                sent = self._wait_for_turn()
+                try:
+                    response = self._http.get(url)
+                    status = response.status_code
+                except httpx.TimeoutException:
+                    response, status = None, "timeout"
+                except httpx.TransportError:
+                    response, status = None, "connection"
             self._log(url, status, attempt, sent)
             if status == 200:
                 return response

@@ -57,6 +57,9 @@ def split_claims(blocks: list[TextBlock]) -> list[Claim]:
             continue
         owners = written_claims(block.text, start, spans)
         if not owners:
+            nearest = next((i for i, (_, _, _, hi) in enumerate(spans) if start < hi and claims[i].text), None)
+            if nearest is not None:
+                claims[nearest].unassigned_citations += len(block.citations)
             continue
         owner = claims[owners[0]]
         if len(owners) > 1:
