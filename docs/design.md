@@ -4,6 +4,7 @@
 - 근거: SRS v1.0(`docs/srs.md`), 기획 v0의 분석·설계(유스케이스, 클래스, 보고서 상태 모델, MVC·3계층), 조사 기록 R-02·R-03·R-06
 - D-35에 따라 분석 모델(유스케이스·클래스·상태·시퀀스)과 설계(아키텍처·데이터·인터페이스)를 이 한 문서에 둔다. 각 요소에 요구 ID를 붙인다.
 - **사람 결정이 필요한 설계 선택은 9절에 Agent 추천과 함께 모았다.** 승인 전까지 그 부분은 확정이 아니다.
+- M1 타당성 평가(`docs/milestones/M1-feasibility.md`)의 지적을 반영했다: SEC 접근 조건(R-07), 정정본 연결, 구간 분할, 한국어 질문과 영어 공시의 검색(H-14), 범위 축소안(H-15), 화면 기술(H-11 수정).
 
 ---
 
@@ -91,7 +92,7 @@ stateDiagram-v2
 ```mermaid
 flowchart TB
   subgraph UI[사용자 인터페이스 계층]
-    V[브라우저 화면 View<br/>React]
+    V[브라우저 화면 View<br/>H-11]
   end
   subgraph PD[처리 로직 계층]
     C[웹 Controller<br/>FastAPI 라우터]
@@ -127,7 +128,7 @@ flowchart TB
 |---|---|---|
 | View | 종목·기준 시각(KST)·질문·가설 입력, 주장 카드와 인용, 수치 표·차트, 보고서 상태, 사용자 전환, 데모 모드 표시 | IF-01, FR-01, FR-09, FR-11 |
 | Controller | 필수값 검사(빠진 항목 이름), KST → UTC 변환, 역할 확인, 오류를 화면 응답으로 | IF-01, FR-01 |
-| IngestService | SEC `submissions`·`companyfacts`·원문을 받아 `Document`·`Passage`·`Fact` 저장. 초당 10회 이하, User-Agent는 설정값. 실패는 사유와 함께 `등록 실패` | FR-02, FR-10, IF-02, NFR-05 |
+| IngestService | SEC `submissions`·`companyfacts`·원문을 받아 `Document`·`Passage`·`Fact` 저장. 초당 10회 이하. User-Agent는 사람이 넣은 `SEC_USER_AGENT`(연락처 포함)만 쓰고, 없으면 수집하지 않음(R-07). 원문은 태그를 지운 본문을 문단·길이(약 1,500자)로 잘라 구간을 만들고, "Item N" 제목을 찾으면 섹션 이름으로 붙임. 정정본은 같은 기업·같은 양식·같은 `reportDate`의 먼저 접수된 원본에 연결(R-07). 실패는 Q-15의 사유와 함께 `등록 실패` | FR-02, FR-10, IF-02, NFR-05 |
 | SearchService | FTS5(BM25)로 구간 검색. 모든 질의에 `availableAt ≤ cutoffAt` 조건을 넣음. 같은 기간 수치는 기준 이전 최신 제출만 | FR-03, NFR-01 |
 | AnswerService | 검색한 구간을 Claude의 `search_result` 블록으로 보내 인용을 받음. 답을 주장 단위로 나누고 유형 표시. 데모 모드에서는 저장된 응답을 재생 | FR-04, FR-06, FR-09, IF-03 |
 | CalcService | 지표 대응표(태그 목록)로 값을 골라 계산. 같은 단위·기간만, 아니면 보류. `frame` 기준 기업 간 비교 | FR-05, IF-04, NFR-07 |
@@ -136,6 +137,7 @@ flowchart TB
 | ExportService | 승인본만 Markdown·인쇄용 HTML로. 임시 파일에 쓰고 끝나면 옮겨 불완전 파일 없음 | FR-08, IF-05 |
 
 ### 답 생성의 핵심 설계 (FR-04, P1·P2·P3 대응)
+0. 질문은 한국어, 공시는 영어라 어휘 검색이 맞지 않는다(타당성 평가 3절). 실제 모드는 질문을 영어 검색어로 바꾸는 짧은 Claude 호출을 먼저 하고, 데모 모드의 고정 질문은 영어 검색어를 미리 함께 저장한다 (H-14).
 1. SearchService가 기준 시각 이전 구간만 골라 상위 k개를 준다.
 2. AnswerService는 각 구간을 `search_result` 블록(`source` = 원문 링크, `title` = 문서·섹션, `content` = 구간 본문, `citations.enabled = true`)으로 보낸다 (R-03). 응답의 텍스트 블록에 인용(`cited_text`, `source` 등)이 붙어 온다.
 3. 수치는 LLM이 만들지 않게, CalcService가 미리 계산한 결과를 별도 블록으로 주고 "수치는 이 표에서만 쓴다"고 지시한다.
@@ -219,9 +221,9 @@ sequenceDiagram
 ### 7.2 외부
 | 대상 | 내용 | 요구 |
 |---|---|---|
-| SEC EDGAR | `https://data.sec.gov/submissions/CIK##########.json`, `/api/xbrl/companyfacts/CIK##########.json`, 원문 문서. 티커 → CIK는 SEC 티커 목록. User-Agent는 `.env`의 설정값, 초당 10회 이하 | IF-02 |
-| Claude API | Python SDK `anthropic`. 사용자 메시지에 `search_result` 블록들과 질문. 응답 텍스트 블록의 인용을 읽음. 시간 초과·형식 오류는 1회 재시도 후 실패 처리. Key는 `.env`의 `ANTHROPIC_API_KEY` | IF-03, NFR-09 |
-| 설정 (`.env`, 커밋 안 함) | `ANTHROPIC_API_KEY`(없으면 데모), `SEC_USER_AGENT`, `THESISFLOW_MODEL` | NFR-09 |
+| SEC EDGAR | `https://data.sec.gov/submissions/CIK##########.json`, `/api/xbrl/companyfacts/CIK##########.json`, 원문 `https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{primaryDocument}`. 티커 → CIK는 `https://www.sec.gov/files/company_tickers.json`. `www.sec.gov`는 연락처 없는 User-Agent를 403으로 막으므로(R-07) `.env`의 `SEC_USER_AGENT`를 씀. 초당 10회 이하 | IF-02 |
+| Claude API | Python SDK `anthropic`. 사용자 메시지에 `search_result` 블록들과 질문. 응답 텍스트 블록의 `citations`(`search_result_location`: `cited_text`, `source`)를 읽음(R-08). 거절(`stop_reason: refusal`)·시간 초과·형식 오류는 1회 재시도 후 실패 처리. Key는 `.env`의 `ANTHROPIC_API_KEY` | IF-03, NFR-09 |
+| 설정 (`.env`, 커밋 안 함, 사람이 채움) | `ANTHROPIC_API_KEY`, `SEC_USER_AGENT`(둘 다 있어야 실제 모드, Q-20), `THESISFLOW_MODEL` | NFR-09 |
 
 ## 8. 시험 설계
 
@@ -240,9 +242,12 @@ sequenceDiagram
 | H-05 | 강제 규칙 변경 | 지금은 바꾸지 않음. 알려진 한계(F-E1 Bash 경로, F-E2 읽기 전용 git config 거절, `git commit`과 같은 줄의 `-n` 오탐)는 하네스 설계 문서에 적어 둠 | 남은 시간. 하네스 변경 절차(D-27 뒤 미정)를 새로 정해야 함 |
 | H-06 | 화면 디자인 기준(DESIGN.md) | 자체 `DESIGN.md` 작성: 밝은 바탕, 정보 밀도 높은 금융 리서치 화면, 한국어 글꼴, 출처 표시를 가장 눈에 띄게. 특정 회사 브랜드는 따라 하지 않음 | 공개 저장소, 저작권 |
 | H-07 | 생성형 UI 방식 | **자체 방식**: Claude가 화면 구성(어느 계산 기록을 표·차트로, 어느 주장을 카드로)을 도구 호출의 JSON으로 고르고, 값은 코드가 계산 기록에서 채움. OpenUI는 쓰지 않음(로컬 스킬은 참고만) | 수치를 LLM이 만들지 않는다는 FR-04·G4를 화면에서도 지킬 수 있고, 시험하기 쉬움 |
-| H-11 | 기술 스택 | 백엔드 Python 3.12+(uv), FastAPI, SQLite+FTS5, httpx, BeautifulSoup, `anthropic` SDK, pytest. 화면 React+TypeScript+Vite. 실행은 `uv run`이 빌드된 화면까지 함께 띄움 | 검사 Hook·시험이 Python. SQLite는 설치가 필요 없음. React는 FR-11 구성요소에 맞음 |
+| H-11 | 기술 스택 | 백엔드 Python 3.12(uv가 자동 설치), FastAPI, SQLite+FTS5, httpx, BeautifulSoup, `anthropic` SDK, pytest. **화면은 서버가 그리는 HTML(Jinja2)과 작은 JS**로, Node·빌드 단계 없이 `uv run` 한 번으로 뜸. (처음 추천했던 React+TypeScript+Vite는 Node 설치나 빌드 결과물 커밋이 필요하고 3~5시간이 더 듦) | 타당성 평가: 공수가 하루의 약 2배, README 실행에 Node 의존(위험 5). FR-11의 구성요소는 서버 쪽 부분 템플릿으로도 만들 수 있음 |
 | H-12 | Claude 모델 | 기본 `claude-opus-5-5`(설정 `THESISFLOW_MODEL`로 변경 가능). 거절 응답에 대비한 서버 측 대체 모델 설정을 켬 | 현행 기본 모델. 더 싼 모델(Sonnet 5.5 등)로 바꿀지는 비용 부담자(사람)가 정함 (C5) |
-| H-13 | 데모 스냅샷 만들기 | 실제 모드로 한 번 돌려 SEC 자료와 Claude 응답을 저장해 만든다. 이때 사람의 API Key가 한 번 필요 | 데모 답을 손으로 지어내지 않기 위함 |
+| H-13 | 데모 스냅샷 만들기 | 실제 모드로 돌려 SEC 자료와 Claude 응답을 저장해 만든다. 순서: 사람이 `.env`에 `SEC_USER_AGENT`와 Key를 넣음 → SEC 스냅샷 먼저(비용 없음) → Claude 응답 녹화(고정 질문 수만큼 호출). 데모 재생 코드는 녹화 코드와 따로 두어 녹화 전에도 시험 가능 | 데모 답을 손으로 지어내지 않기 위함. 데모가 실제 모드 완성에 묶이는 위험(타당성 평가 위험 2) |
+| H-14 | 한국어 질문과 영어 공시 | 실제 모드: 질문을 영어 검색어로 바꾸는 짧은 Claude 호출(강도 `low`) 뒤 검색. 데모: 고정 질문에 영어 검색어를 함께 저장. 검색 결과가 없으면 "근거를 찾지 못함"을 보이고 답을 만들지 않음 | 어휘 검색(FTS5)은 언어가 다르면 찾지 못함(타당성 평가 위험 3). 의미 검색(임베딩)은 의존성과 시간이 더 듦 |
+| H-15 | M1 범위 축소 | (1) 원문 구간은 기업마다 최신 10-K 1건 + 최신 10-Q 2건만 M1에서 수집, 수치(XBRL)는 3개 회계연도 그대로. 원문 3개 회계연도는 M2 (D-36의 Q-07을 M1에서만 줄임) (2) T-02c(정정본 연결)는 M2 (3) 데모는 반도체 2개 기업(NVDA, AMD)과 고정 질문 3개 (4) 수치 비교는 표만, 차트는 M2(FR-11) (5) 화면은 한 페이지 | 타당성 평가 3절: 지금 범위로는 약 16~26시간 |
 
 ## 변경 이력
 - 2026-12-12: v1.0 초안 (C-01, D-35)
+- 2026-12-12: M1 타당성 평가 반영 (R-07, R-08, H-11 수정, H-14·H-15 추가)
