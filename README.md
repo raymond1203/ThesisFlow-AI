@@ -12,7 +12,7 @@ API Key가 없어도 저장소에 든 예시(NVDA·AMD)로 바로 체험할 수 
 | 문제 | 이 도구가 하는 일 |
 |---|---|
 | 수치를 지어내거나 단위·기간을 섞음 | 수치는 SEC XBRL 값으로 **코드가 계산**하고, 답이 계산 기록에 없는 수치를 쓰면 "(수치 확인 필요)"로 바꿈 |
-| 문장이 어디서 왔는지 모름 | 사실 주장마다 **공시 원문 구간 인용**. 인용을 누르면 원문이 열리고 인용 문장이 형광펜으로 보임. 원문에 없는 인용은 화면에 내기 전에 지움 |
+| 문장이 어디서 왔는지 모름 | 사실 주장마다 **공시 원문 구간 인용**. 인용을 누르면 원문이 열리고 인용한 구간이 형광펜으로 보임(문장 단위 형광펜은 다음 반복). 원문에 없는 인용은 화면에 내기 전에 지움 |
 | 분석 기준일 뒤 정보가 섞임 | 모든 검색·계산에 **기준 시각 조건**(SEC 접수 시각 ≤ 기준 시각) |
 | AI 결과를 믿어도 되는지 확인하는 비용 | 주장을 사실·해석·가정으로 나누고, 근거 없는 사실 주장은 "확인 필요"로 표시. 검사기가 지운 인용 수와 바꾼 수치 수를 답 위에 보임 |
 
@@ -143,22 +143,25 @@ demo/           데모 스냅샷(SEC 자료)과 녹화한 답
 scripts/        데모 스냅샷 만들기, README 화면 캡처
 tests/oracle/   판정 기준 시험 (Agent가 고치지 못하는 보호 폴더)
 tests/support/  가짜 SEC·Claude·시계 (측정 도구)
+tests/regression/  검토(Inspection) 지적을 고칠 때 더한 회귀 시험
 docs/           문제 정의, SRS, 설계, 결정, Contract, 증빙, Inspection, 추적표
 ```
 
 ## 이 저장소의 Agent·Harness 설정
 
-이 프로젝트는 사람이 결정하고 코딩 Agent(Claude Code, 검토는 Codex도)가 문서·코드를 쓰는 방식으로 만들었습니다. Agent가 지켜야 할 것을 부탁(지침)과 강제(Hook)로 나눠 저장소에 두었습니다. 설계는 `docs/harness-design.md`.
+이 프로젝트는 사람이 결정하고 코딩 Agent(Claude Code, 검토는 Codex도. 첫날의 착수 문서와 하네스 초안은 Claude Cowork 대화)가 문서·코드를 쓰는 방식으로 만들었습니다. Agent가 지켜야 할 것을 부탁(지침)과 강제(Hook)로 나눠 저장소에 두었습니다. 설계는 `docs/harness-design.md`.
 
 | 층 | 파일 | 하는 일 |
 |---|---|---|
 | 운영 지침 | `AGENTS.md` | 모든 코딩 Agent 공용 지침: 절대 규칙(AI 작성자 표기 금지, Key·`.env` 금지, 식별 정보 금지, 단계 전 제품 코드 금지, 승인 없는 push 금지, 오라클 고치기 금지), 일하는 순서, 기록 규칙 |
-| Claude Code Hook | `.claude/settings.json` → `.claude/hooks/harness.py` | 세션 시작에 단계·열린 Contract·최근 결정을 넣음 / 사람의 지시를 로컬 `private/prompt-log.md`에 남기고, 지시에 나온 ID(D-07, C-02, FR-03 …)의 기록을 찾아 붙임 / 도구 실행 전에 위험 명령·`.env`·보호 파일·오라클 수정·Key 문자열을 막음 / 코드 수정 뒤 시험 자동 실행 / 시험이 실패하거나 추적표가 그대로면 세션 종료를 막고, 대화 원본을 로컬 `private/transcripts/`에 보관 |
-| git hook | `.githooks/` (pre-commit, commit-msg, pre-push) | 커밋 메시지에 추적 ID 필수, AI 작성자 표기 거부, Key·식별 단어 검사, 단계 관문 |
+| Claude Code Hook | `.claude/settings.json` → `.claude/hooks/harness.py` | 세션 시작에 단계·열린 Contract·최근 결정을 넣음 / 사람의 지시를 로컬 `private/prompt-log.md`에 남기고, 지시에 나온 ID(D-07, C-02, FR-03 …)의 기록을 찾아 붙임 / 도구 실행 전에 위험 명령·`.env`·보호 파일·오라클 수정·Key 문자열·식별 단어를 막음 / 제품·시험의 `.py` 파일을 고친 뒤 시험 자동 실행(화면의 `.ts`·`.tsx`는 이때 돌지 않음) / 세션을 끝낼 때 제품·시험 파일이 바뀌었으면 전체 시험을 돌려, 실패하거나 추적표가 그대로면 종료를 막고, 대화 원본을 로컬 `private/transcripts/`에 보관 |
+| git hook | `.githooks/` (pre-commit, commit-msg, pre-push) | 커밋 메시지에 추적 ID 필수, AI 작성자 표기 거부, Key·식별 단어 검사, 단계 관문, `private/` 커밋 거부, 보호 파일을 바꾸는 커밋은 메시지에 결정 ID(D-xx) 필요 / push 전 전체 시험 |
+| 권한·작성자 표기 | `.claude/settings.json`의 `permissions`(허용 7·거부 8), `attribution`·`includeCoAuthoredBy` | Claude Code가 묻지 않고 쓸 명령과 막을 명령, 커밋·PR에 AI 작성자 줄을 붙이지 않는 설정 (D-21) |
 | 단계·보호 설정 | `.claude/harness.json` | 지금 단계(`build`)와 보호 경로. 사람만 바꿈 |
 | 스킬 | `.claude/skills/` | contract, spec-oracle, evidence, inspection, trace, submission-report(자체) + test-driven-development, systematic-debugging, verification-before-completion, using-git-worktrees, frontend-design, webapp-testing, claude-api, mcp-builder, diagram-design(외부, 출처·라이선스는 `.claude/skills/THIRD_PARTY.md`). OpenUI 스킬(openui)은 라이선스 파일이 없어 저장소에 넣지 않고 로컬에만 설치해 썼습니다 (같은 파일) |
 | 미리보기 | `.claude/launch.json` | Claude Code 데스크톱 앱의 옆 브라우저 창에 개발 서버(`uv run python -m app`)를 띄우는 설정 |
-| MCP | 저장소 설정 없음 | 프로젝트 MCP 서버(추적 기록 조회 등, `docs/harness-design.md` 9절)는 계획만 하고 만들지 않았습니다. 개발 중 Agent가 쓴 MCP는 사용자 계정·앱에 붙은 것이라 저장소에 설정 파일이 없습니다: Context7(12-12, OpenUI·PostgreSQL·Next.js 문서 찾기), Claude Code 데스크톱 앱의 내장 브라우저(실행 중인 화면 확인). 화면 시험은 MCP가 아니라 Playwright 라이브러리로 합니다(`tests/oracle/test_screen.py`) |
+| MCP | 저장소 설정 없음 | 프로젝트 MCP 서버(추적 기록 조회 등, `docs/harness-design.md` 9절)는 계획만 하고 만들지 않았습니다. Agent가 실제로 쓴 MCP는 사용자 계정·앱 쪽 연결이라 저장소에 설정 파일이 없습니다: Claude Code 데스크톱 앱이 붙여 주는 도구(내장 브라우저로 실행 화면 확인, 새 세션 시작으로 I-02~I-04 Claude Inspector), 첫날 Cowork 대화의 사용자 PC PowerShell(사람이 설치한 MCP). Context7(라이브러리 문서)은 12-13에 불렀으나 월 한도 초과로 쓰지 못했습니다(`docs/research.md` R-10). 화면 시험은 MCP가 아니라 Playwright 라이브러리로 합니다(`tests/oracle/test_screen.py`) |
+| 로컬 전용 (커밋 안 함) | `.claude/harness.local.json`, `.claude/settings.local.json`, `private/` | 식별 단어 목록은 `harness.local.json`에만 있어(`harness.json`의 `forbidden_words`는 비어 있음), clone한 저장소에서는 식별 단어 검사가 하는 일이 없습니다. `private/`는 사람의 지시 기록·대화 원본·과제 원문 (D-23) |
 
 하네스를 켜려면 clone 뒤 한 번: `git config core.hooksPath .githooks`
 하네스 시험: `py -3 -m unittest discover -s .claude/hooks/tests` (macOS/Linux는 `python3`)

@@ -27,13 +27,13 @@
    │      - 기획 토론 → 요구공학 → 분석·설계 → 구현 → README → 제출 문서 재료
    │      - .claude/ 하네스 전체가 자동 적용 (AGENTS.md, Hook, 권한, 스킬)
    │
-   ├──▶ Inspector: Codex (codex exec -s read-only, worktree) / Claude 새 세션 (dontAsk)
+   ├──▶ Inspector: Codex (codex exec -s read-only, worktree) / Claude: 앱의 새 세션(I-02~I-04), 맥락 없는 하위 Agent(I-05~, D-75)
    │      - 기준선과 마일스톤 끝 독립 검토, AGENTS.md를 읽음
    │
    └──▶ 초기 설계 Agent: Claude (Cowork 대화, 클라우드) — 끝남
           - 자료 분석, 착수(0단계) 문서, 하네스 v0.1~v0.5, 이관 문서(private/HANDOFF.md)
 
- 공통: git hook(커밋·push 시점, 누가 커밋하든) → CI (push 후 같은 검사 반복)
+ 공통: git hook(커밋·push 시점, 누가 커밋하든). CI는 만들지 않음 (3절 L4)
 ```
 
 - 주 작업 Agent는 프로젝트 폴더에서 실행한 Claude Code라서 `.claude/` 하네스가 **작업 내내 실제로 발동**한다.
@@ -55,9 +55,9 @@
 | L1 Claude Code Hook | `.claude/settings.json` → `harness.py` | 강제 (도구 실행 전·후·종료) | 로컬 Claude Code 세션 |
 | L2 권한 | `settings.json`의 allow/deny, `claude -p --permission-mode`, `codex -s read-only` | 강제 | 로컬 세션 |
 | L3 git hook | `.githooks/` → `harness.py` | 강제 (커밋·push 시점) | 이 저장소에 커밋하는 모두 |
-| L4 CI | GitHub Actions (7단계에서 추가) | 강제 (push 후) | 원격 저장소 |
+| L4 CI | 만들지 않음 (2026-12-15 기준. 계획은 GitHub Actions) | — | — |
 
-git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`를 막고, L4에서 같은 검사를 다시 돈다.
+git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`를 막는다. 계획한 L4(CI)는 만들지 않아, Claude Code 밖(사람의 터미널, Codex)에서 `--no-verify`로 만든 커밋을 다시 잡는 층은 없다(알려진 한계). 대신 pre-push가 전체 시험을 돌리고, push 때마다 Agent가 `scan-tree`·gitleaks·커밋 메시지 AI 표기 검사를 돌렸다 (D-63, E-04, E-05).
 
 ## 4. 단계 관문 (Phase Gate)
 
@@ -137,12 +137,12 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 | systematic-debugging | obra/superpowers (MIT) | 원인부터 찾음 | 실패 시 |
 | verification-before-completion | obra/superpowers (MIT) | 증거 없이 완료 주장 금지 | 완료 전 |
 | using-git-worktrees | obra/superpowers (MIT) | Inspection 격리 | Inspection |
-| openui | thesysdev (라이선스 없음) | 생성형 UI 앱 구성 지침 | **로컬 전용 설치** (D-17, D-24). 스킬은 계속 로컬 참고만. 제품은 MIT인 OpenUI 브라우저 번들을 씀 (D-48, D-37 H-07을 바꿈) |
+| openui | thesysdev (라이선스 없음) | 생성형 UI 앱 구성 지침 | **로컬 전용 설치** (D-17, D-24). 스킬은 계속 로컬 참고만. 제품은 Next.js 화면에서 MIT인 `@openuidev/react-lang`을 씀 (D-48이 D-37 H-07을 바꾸고, 브라우저 번들 방식은 D-52가 다시 바꿈) |
 | DESIGN.md | VoltAgent/awesome-design-md (MIT) | 화면 디자인 일관성 | 쓰지 않음. 루트에 자체 `DESIGN.md`를 씀 (D-37 H-06) |
 
 ## 9. MCP (계획, 만들지 않음)
 
-상태 (2026-12-15): 아래 프로젝트 MCP 서버는 만들지 않았다. 화면 확인은 Playwright를 MCP가 아닌 Python 라이브러리로 시험에서 쓴다. 개발 중 Agent가 실제로 쓴 MCP(Context7 문서 찾기, Claude Code 데스크톱 앱의 내장 브라우저)는 사용자 계정·앱 쪽 연결이라 저장소에 설정이 없다 (README "이 저장소의 Agent·Harness 설정").
+상태 (2026-12-15): 아래 프로젝트 MCP 서버는 만들지 않았다. 화면 확인은 Playwright를 MCP가 아닌 Python 라이브러리로 시험에서 쓴다. 개발 중 Agent가 실제로 쓴 MCP(Claude Code 데스크톱 앱의 내장 브라우저·새 세션 시작, S-01의 PowerShell)는 사용자 계정·앱 쪽 연결이라 저장소에 설정이 없다. Context7은 월 한도 초과로 쓰지 못했다(R-10) (README "이 저장소의 Agent·Harness 설정").
 
 | 서버 | 종류 | 도구 (안) | 왜 |
 |---|---|---|---|
@@ -156,8 +156,8 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 |---|---|---|---|---|
 | 결정권자·오케스트레이터 | 사람 | 전부 | 범위·기준선·단계 전환·하네스 반영·공개·Key, 구현 Agent에 Contract 배정 | — |
 | 주 작업 Agent | Claude Code (로컬) | 사람이 고른 권한 모드 + allow 목록, Hook 적용 | Contract 범위의 문서·코드 작성, 테스트, 커밋 | 5절 L1 규칙 전부, 사람 승인 없는 push·공개 |
-| 초기 설계 Agent | Claude (Cowork 대화) | 프로젝트 폴더의 문서 쓰기 (`.claude/` 쓰기는 실행 환경이 거부) | 자료 분석, 착수 문서, 하네스 초안, 이관 문서 | 제품 코드, `.env`, 하네스 직접 반영 |
-| Inspector | Codex (`-s read-only`), Claude Code 새 세션 (앱의 별도 세션·별도 worktree, D-37) | 읽기, 테스트 실행 | 보고서 작성 | 파일 수정 |
+| 초기 설계 Agent | Claude (Cowork 대화) | 사람이 연결해 준 프로젝트 폴더의 파일 쓰기(`.claude/` 쓰기는 실행 환경이 거부), 사용자 PC의 PowerShell(사람이 설치한 MCP), 웹 검색·브라우저 (S-01) | 자료 분석, 착수 문서, 하네스 초안, 이관 문서 | 제품 코드, `.env`, 하네스 직접 반영 |
+| Inspector | Codex (`codex exec -s read-only`), Claude: I-02~I-04는 앱의 새 세션(D-37), I-05·I-06은 이 대화의 맥락을 넘기지 않는 하위 Agent(D-75). 모두 별도 worktree | 읽기. 시험 실행은 Claude 쪽(Codex는 읽기 전용 sandbox라 시험을 못 돌린 회차가 있음, S-14) | 보고서 작성 | 파일 수정 |
 
 ## 11. 수업 개념과의 대응
 
@@ -169,7 +169,7 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 | Sandbox·권한 | L2, Inspector 읽기 전용 |
 | Contract (Done when / 해선 안 되는 것. Not allowed는 이 저장소의 표기) | contract 스킬, `docs/contracts/` |
 | Traceability, Decision, Stale, Evidence, Gate | 7절, trace·evidence 스킬, 단계 관문 |
-| Subprocess, Orchestration | `codex exec`, 앱의 새 세션 (H-01, H-02, D-37). `claude -p`는 CLI 로그인 만료로 쓰지 않음 |
+| Subprocess, Orchestration | `codex exec`, 앱의 새 세션 (H-01, H-02, D-37), I-05부터 Claude Inspector는 하위 Agent (D-75). `claude -p`는 CLI 로그인 만료로 쓰지 않음 |
 | Ledger | 마크다운 기록 체계 (H-03) |
 | Test Oracle | spec-oracle 스킬, 보호된 `tests/oracle/` |
 | Inspection | inspection 스킬 (새 세션·worktree·회차 제한. 상한 3은 실습 과제 2에서 정한 값) |
@@ -187,9 +187,9 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 | H-08 | 로컬 Claude Code 업데이트 | **결정 (D-20)**: 2.1.92 → 2.1.346 |
 | H-10 | 개발 하네스를 공개 저장소에 넣을까? | **결정 (D-23)**: 넣는다. 로컬 전용 파일과 라이선스 없는 OpenUI 스킬만 제외 |
 | H-09 | 커밋 작성자 표기 끄기 | `settings.json`에 `attribution.commit = ""` 추가 (v0.2). 설정이 무시되는 보고가 있어 commit-msg hook이 최종 관문 (**D-21**) |
-| H-02 | Inspector 구성 | **결정 (D-37)**: Codex(다른 회사) 1명 + Claude Code 새 세션(앱의 별도 세션·별도 worktree·읽기만) 1명, 최대 3회차(실습 과제 2에서 정한 값), C-01 기준선과 M1·M2 끝 |
+| H-02 | Inspector 구성 | **결정 (D-37)**: Codex(다른 회사) 1명 + Claude Code 새 세션(앱의 별도 세션·별도 worktree·읽기만) 1명, 최대 3회차(실습 과제 2에서 정한 값), C-01 기준선과 M1·M2 끝. I-05부터 Claude 쪽은 맥락 없는 하위 Agent (D-75) |
 | H-03 | Ledger 도구를 쓸까? | **결정 (D-37)**: 쓰지 않고 마크다운 기록 체계로 대체. 배포받은 도구 코드를 공개 저장소에 넣는 것이 애매하고, 이 세션에는 Hook이 걸리지 않아 자동 기록이 안 됨 |
 | H-04 | 주석 정책 (강의: "에이전트와 코드 작성 시 주석을 남기지 마라") 채택? | **결정 (D-37)**: 채택. 단 공개 함수의 docstring에 요구 ID는 허용 |
 | H-05 | 강제 규칙(5절)에 더하거나 뺄 것 | **결정 (D-37)**: 바꾸지 않음. 알려진 한계는 기록만 한다: F-E1(Bash로 보호 파일을 덮어쓰는 것은 못 막음), F-E2(읽기 전용 hook 경로 조회도 거절), 커밋 명령과 한 줄에 있는 뒤쪽 `-n`(예: `grep -n`)이나 그 옵션 이름이 든 글자를 hook 우회로 오인해 거절. 피하는 법: 커밋은 따로 실행하고, 그런 글자를 쓰는 스크립트는 파일로 만들어 실행 |
 | H-06 | DESIGN.md 후보 | **결정 (D-37)**: 외부 후보를 쓰지 않고 자체 `DESIGN.md`(밝은 바탕, 정보 밀도 높은 금융 리서치 화면, 출처 표시를 가장 눈에 띄게) |
-| H-07 | 생성형 UI(답변을 글이 아니라 화면 구성요소로) | **D-48로 바뀜**: OpenUI 브라우저 번들(MIT)을 넣고 Claude가 OpenUI Lang을 씀. 바꾸기 전 **결정 (D-37)**: Claude가 화면 구성을 도구 호출 JSON으로 고르고, 값은 코드가 계산 기록에서 채워 서버 템플릿(H-11)으로 그림. OpenUI 안 씀. 인용과 도구 호출을 한 요청에 함께 쓸 수 있는지는 M2 구현 때 확인(안 되면 구성 선택을 따로 호출) |
+| H-07 | 생성형 UI(답변을 글이 아니라 화면 구성요소로) | **D-48·D-52로 바뀜**: Next.js 화면에서 OpenUI(`@openuidev/react-lang`, MIT)로 그리고 Claude가 OpenUI Lang을 씀 (처음 정한 브라우저 번들 방식은 D-52가 바꿈). 바꾸기 전 **결정 (D-37)**: Claude가 화면 구성을 도구 호출 JSON으로 고르고, 값은 코드가 계산 기록에서 채워 서버 템플릿(H-11)으로 그림. OpenUI 안 씀. 인용과 도구 호출을 한 요청에 함께 쓸 수 있는지는 M2 구현 때 확인(안 되면 구성 선택을 따로 호출) |

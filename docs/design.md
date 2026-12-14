@@ -298,7 +298,7 @@ sequenceDiagram
 
 | ID | 질문 | Agent 추천 (= 결정, D-37) | 까닭 |
 |---|---|---|---|
-| H-02 | Inspector 구성 | Claude Code **새 세션**(앱에서 별도 세션, 별도 worktree, 읽기만) 1명 + Codex 1명(로그인돼 있으면), 최대 3회차. C-01 기준선 검토와 M1·M2 끝 | 강의의 "새 세션·worktree·회차 제한". Codex는 이 PC에 설치돼 있음(`~/.local/bin/codex.cmd`), 로그인 여부는 미확인 |
+| H-02 | Inspector 구성 | Claude Code **새 세션**(앱에서 별도 세션, 별도 worktree, 읽기만) 1명 + Codex 1명(로그인돼 있으면), 최대 3회차. C-01 기준선 검토와 M1·M2 끝. I-05부터 Claude 쪽은 맥락 없는 하위 Agent (D-75) | 강의의 "새 세션·worktree·회차 제한". Codex는 이 PC에 설치돼 있음(`~/.local/bin/codex.cmd`), 로그인 여부는 미확인 |
 | H-03 | Ledger 도구 | 쓰지 않음. 마크다운 기록(decisions·contracts·evidence·sessions·worklog)으로 대신 | 기존 안 그대로 |
 | H-04 | 주석 정책 | 채택: 코드 주석 없음, 이름과 구조로 드러냄. 공개 함수 docstring에 요구 ID만 허용 | 기존 안 그대로 |
 | H-05 | 강제 규칙 변경 | 지금은 바꾸지 않음. 알려진 한계(F-E1 Bash 경로, F-E2 읽기 전용 git config 거절, `git commit`과 같은 줄의 `-n` 오탐)는 하네스 설계 문서에 적어 둠 | 남은 시간. 하네스 변경 절차(D-27 뒤 미정)를 새로 정해야 함 |

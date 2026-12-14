@@ -1,0 +1,14 @@
+# A-01·A-06: 저장소 공개 여부 (2026-12-15 01:16 KST, 원격 main = d4e7ec1)
+$ gh repo view raymond1203/ThesisFlow-AI --json visibility,isPrivate,url,defaultBranchRef
+{"defaultBranchRef":{"name":"main"},"isPrivate":false,"url":"https://github.com/raymond1203/ThesisFlow-AI","visibility":"PUBLIC"}
+$ curl (로그인 없음) https://github.com/raymond1203/ThesisFlow-AI → HTTP 상태
+200
+$ curl (로그인 없음) https://api.github.com/repos/raymond1203/ThesisFlow-AI → private, visibility
+False public
+
+# 로그인하지 않은 브라우저(Claude Code 앱 내장 브라우저, 새 탭)로 저장소 첫 화면을 열고 페이지에서 읽은 값
+{"loggedOut": true, "publicLabel": true, "readmeFound": true,
+ "h2": ["Why — 왜 만들었나", "What — 무엇을 하나", "How — 설치와 실행", "구조", "이 저장소의 Agent·Harness 설정"],
+ "imgs": [{"src": "/raymond1203/ThesisFlow-AI/raw/main/docs/images/m2-chat.png", "complete": true, "w": 1440, "h": 900},
+          {"src": "/raymond1203/ThesisFlow-AI/raw/main/docs/images/demo.png", "complete": true, "w": 1440, "h": 900}],
+ "latestCommit": "d4e7ec1"}

@@ -1,0 +1,16 @@
+markdown 파일 62개 (외부 스킬 폴더 제외), 상대 링크 19개 확인, 깨진 링크 14개
+  깨짐: docs/inspection/I-04-R1-codex.md docs/milestones/M2-plan.md:150
+  깨짐: docs/inspection/I-04-R1-codex.md docs/srs.md:117
+  깨짐: docs/inspection/I-04-R1-codex.md docs/srs.md:170
+  깨짐: docs/inspection/I-04-R1-codex.md docs/milestones/M2-plan.md:163
+  깨짐: docs/inspection/I-04-R1-codex.md docs/design.md:388
+  깨짐: docs/inspection/I-04-R1-codex.md docs/milestones/M2-plan.md:127
+  깨짐: docs/inspection/I-04-R1-codex.md docs/design.md:340
+  깨짐: docs/inspection/I-04-R1-codex.md docs/design.md:341
+  깨짐: docs/inspection/I-04-R1-codex.md docs/design.md:446
+  깨짐: docs/inspection/I-04-R1-codex.md tests/oracle/test_screen.py:72
+  깨짐: docs/inspection/I-04-R1-codex.md tests/oracle/test_real_mode.py:56
+  깨짐: docs/inspection/I-04-R1-codex.md docs/contracts/C-05-m2-planning.md:10
+  깨짐: docs/inspection/I-04-R1-codex.md docs/decisions.md:71
+  깨짐: docs/inspection/I-04-R1-codex.md docs/milestones/M2-plan.md:27
+README 이미지: [('docs/images/m2-chat.png', True), ('docs/images/demo.png', True)]
