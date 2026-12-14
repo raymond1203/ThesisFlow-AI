@@ -8,11 +8,19 @@ from app.llm import TextBlock
 
 MARKER = re.compile(r"\[(사실|해석|가정)\]")
 NUMBER_FIX = "(수치 확인 필요)"
-AMOUNT_UNITS = {"million": 1e6, "billion": 1e9, "백만": 1e6, "억": 1e8, "조": 1e12}
+AMOUNT_UNITS = {"million": 1e6, "billion": 1e9, "백만": 1e6, "억": 1e8, "조": 1e12, "만": 1e4}
 _NUM = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
 _UNIT = r"million|billion|백만|억|조"
-NUMBER = re.compile(rf"\$\s*(?P<a>{_NUM})(?:\s*(?P<au>{_UNIT}))?|(?P<b>{_NUM})\s*(?P<bu>{_UNIT})|(?P<p>{_NUM})\s*%",
-                    re.IGNORECASE)
+# 검사기 4절의 수치 찾기 (T-04d). D-51: 붙여 쓴 부호(−, -, +)와 금액 단위 "만"·"달러"(수 바로 뒤).
+# 하이픈은 글자·숫자 바로 뒤면 범위·양식 이름(10-K, 10-12%)의 일부라 부호로 세지 않는다.
+NUMBER = re.compile(
+    rf"(?P<s>[−+]|(?<![\w.,])-)?"
+    rf"(?:\$\s*(?P<s2>[−+-])?(?P<a>{_NUM})(?:\s*(?P<au>{_UNIT}|만))?"
+    rf"|(?P<b>{_NUM})\s*(?P<bu>{_UNIT})"
+    rf"|(?<![A-Za-z\d.,])(?P<m>{_NUM})\s*만"
+    rf"|(?P<d>{_NUM})달러"
+    rf"|(?P<p>{_NUM})\s*%)",
+    re.IGNORECASE)
 
 
 @dataclass
@@ -88,16 +96,25 @@ def normalize_ws(text: str) -> str:
 
 
 def number_matches(match: re.Match, allowed: list[float]) -> bool:
+    """T-04d: 답이 쓴 자릿수와 단위로 반올림해 같으면 같다. 부호를 붙여 썼으면 부호까지, 아니면 크기만 (D-51)."""
     if match.group("a") is not None:
         raw, scale = match.group("a"), AMOUNT_UNITS.get((match.group("au") or "").lower(), 1.0)
     elif match.group("b") is not None:
         raw, scale = match.group("b"), AMOUNT_UNITS[match.group("bu").lower()]
+    elif match.group("m") is not None:
+        raw, scale = match.group("m"), AMOUNT_UNITS["만"]
+    elif match.group("d") is not None:
+        raw, scale = match.group("d"), 1.0
     else:
         raw, scale = match.group("p"), 0.01
     digits = raw.replace(",", "")
     decimals = len(digits.split(".")[1]) if "." in digits else 0
     number = float(digits)
-    return any(abs(round(abs(v) / scale, decimals) - number) < 1e-9 for v in allowed)
+    mark = match.group("s") or match.group("s2")
+    if mark is None:
+        return any(abs(round(abs(v) / scale, decimals) - number) < 1e-9 for v in allowed)
+    signed = number if mark == "+" else -number
+    return any(abs(round(v / scale, decimals) - signed) < 1e-9 for v in allowed)
 
 
 @dataclass

@@ -1,7 +1,7 @@
 """오라클의 판정 규칙. 구현 코드와 따로 SRS 문장에서 옮겼다 (spec-oracle).
 
 - 인용이 "그대로 들어 있음": FR-04 T-04c (Q-16)
-- 답의 수치와 "같음": FR-04 T-04d (Q-14)
+- 답의 수치와 "같음": FR-04 T-04d (Q-14). M2부터 부호와 금액 단위 "달러"·"만" (D-51)
 - 기준 시각: FR-03 (Q-08), KST 분 단위 입력을 그 분의 0초로
 - 계산식: FR-05 (증가율 = (이번 − 이전) ÷ |이전|)
 """
@@ -33,14 +33,19 @@ def to_kst_minute(moment: datetime) -> str:
     return moment.astimezone(KST).strftime("%Y-%m-%d %H:%M")
 
 
-AMOUNT_UNITS = {"million": 1e6, "billion": 1e9, "백만": 1e6, "억": 1e8, "조": 1e12}
+AMOUNT_UNITS = {"million": 1e6, "billion": 1e9, "백만": 1e6, "억": 1e8, "조": 1e12, "만": 1e4}
 _NUM = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
 _UNIT = r"million|billion|백만|억|조"
+# D-51: 부호(−, -, +)를 "붙여 쓴" 수치. 하이픈은 글자·숫자 바로 뒤면 범위·양식 이름(10-K, 10-12%)의 일부로 보고 부호로 세지 않는다.
+_SIGN = r"(?P<sign>[−+]|(?<![\w.,])-)?"
 AMOUNT_RE = re.compile(
-    rf"\$\s*(?P<num>{_NUM})(?:\s*(?P<unit>{_UNIT}))?|(?P<num2>{_NUM})\s*(?P<unit2>{_UNIT})",
+    rf"{_SIGN}(?:\$\s*(?P<sign_in>[−+-])?(?P<num>{_NUM})(?:\s*(?P<unit>{_UNIT}|만))?"
+    rf"|(?P<num2>{_NUM})\s*(?P<unit2>{_UNIT})"
+    rf"|(?<![A-Za-z\d.,])(?P<num3>{_NUM})\s*만"      # D-51 "만"(예: "1,234만 달러"). FY2025만처럼 연도 표기에 붙은 것은 제외
+    rf"|(?P<num4>{_NUM})달러)",                    # D-51 "달러"(수 바로 뒤, 예: "60,922,000,000달러")
     re.IGNORECASE,
 )
-PERCENT_RE = re.compile(rf"(?P<num>{_NUM})\s*%")
+PERCENT_RE = re.compile(rf"{_SIGN}(?P<num>{_NUM})\s*%")
 
 
 @dataclass(frozen=True)
@@ -49,36 +54,54 @@ class Mention:
     number: float
     decimals: int
     scale: float
+    sign: int = 0      # 0 = 부호 없이 씀, 1 = "+", -1 = "−"·"-" (D-51)
 
 
-def _mention(raw: str, num: str, scale: float) -> Mention:
+def _sign(*marks: str | None) -> int:
+    mark = next((m for m in marks if m), None)
+    return 0 if mark is None else (1 if mark == "+" else -1)
+
+
+def _mention(raw: str, num: str, scale: float, sign: int = 0) -> Mention:
     digits = num.replace(",", "")
     decimals = len(digits.split(".")[1]) if "." in digits else 0
-    return Mention(raw=raw, number=float(digits), decimals=decimals, scale=scale)
+    return Mention(raw=raw, number=float(digits), decimals=decimals, scale=scale, sign=sign)
 
 
 def numbers_in(text: str) -> list[Mention]:
-    """T-04d: 수치 = `$`나 금액 단위(million, billion, 백만, 억, 조)가 붙은 금액, `%`가 붙은 비율.
-    연도·분기 표기·양식 이름·날짜는 수치가 아님."""
+    """T-04d: 수치 = `$`나 금액 단위(million, billion, 백만, 억, 조, M2부터 "달러"·"만")가 붙은 금액, `%`가 붙은 비율.
+    연도·분기 표기·양식 이름·날짜는 수치가 아님. 부호를 붙여 쓰면 부호도 함께 읽는다 (D-51)."""
     found: list[Mention] = []
     for m in AMOUNT_RE.finditer(text):
+        sign = _sign(m.group("sign"), m.group("sign_in"))
         if m.group("num") is not None:
             unit = (m.group("unit") or "").lower()
-            found.append(_mention(m.group(0), m.group("num"), AMOUNT_UNITS.get(unit, 1.0)))
+            found.append(_mention(m.group(0), m.group("num"), AMOUNT_UNITS.get(unit, 1.0), sign))
+        elif m.group("num2") is not None:
+            found.append(_mention(m.group(0), m.group("num2"), AMOUNT_UNITS[m.group("unit2").lower()], sign))
+        elif m.group("num3") is not None:
+            found.append(_mention(m.group(0), m.group("num3"), AMOUNT_UNITS["만"], sign))
         else:
-            found.append(_mention(m.group(0), m.group("num2"), AMOUNT_UNITS[m.group("unit2").lower()]))
+            found.append(_mention(m.group(0), m.group("num4"), 1.0, sign))
     for m in PERCENT_RE.finditer(text):
-        found.append(_mention(m.group(0), m.group("num"), 0.01))
+        found.append(_mention(m.group(0), m.group("num"), 0.01, _sign(m.group("sign"))))
     return found
 
 
 def mention_matches(mention: Mention, allowed: list[float]) -> bool:
     """T-04d: 같음 = 그 값을 답이 쓴 자릿수와 단위로 반올림한 값과 같음
-    (예: 60,922,000,000 ↔ "$60.9 billion", 0.12344 ↔ "12.3%")."""
+    (예: 60,922,000,000 ↔ "$60.9 billion", 0.12344 ↔ "12.3%").
+    D-51: 부호를 붙여 쓴 수치는 값과 부호까지 같아야 하고, 부호 없이 쓴 수치는 크기만 비교한다
+    (예: −0.123 ↔ "−12.3%"는 같음, "+12.3%"는 다름)."""
     for value in allowed:
-        shown = round(abs(value) / mention.scale, mention.decimals)
-        if abs(shown - mention.number) < 1e-9:
-            return True
+        if mention.sign:
+            shown = round(value / mention.scale, mention.decimals)
+            if abs(shown - mention.sign * mention.number) < 1e-9:
+                return True
+        else:
+            shown = round(abs(value) / mention.scale, mention.decimals)
+            if abs(shown - mention.number) < 1e-9:
+                return True
     return False
 
 
