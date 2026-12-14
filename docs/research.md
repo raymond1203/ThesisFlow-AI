@@ -212,3 +212,23 @@ M2 타당성 평가(`docs/milestones/M2-feasibility.md`)가 짚은 외부 사실
 **Agent 해석**
 - M1 표 `facts.val`과 `calc_records.result`는 SQLite `REAL`(8바이트)이다. PostgreSQL `real`로 옮기면 600억 단위 XBRL 값의 자릿수가 바뀌므로 `double precision`으로 옮긴다. 열 이름 `end`는 다른 이름으로 바꾼다. 설계 M2 절에 이전 규칙으로 적는다.
 - 데모 모드의 외부 요청 0건(T-09b)을 지키려면 `web` 컨테이너와 빌드에 `NEXT_TELEMETRY_DISABLED=1`을 둔다.
+
+## R-13 Next.js Route Handler로 넘기기, Node 연결 감시, Compose 문법 (확인일 2026-12-14)
+
+I-04 1회차 지적(Claude F-5, Codex F-1, Claude F-6)을 처리하려고 확인했다. 실험은 저장소 밖 임시 폴더에서 했고 제품 코드와 Claude 호출은 없다.
+
+**실험으로 확인한 사실** (Next.js 16.5.1, Node v24, Windows 11)
+- `app/api/[...path]/route.ts` 하나가 요청마다 `process.env.API_ORIGIN`을 읽어 같은 경로·쿼리·본문으로 `fetch`하고 `new Response(upstream.body, …)`로 돌려주게 했다. `API_ORIGIN` 없이 `next build`한 뒤 `next start` 때만 주었더니, `GET /api/status?x=1`과 `POST`(본문 포함)가 가짜 api에 그대로 닿았다. 빌드 결과에 주소가 박히지 않는다.
+- 가짜 api가 NDJSON 네 줄을 1초 간격으로 흘릴 때 `web`을 거쳐 받은 시각: 0.02초, 1.02초, 2.02초, 3.02초. Route Handler가 응답을 모으지 않고 넘긴다. `content-type: application/x-ndjson`도 그대로.
+- `NODE_OPTIONS=--import`로 `net.Socket.prototype.connect`를 감싼 모듈(localhost 밖이면 막고 파일에 기록)을 싣고 `next start`를 띄웠다. 서버 코드가 문서용 주소 `203.0.113.1`에 `fetch`하자 막히고(`net-guard: blocked 203.0.113.1:80`) 기록 1줄이 남았다. 같은 서버의 localhost 넘김은 그대로 됐다.
+
+**문서로 확인한 사실** (docs.docker.com, 2026-12-14, 하위 Agent가 읽고 짧게 인용)
+- Compose `env_file`은 목록 원소를 `path`·`required`를 가진 매핑으로 쓸 수 있고, `required`의 기본값은 `true`, `false`면 파일이 없을 때 Compose가 그 항목을 조용히 건너뛴다 (reference/compose-file/container-spec). `required`가 들어온 Compose 판은 그 쪽에 적혀 있지 않다. 이 PC는 Compose v5.6.1.
+- `depends_on`의 긴 문법 `condition: service_healthy`는 의존 서비스가 healthcheck로 healthy가 된 뒤 시작한다. 짧은 문법은 기다리지 않는다 (reference/compose-file/workload-spec).
+- `healthcheck`의 `test`는 목록이면 첫 원소가 `NONE`·`CMD`·`CMD-SHELL`이고, `interval`·`timeout`·`start_period`는 기간 값, `retries`는 예시에 있다 (workload-spec).
+- 빌드 클라이언트는 빌드 맥락 맨 위의 `.dockerignore`를 읽어 맞는 파일을 맥락에서 뺀다. 이 문서에 `.gitignore`는 나오지 않는다 (build/concepts/context).
+
+**Agent 해석**
+- `rewrites` 대신 Route Handler 하나로 넘기면 "주소를 실행 때 읽는가"와 "흐름을 모으는가" 두 물음이 함께 풀린다. 화면 시험은 무작위 포트의 api를 `API_ORIGIN`으로 줄 수 있다 (설계 10.4·10.8).
+- `web` 서버의 바깥 연결 0건(T-09b M2)은 이 감시 모듈로 잴 수 있다. 감시 모듈은 기대 결과를 담지 않는 측정 도구라 `tests/support/`에 둔다.
+- `.gitignore`가 빌드 맥락을 막는다는 근거가 없으므로 `.dockerignore`를 따로 둔다.
