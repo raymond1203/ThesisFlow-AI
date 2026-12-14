@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from app.answer import AnswerService, recording_name  # noqa: E402
+from app.genui import recorded_table  # noqa: E402
 from app.calc import CalcService  # noqa: E402
 from app.clock import SystemClock  # noqa: E402
 from app.config import load_settings_from_env  # noqa: E402
@@ -155,6 +156,7 @@ def record() -> None:
                 "cutoff_kst": cutoff, "cutoff_utc": cutoff_utc, "model": answer.model,
                 "recording_started_at_utc": utc_iso(started), "recorded_at_utc": utc_iso(datetime.now(timezone.utc)),
                 "passages_sent": [p["passage_id"] for p in found.passages],
+                "calc_table": recorded_table(records),
                 "blocks": [{"text": b.text, "citations": [{"cited_text": c.cited_text, "source": c.source}
                                                           for c in b.citations]} for b in answer.blocks],
             }

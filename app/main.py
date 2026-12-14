@@ -16,6 +16,7 @@ from app import calc as calc_module
 from app.answer import Answer, AnswerFailed, AnswerService, DemoAnswers
 from app.calc import CalcService
 from app.chat import ChatService
+from app import genui
 from app.claims import split_claims, verify
 from app.clock import SystemClock
 from app.db import Database
@@ -48,6 +49,12 @@ class Written:
     records: list
     calcs: list[dict]
     answer: Answer
+
+
+@dataclass
+class Checked:
+    analysis_id: str
+    genui: genui.GenUI
 
 
 class InputError(Exception):
@@ -217,9 +224,11 @@ class App:
             answer = self.answers.answer(prep.question, found.passages, calcs, history)
         return Written(records, calcs, answer)
 
-    def check(self, prep: Prepared, keywords: str, found, written: Written) -> str:
-        """검사 단계: 주장 나누기 → 인용·수치 검사 → 저장. 저장한 분석 ID를 돌려준다."""
-        claims = split_claims(written.answer.blocks)
+    def check(self, prep: Prepared, keywords: str, found, written: Written) -> Checked:
+        """검사 단계: 생성형 UI 블록 떼기·검사 → 주장 나누기 → 인용·수치 검사 → 저장 (설계 10.4·10.5)."""
+        extracted = genui.extract(written.answer.blocks)
+        ui = genui.review(extracted, written.calcs, written.answer.recorded_calc_table, demo=self.demo_mode)
+        claims = split_claims(extracted.blocks)
         report = verify(claims, self.passage, prep.cutoff_utc, written.calcs)
         analysis_id = uuid.uuid4().hex[:12]
         now = self.now_text()
@@ -237,9 +246,10 @@ class App:
                               (f"{claim_id}-{i}", claim_id, self.passage(cit.passage_id)["accession"], cit.passage_id,
                                cit.cited_text))
         calc_module.store(self.db, written.records, prep.cutoff_utc, now, analysis_id)
-        self.log.info("analysis %s stored claims=%d removed_citations=%d replaced_numbers=%d", analysis_id,
-                      len(claims), report.removed_citations, report.replaced_numbers)
-        return analysis_id
+        self.log.info("analysis %s stored claims=%d removed_citations=%d replaced_numbers=%d genui=%s",
+                      analysis_id, len(claims), report.removed_citations, report.replaced_numbers,
+                      "shown" if ui.program else (f"dropped:{ui.dropped}" if ui.dropped else "none"))
+        return Checked(analysis_id, ui)
 
     def no_evidence(self, prep: Prepared, keywords: str, found) -> dict:
         return {"status": "no_evidence", "message": NO_EVIDENCE, "claims": [], "keywords": keywords,
@@ -259,8 +269,8 @@ class App:
             written = self.write(prep, found)
         except AnswerFailed as exc:
             return self.failed(prep.question, "답 생성", exc.reason)
-        analysis_id = self.check(prep, keywords, found, written)
-        return 200, {"status": "ok", **self.load_analysis(analysis_id)}
+        checked = self.check(prep, keywords, found, written)
+        return 200, {"status": "ok", **self.load_analysis(checked.analysis_id)}
 
     def record_failure(self, question: str, stage: str, reason: str) -> str:
         """IF-03: 실패를 job_failures에 남기고 화면에 보일 문구를 돌려준다."""

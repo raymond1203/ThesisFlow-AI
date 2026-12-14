@@ -230,3 +230,22 @@ code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; }
   .source { position: static; max-height: none; }
   .msg-user { max-width: 100%; }
 }
+
+/* 생성형 UI 표 (FR-11, 설계 10.5) */
+.genui {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--page);
+  overflow-x: auto;
+}
+.genui-panel { display: grid; gap: 14px; }
+.calc-table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.calc-table caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+.calc-table th, .calc-table td { padding: 6px 10px; border-bottom: 1px solid var(--rule); }
+.calc-table thead th { text-align: right; font-weight: 600; color: var(--muted); }
+.calc-table thead th:first-child, .calc-table tbody th { text-align: left; }
+.calc-table tbody th { font-weight: 500; }
+.calc-table td { text-align: right; white-space: nowrap; }
+.genui-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }

@@ -78,8 +78,9 @@ class ChatService:
                 return
             stage = "checking"
             yield {"type": "stage", "stage": stage}
-            analysis_id = core.check(prep, keywords, found, written)
-            yield {"type": "answer", "turn": self.record(conversation_id, prep, "ok", analysis_id=analysis_id)}
+            checked = core.check(prep, keywords, found, written)
+            yield {"type": "answer", "turn": self.record(conversation_id, prep, "ok", analysis_id=checked.analysis_id,
+                                                         ui=checked.genui)}
         except Exception as exc:  # 흐름이 열린 뒤에는 상태 코드를 바꿀 수 없어 error 줄로 알린다
             core.log.exception("chat turn failed at %s", stage)
             message = getattr(exc, "message", None) or "처리 중 오류가 나서 답을 저장하지 않음"
@@ -90,16 +91,20 @@ class ChatService:
         return {"type": "error", "stage": stage, "message": message}
 
     def record(self, conversation_id: str, prep, status: str, *, analysis_id: str | None = None,
-               message: str | None = None, detail: dict | None = None) -> dict:
+               message: str | None = None, detail: dict | None = None, ui=None) -> dict:
         turn_id = uuid.uuid4().hex[:12]
+        program = ui.program if ui else None
+        values = json.dumps(ui.calc_values, ensure_ascii=False) if program else None
+        dropped = ui.dropped if ui else None
         with self.db.tx() as c:
             seq = c.execute("SELECT COALESCE(MAX(seq), 0) + 1 FROM turns WHERE conversation_id=?",
                             (conversation_id,)).fetchone()[0]
             c.execute("INSERT INTO turns (turn_id, conversation_id, seq, created_at, question, question_id, tickers, "
-                      "cutoff_utc, cutoff_kst, status, analysis_id, message, detail) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                      "cutoff_utc, cutoff_kst, status, analysis_id, message, detail, genui, calc_values, genui_dropped) "
+                      "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                       (turn_id, conversation_id, seq, self.core.now_text(), prep.question, prep.question_id,
                        ",".join(prep.tickers), prep.cutoff_utc, prep.cutoff_kst, status, analysis_id, message,
-                       json.dumps(detail, ensure_ascii=False) if detail else None))
+                       json.dumps(detail, ensure_ascii=False) if detail else None, program, values, dropped))
         return self.turn_payload(self.db.one("SELECT * FROM turns WHERE turn_id=?", (turn_id,)))
 
     def turn_payload(self, row: dict) -> dict:
@@ -107,4 +112,6 @@ class ChatService:
                 "question": row["question"], "question_id": row["question_id"], "tickers": row["tickers"].split(","),
                 "cutoff_kst": row["cutoff_kst"], "status": row["status"], "message": row["message"],
                 "detail": json.loads(row["detail"]) if row["detail"] else None,
+                "genui": row["genui"], "calc_values": json.loads(row["calc_values"]) if row["calc_values"] else None,
+                "genui_dropped": row["genui_dropped"],
                 "answer": self.core.load_analysis(row["analysis_id"]) if row["analysis_id"] else None}

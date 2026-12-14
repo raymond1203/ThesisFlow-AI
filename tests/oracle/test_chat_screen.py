@@ -279,3 +279,87 @@ def test_IF03_failure_notice_in_chat(tmp_path, browser, stack):
     assert page.locator(".claim").count() == 0
     assert httpx.get(stack.base + "/api/analyses", timeout=30).json() == []
     page.context.close()
+
+
+# ---------- FR-11 생성형 UI 표 (T-11a·T-11c·T-11d 화면, T-11e) ----------
+# 기준의 출처 (docs/srs.md v1.1)
+# - T-11a: "표 구성요소가 그려지고, 표의 값 칸마다 글자가 그 칸이 가리키는 계산 기록(결과 또는 입력값)의 표시값과 같음"
+# - T-11c·T-11d: "화면에 생성형 UI가 없고, 주장 카드 수가 프로그램 없는 같은 답과 같고" (T-11d는 "브라우저 pageerror가 0건"도)
+# - T-11e: "데모 모드에서 생성형 UI가 든 답을 그림 → Playwright 네트워크 기록에서 localhost가 아닌 요청이 0건 (T-09b와 같은 조건)"
+# 요소 이름(.genui, [data-testid=calc-table], td[data-calc])은 설계 10.6의 약속이다.
+
+GENUI_GOOD = 'root = Panel([t])\nt = CalcTable("TST 순이익 비교", ["지표", "FY2024", "FY2025"], [["순이익", "C1", "C2"]])'
+GENUI_BAD = [
+    'root = Panel([t])\nt = CalcTable("순이익", ["지표", "값"], [["순이익", 120]])',
+    'root = Panel([t])\nt = CalcTable("순이익", ["지표", "값"], [["순이익", "C1"]',
+    'root = Panel([t])\nt = BarChart("순이익", ["C1", "C2"])',
+    'root = Panel([t])\nt = CalcTable("순이익", ["지표", "값"], [["순이익", "C999"]])',
+]
+
+
+def with_program(programs: list[str | None]):
+    queue = list(programs)
+
+    def build(params):
+        blocks = default_answer(params)
+        program = queue.pop(0) if queue else None
+        if program is not None:
+            blocks.append({"text": "\n<<<UI\n" + program + "\nUI>>>\n", "citations": []})
+        return blocks
+    return build
+
+
+def test_T11a_calc_table_cells_match_calc_records(tmp_path, browser, stack):
+    app, _ = real_app(tmp_path, FakeLLM(answer_builder=with_program([GENUI_GOOD])))
+    stack.use(app)
+    page, _, errors = open_chat(browser, stack)
+    ask_real(page, Q1, "TST", LATE)
+    wait_answers(page, 1)
+    table = page.locator(".genui [data-testid=calc-table]")
+    table.first.wait_for()
+    cells = page.locator(".genui td[data-calc]")
+    assert cells.count() >= 1
+    for i in range(cells.count()):
+        cell = cells.nth(i)
+        record = httpx.get(f"{stack.base}/api/calcs/{cell.get_attribute('data-calc')}", timeout=30).json()
+        assert cell.inner_text().strip() == record["display"]
+    assert errors == []
+    page.context.close()
+
+
+def test_T11c_T11d_bad_programs_hidden_and_claims_unchanged(tmp_path, browser, stack):
+    app, _ = real_app(tmp_path, FakeLLM(answer_builder=with_program([None, *GENUI_BAD])))
+    stack.use(app)
+    page, _, errors = open_chat(browser, stack)
+    for n in range(1, len(GENUI_BAD) + 2):
+        ask_real(page, Q1, "TST", LATE)
+        wait_answers(page, n)
+    answers = page.locator("#chat-log .msg-answer")
+    counts = [answers.nth(i).locator(".claim").count() for i in range(answers.count())]
+    assert counts[0] >= 1 and len(set(counts)) == 1
+    assert page.locator(".genui").count() == 0
+    assert errors == []
+    page.context.close()
+
+
+def test_T11e_demo_genui_answer_has_no_outside_requests(tmp_path, browser, stack):
+    import shutil
+    from pathlib import Path
+
+    demo_copy = tmp_path / "demo"
+    shutil.copytree(Path(__file__).resolve().parents[2] / "demo", demo_copy)
+    fixture = Path(__file__).resolve().parent / "fixtures" / "genui_demo" / "q1__20261213-0254.json"
+    shutil.copy(fixture, demo_copy / "recordings" / fixture.name)
+    stack.use(create_app(load_settings({}, data_dir=tmp_path / "data", demo_dir=demo_copy)))
+    page, requests, errors = open_chat(browser, stack)
+    page.locator(".suggestion").first.wait_for()
+    page.click(".suggestion[data-question-id=q1]")
+    page.select_option("#chip-cutoff", "2026-12-13 02:54")
+    page.click("#send")
+    wait_answers(page, 1)
+    page.locator(".genui [data-testid=calc-table]").first.wait_for()
+    assert page.locator(".genui td[data-calc]").count() >= 1
+    assert errors == []
+    page.context.close()
+    assert [u for u in requests if not is_local(u)] == []
+    assert stack.guard_lines() == []

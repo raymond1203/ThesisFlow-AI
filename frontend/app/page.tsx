@@ -17,6 +17,7 @@ import {
   splitCited,
   tickerList,
 } from "../lib/chat";
+import { GenUITable } from "../lib/genui";
 
 type Opened = { key: string; cited: string; passage: Passage };
 
@@ -307,6 +308,9 @@ function failedTurn(question: string, tickers: string[], cutoff: string, message
     message,
     detail: null,
     answer: null,
+    genui: null,
+    calc_values: null,
+    genui_dropped: null,
   };
 }
 
@@ -383,6 +387,7 @@ function AnswerMessage({ turn, opened, onCite }: { turn: Turn; opened: string | 
           </li>
         ))}
       </ol>
+      {turn.genui && turn.calc_values && <GenUITable program={turn.genui} values={turn.calc_values} />}
     </div>
   );
 }

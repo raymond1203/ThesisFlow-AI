@@ -5,6 +5,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from app.genui import numbered_rows
 from app.llm import FALLBACK_BETA, LLMError, LLMResponse, LLMTimeout, TextBlock, Citation
 
 ANSWER_SYSTEM = """당신은 미국 SEC 공시(10-K, 10-Q)를 읽는 투자 리서치 보조다. 제공된 검색 결과(공시 구간)와 계산 표만 근거로 한국어로 답한다.
@@ -12,7 +13,16 @@ ANSWER_SYSTEM = """당신은 미국 SEC 공시(10-K, 10-Q)를 읽는 투자 리�
 1. 답을 주장 4~8개로 쓴다. 각 주장은 새 줄에서 [사실], [해석], [가정] 가운데 하나로 시작한다. 서두나 맺음말 없이 첫 주장부터 쓴다.
 2. [사실] 주장은 반드시 검색 결과를 인용한다. 공시에 없는 내용은 [사실]로 쓰지 않는다.
 3. 금액·비율 수치는 계산 표에 있는 값만, 표에 적힌 표기 그대로 쓴다. 표에 없는 금액·비율은 쓰지 않는다. 연도·분기 표기는 써도 된다.
-4. 해석과 가정은 근거와 구분해 쓰고, 확실하지 않으면 그렇다고 쓴다."""
+4. 해석과 가정은 근거와 구분해 쓰고, 확실하지 않으면 그렇다고 쓴다.
+5. 계산 표의 수치를 비교하는 답이면 주장들 뒤에 비교 표 블록을 하나 덧붙일 수 있다. 줄 <<<UI 와 줄 UI>>> 사이에 아래 형식으로만 쓴다.
+   - 구성요소는 Panel과 CalcTable만 쓴다. 첫 줄은 root = Panel([표 이름들]), 나머지 줄은 표 이름 = CalcTable(제목, 열 이름 목록, 행 목록)이다.
+   - 각 행의 첫 칸은 이름표 글이고, 나머지 칸에는 수를 쓰지 않고 계산 표의 행 번호("C1" 같은)만 큰따옴표로 쓴다.
+   - 제목·열 이름·이름표에 금액·비율을 쓰지 않는다. 수, 연산자, @ 함수는 쓰지 않는다.
+   예:
+<<<UI
+root = Panel([rev])
+rev = CalcTable("매출 비교", ["지표", "FY2024", "FY2025"], [["매출", "C1", "C3"], ["매출 증가율", "C2", "C4"]])
+UI>>>"""
 
 TRANSLATE_SYSTEM = ("Convert the Korean investment research question into 5 to 10 English search keywords for SEC 10-K/10-Q "
                     "full-text search. Output only the keywords on one line, separated by spaces.")
@@ -55,12 +65,11 @@ def call_with_retry(llm, purpose: str, params: dict, log) -> LLMResponse:
 
 
 def calc_table(calcs: list[dict]) -> str:
+    """답 지시문의 계산 표. 행 번호 C<n>은 생성형 UI 표의 값 칸이 가리키는 번호다 (설계 10.5)."""
     lines = []
-    for c in calcs:
-        if c["status"] != "계산됨":
-            continue
+    for n, c in enumerate(numbered_rows(calcs), 1):
         source = ", ".join(sorted({f"{i['tag']} {i['accn']}" for i in c["inputs"]}))
-        lines.append(f"- {c['company']} {c['metric']} {c['period']}: {c['display']}  (출처: {source})")
+        lines.append(f"- C{n} {c['company']} {c['metric']} {c['period']}: {c['display']}  (출처: {source})")
     return "\n".join(lines) or "(계산된 수치 없음)"
 
 
@@ -79,6 +88,7 @@ class Answer:
     blocks: list[TextBlock]
     model: str
     recorded_cutoff_kst: str | None = None
+    recorded_calc_table: list[dict] | None = None
 
 
 class AnswerService:
@@ -133,4 +143,5 @@ class DemoAnswers:
         data = json.loads(path.read_text(encoding="utf-8"))
         blocks = [TextBlock(text=b["text"], citations=[Citation(**c) for c in b.get("citations", [])])
                   for b in data["blocks"]]
-        return Answer(blocks=blocks, model=data["model"], recorded_cutoff_kst=data["cutoff_kst"])
+        return Answer(blocks=blocks, model=data["model"], recorded_cutoff_kst=data["cutoff_kst"],
+                      recorded_calc_table=data.get("calc_table"))

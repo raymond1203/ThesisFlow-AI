@@ -34,6 +34,9 @@ export type Turn = {
   message: string | null;
   detail: { keywords?: string; documents_searched?: number } | null;
   answer: Analysis | null;
+  genui: string | null;
+  calc_values: Record<string, { calc_id: string; display: string; status: string }> | null;
+  genui_dropped: string | null;
 };
 export type Passage = {
   passage_id: string;

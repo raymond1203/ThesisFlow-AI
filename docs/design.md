@@ -408,8 +408,8 @@ STRING    := 큰따옴표 문자열 (역슬래시는 \" \\ 만)
 | `CalcTable` | `title`: 글, `columns`: 글 목록, `rows`: 글 목록의 목록 | 각 행의 첫 칸은 이름표(글), 나머지 칸은 그 요청 계산 표의 행 번호 `C<n>`만 |
 
   - 거부: 수치 리터럴, 연산자, `@` 내장 함수, 정의되지 않은 이름, 허용 목록 밖 구성요소, 없는 행 번호. 이름표·제목·열 이름에 T-04d의 수치 정의에 맞는 글(금액·비율)이 들어 있으면 거부한다(검사기 4절의 수치 찾기 규칙을 그대로 씀).
-  - 통과한 프로그램과 함께 `answer`에 `calc_values: {"C1": {"calc_id", "display", "status"}, …}`를 싣는다. 값은 서버가 계산 기록에서 채운다. 보류된 계산은 답 지시문의 표에 없어 번호가 없으므로 표에 넣을 수 없다(없는 행 번호로 거부, I-04 Claude F-3).
-- **브라우저 (`frontend/lib/genui.tsx`)**: 같은 두 구성요소를 `defineComponent`로 정의하고 `createLibrary`로 묶는다. `CalcTable`은 칸의 `C<n>`을 React 컨텍스트(그 턴의 `calc_values`)에서 찾아 `display`를 그린다. 브라우저도 값을 계산하지 않는다. `<Renderer>`의 `onError`가 오면 생성형 UI 칸을 숨긴다(이중 안전). 렌더러는 `"use client"` 구성요소 안에서만 쓴다 (R-10).
+  - 통과한 프로그램과 함께 `answer`에 `calc_values: {"C1": {"calc_id", "display", "status"}, …}`를 싣는다. 값은 서버가 계산 기록에서 채운다. 보류된 계산은 답 지시문의 표에 없어 번호가 없으므로 표에 넣을 수 없다(없는 행 번호로 거부, I-04 Claude F-3). 구현에서는 `answer` 줄의 `turn`에 `genui`(통과한 프로그램 원문), `calc_values`, `genui_dropped`(뺀 까닭)를 싣고 `turns` 표에 같이 저장한다. 답 지시문의 계산 표 각 줄은 `- C<n> 회사 지표 기간: 표시값`으로 시작하고, 지시문 규칙 5가 블록 형식을 예와 함께 준다 (C-06 ④).
+- **브라우저 (`frontend/lib/genui.tsx`)**: 같은 두 구성요소를 `defineComponent`로 정의하고 `createLibrary`로 묶는다. `CalcTable`은 칸의 `C<n>`을 React 컨텍스트(그 턴의 `calc_values`)에서 찾아 `display`를 그린다. 브라우저도 값을 계산하지 않는다. `<Renderer>`의 `onError`가 오면 생성형 UI 칸을 숨긴다(이중 안전). 렌더러는 `"use client"` 구성요소 안에서만 쓴다 (R-10). 렌더러는 프로그램이 가리키는 `C<n>`이 `calc_values`에 하나라도 없으면 그리지 않는다. 개발 서버(`next dev`)에서는 `@openuidev/react-lang`이 devtools를 CDN에서 불러오므로 시험·Compose·README 실행은 `next build`·`next start`만 쓴다 (D-72).
 - 차트 구성요소는 다음 반복 (D-62).
 
 ### 10.6 화면 (`web`) 구조와 요소 약속
@@ -435,7 +435,7 @@ STRING    := 큰따옴표 문자열 (역슬래시는 \" \\ 만)
 
 - 루트 `compose.yaml`, 이미지 정의는 `docker/api.Dockerfile`, `frontend/Dockerfile`.
 - `api`: Python 3.12 이미지 + uv, `uv sync --frozen --no-dev`, `python -m app`을 `THESISFLOW_HOST=0.0.0.0`, 포트 8000으로(호스트에서 `uv run python -m app`으로 띄우면 기본 127.0.0.1 그대로). 데이터 폴더 `/app/data`는 볼륨. 상태 검사(healthcheck)는 컨테이너 안에서 `/api/status`를 부르는 Python 한 줄. Key·User-Agent는 `env_file`(경로 `.env`, `required: false`)로만 받아 파일이 없어도 뜬다(데모 모드). `web`은 `depends_on`의 `condition: service_healthy`로 `api`가 healthy가 된 뒤 시작한다 (문법은 R-13).
-- `web`: 여러 단계 빌드(`npm ci` → `next build` → `next start`). 환경 변수는 `API_ORIGIN=http://api:8000`, `NEXT_TELEMETRY_DISABLED=1`(빌드와 실행 모두, T-09b·T-11e). `env_file` 없음. `api`가 healthy가 된 뒤 시작.
+- `web`: 여러 단계 빌드(`npm ci` → `next build` → `next start`). 환경 변수는 `API_ORIGIN=http://api:8000`, `NEXT_TELEMETRY_DISABLED=1`(빌드와 실행 모두, T-09b·T-11e). `env_file` 없음. `api`가 healthy가 된 뒤 시작. 빌드 단계에는 `OPENUI_TELEMETRY_DISABLED=1`, `DO_NOT_TRACK=1`도 둔다(`@openuidev/lang-core` 설치 스크립트의 원격 수집, D-72).
 - 빌드 맥락에서 빼는 것: 루트 `.dockerignore`에 `.env*`, `private/`, `data/`, `.git`, `.venv`, `frontend/node_modules`, `frontend/.next`. Dockerfile은 `COPY . .`을 쓰지 않고 필요한 경로(`api`: `app/`, `demo/`, `pyproject.toml`, `uv.lock` / `web`: `frontend/`의 소스와 잠금 파일)만 복사한다. `.gitignore`는 빌드 맥락에 적용되지 않는다 (R-13, I-04 Claude F-6). 구현에서는 `.claude/`(작업 트리 사본 `worktrees/`가 있음), `.githooks/`, `docs/`, `tests/`, `scripts/`도 뺀다 (C-06 ③).
 - 호스트에는 `web`의 `127.0.0.1:3000`만 연다. 처음 보는 PC에서 다른 포트와 덜 부딪히게 한다 (M2 계획 R-7).
 - 줄바꿈: 이미지 안에서 도는 셸 파일을 두지 않는다(명령은 Dockerfile `CMD`의 배열 형식). Windows에서 clone해도 줄바꿈 때문에 깨지지 않게 하려는 것.
@@ -476,3 +476,4 @@ STRING    := 큰따옴표 문자열 (역슬래시는 \" \\ 만)
 - 2026-12-14: I-04 1회차 Claude 지적 반영: 구간 ID 변경을 재녹화와 한 커밋으로(F-1), 데모 제안 흐름(F-2), 행 번호 규칙과 녹화 대조·`calc_values` 저장(F-3), 진행 상태 시험 나눔(F-4), Route Handler로 넘김과 Compose 문법 확인(F-5, R-13), `.dockerignore`(F-6), 채팅 경로 종목 등록(F-7), 복원 404(F-8), 명령 금지 범위(F-9), 실제 모드 이어 묻기 시험(F-10)
 - 2026-12-14: C-06 ① 채팅 API 구현에 맞춰 10.4 처리 순서 문장을 고침: 단계 함수 이름과, 진행 콜백 대신 생성기로 진행 줄을 내는 방식
 - 2026-12-14: C-06 ③ Compose 구현에 맞춰 10.2 이미지 태그 고정(`python:3.12.16-slim`, `node:24.24.0-slim`, uv 0.11.21), 10.7 `api` 실행 명령과 `.dockerignore`에 더 뺀 경로
+- 2026-12-14: C-06 ④ 생성형 UI 구현에 맞춰 10.5에 턴 필드 이름(`genui`, `calc_values`, `genui_dropped`)과 계산 표 행 번호 표기, 렌더러의 빠진 번호 처리, 개발 서버의 CDN 요청을 적고, 10.7에 OpenUI 설치 원격 수집 끄기(D-72)를 더함
