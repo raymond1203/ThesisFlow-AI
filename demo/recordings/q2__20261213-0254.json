@@ -10,128 +10,819 @@
  "cutoff_utc": "2026-12-12T17:54:00Z",
  "model": "claude-opus-5-5",
  "recording_started_at_utc": "2026-12-12T17:54:45Z",
- "recorded_at_utc": "2026-12-12T17:56:50Z",
+ "recorded_at_utc": "2026-12-14T11:13:28Z",
+ "round": "M2",
+ "round_started_at_utc": "2026-12-14T11:11:03Z",
  "passages_sent": [
-  "0000002488-26-000018-p0211",
-  "0001045810-26-000021-p0173",
-  "0000002488-26-000191-p0062",
-  "0001045810-26-000021-p0185",
-  "0000002488-26-000123-p0050",
-  "0000002488-26-000018-p0210",
-  "0001045810-26-000101-p0087",
-  "0001045810-26-000101-p0082",
-  "0001045810-26-000021-p0184",
-  "0001045810-26-000075-p0060",
-  "0000002488-26-000018-p0192",
-  "0000002488-26-000191-p0050"
+  "2488-0000002488-26-000018-p0211",
+  "1045810-0001045810-26-000021-p0173",
+  "2488-0000002488-26-000191-p0062",
+  "1045810-0001045810-26-000021-p0185",
+  "2488-0000002488-26-000123-p0050",
+  "2488-0000002488-26-000018-p0210",
+  "1045810-0001045810-26-000101-p0087",
+  "1045810-0001045810-26-000101-p0082",
+  "1045810-0001045810-26-000021-p0184",
+  "1045810-0001045810-26-000075-p0060",
+  "2488-0000002488-26-000018-p0192",
+  "2488-0000002488-26-000191-p0050"
+ ],
+ "calc_table": [
+  {
+   "row": "C1",
+   "company": "NVDA",
+   "metric": "매출",
+   "period": "FY2024",
+   "display": "$60.9 billion"
+  },
+  {
+   "row": "C2",
+   "company": "NVDA",
+   "metric": "매출 증가율",
+   "period": "FY2024",
+   "display": "125.9%"
+  },
+  {
+   "row": "C3",
+   "company": "NVDA",
+   "metric": "매출",
+   "period": "FY2025",
+   "display": "$130.5 billion"
+  },
+  {
+   "row": "C4",
+   "company": "NVDA",
+   "metric": "매출 증가율",
+   "period": "FY2025",
+   "display": "114.2%"
+  },
+  {
+   "row": "C5",
+   "company": "NVDA",
+   "metric": "매출",
+   "period": "FY2026",
+   "display": "$215.9 billion"
+  },
+  {
+   "row": "C6",
+   "company": "NVDA",
+   "metric": "매출 증가율",
+   "period": "FY2026",
+   "display": "65.5%"
+  },
+  {
+   "row": "C7",
+   "company": "NVDA",
+   "metric": "영업이익",
+   "period": "FY2024",
+   "display": "$33.0 billion"
+  },
+  {
+   "row": "C8",
+   "company": "NVDA",
+   "metric": "영업이익 증가율",
+   "period": "FY2024",
+   "display": "680.6%"
+  },
+  {
+   "row": "C9",
+   "company": "NVDA",
+   "metric": "영업이익",
+   "period": "FY2025",
+   "display": "$81.5 billion"
+  },
+  {
+   "row": "C10",
+   "company": "NVDA",
+   "metric": "영업이익 증가율",
+   "period": "FY2025",
+   "display": "147.0%"
+  },
+  {
+   "row": "C11",
+   "company": "NVDA",
+   "metric": "영업이익",
+   "period": "FY2026",
+   "display": "$130.4 billion"
+  },
+  {
+   "row": "C12",
+   "company": "NVDA",
+   "metric": "영업이익 증가율",
+   "period": "FY2026",
+   "display": "60.1%"
+  },
+  {
+   "row": "C13",
+   "company": "NVDA",
+   "metric": "순이익",
+   "period": "FY2024",
+   "display": "$29.8 billion"
+  },
+  {
+   "row": "C14",
+   "company": "NVDA",
+   "metric": "순이익 증가율",
+   "period": "FY2024",
+   "display": "581.3%"
+  },
+  {
+   "row": "C15",
+   "company": "NVDA",
+   "metric": "순이익",
+   "period": "FY2025",
+   "display": "$72.9 billion"
+  },
+  {
+   "row": "C16",
+   "company": "NVDA",
+   "metric": "순이익 증가율",
+   "period": "FY2025",
+   "display": "144.9%"
+  },
+  {
+   "row": "C17",
+   "company": "NVDA",
+   "metric": "순이익",
+   "period": "FY2026",
+   "display": "$120.1 billion"
+  },
+  {
+   "row": "C18",
+   "company": "NVDA",
+   "metric": "순이익 증가율",
+   "period": "FY2026",
+   "display": "64.7%"
+  },
+  {
+   "row": "C19",
+   "company": "NVDA",
+   "metric": "설비투자",
+   "period": "FY2024",
+   "display": "$1.1 billion"
+  },
+  {
+   "row": "C20",
+   "company": "NVDA",
+   "metric": "설비투자 증가율",
+   "period": "FY2024",
+   "display": "-41.7%"
+  },
+  {
+   "row": "C21",
+   "company": "NVDA",
+   "metric": "설비투자",
+   "period": "FY2025",
+   "display": "$3.2 billion"
+  },
+  {
+   "row": "C22",
+   "company": "NVDA",
+   "metric": "설비투자 증가율",
+   "period": "FY2025",
+   "display": "202.7%"
+  },
+  {
+   "row": "C23",
+   "company": "NVDA",
+   "metric": "설비투자",
+   "period": "FY2026",
+   "display": "$6.0 billion"
+  },
+  {
+   "row": "C24",
+   "company": "NVDA",
+   "metric": "설비투자 증가율",
+   "period": "FY2026",
+   "display": "86.7%"
+  },
+  {
+   "row": "C25",
+   "company": "NVDA",
+   "metric": "영업이익률",
+   "period": "FY2024",
+   "display": "54.1%"
+  },
+  {
+   "row": "C26",
+   "company": "NVDA",
+   "metric": "영업이익률",
+   "period": "FY2025",
+   "display": "62.4%"
+  },
+  {
+   "row": "C27",
+   "company": "NVDA",
+   "metric": "영업이익률",
+   "period": "FY2026",
+   "display": "60.4%"
+  },
+  {
+   "row": "C28",
+   "company": "NVDA",
+   "metric": "순이익률",
+   "period": "FY2024",
+   "display": "48.8%"
+  },
+  {
+   "row": "C29",
+   "company": "NVDA",
+   "metric": "순이익률",
+   "period": "FY2025",
+   "display": "55.8%"
+  },
+  {
+   "row": "C30",
+   "company": "NVDA",
+   "metric": "순이익률",
+   "period": "FY2026",
+   "display": "55.6%"
+  },
+  {
+   "row": "C31",
+   "company": "NVDA",
+   "metric": "매출",
+   "period": "FY2027 Q2",
+   "display": "$96.2 billion"
+  },
+  {
+   "row": "C32",
+   "company": "NVDA",
+   "metric": "매출 전년 같은 분기 대비",
+   "period": "FY2027 Q2",
+   "display": "105.9%"
+  },
+  {
+   "row": "C33",
+   "company": "NVDA",
+   "metric": "매출",
+   "period": "FY2027 Q3",
+   "display": "$115.8 billion"
+  },
+  {
+   "row": "C34",
+   "company": "NVDA",
+   "metric": "매출 전년 같은 분기 대비",
+   "period": "FY2027 Q3",
+   "display": "103.2%"
+  },
+  {
+   "row": "C35",
+   "company": "NVDA",
+   "metric": "영업이익",
+   "period": "FY2027 Q2",
+   "display": "$63.7 billion"
+  },
+  {
+   "row": "C36",
+   "company": "NVDA",
+   "metric": "영업이익 전년 같은 분기 대비",
+   "period": "FY2027 Q2",
+   "display": "124.1%"
+  },
+  {
+   "row": "C37",
+   "company": "NVDA",
+   "metric": "영업이익",
+   "period": "FY2027 Q3",
+   "display": "$77.5 billion"
+  },
+  {
+   "row": "C38",
+   "company": "NVDA",
+   "metric": "영업이익 전년 같은 분기 대비",
+   "period": "FY2027 Q3",
+   "display": "115.3%"
+  },
+  {
+   "row": "C39",
+   "company": "NVDA",
+   "metric": "순이익",
+   "period": "FY2027 Q2",
+   "display": "$59.7 billion"
+  },
+  {
+   "row": "C40",
+   "company": "NVDA",
+   "metric": "순이익 전년 같은 분기 대비",
+   "period": "FY2027 Q2",
+   "display": "125.9%"
+  },
+  {
+   "row": "C41",
+   "company": "NVDA",
+   "metric": "순이익",
+   "period": "FY2027 Q3",
+   "display": "$65.3 billion"
+  },
+  {
+   "row": "C42",
+   "company": "NVDA",
+   "metric": "순이익 전년 같은 분기 대비",
+   "period": "FY2027 Q3",
+   "display": "104.6%"
+  },
+  {
+   "row": "C43",
+   "company": "AMD",
+   "metric": "매출",
+   "period": "FY2023",
+   "display": "$22.7 billion"
+  },
+  {
+   "row": "C44",
+   "company": "AMD",
+   "metric": "매출 증가율",
+   "period": "FY2023",
+   "display": "-3.9%"
+  },
+  {
+   "row": "C45",
+   "company": "AMD",
+   "metric": "매출",
+   "period": "FY2024",
+   "display": "$25.8 billion"
+  },
+  {
+   "row": "C46",
+   "company": "AMD",
+   "metric": "매출 증가율",
+   "period": "FY2024",
+   "display": "13.7%"
+  },
+  {
+   "row": "C47",
+   "company": "AMD",
+   "metric": "매출",
+   "period": "FY2025",
+   "display": "$34.6 billion"
+  },
+  {
+   "row": "C48",
+   "company": "AMD",
+   "metric": "매출 증가율",
+   "period": "FY2025",
+   "display": "34.3%"
+  },
+  {
+   "row": "C49",
+   "company": "AMD",
+   "metric": "영업이익",
+   "period": "FY2023",
+   "display": "$401.0 million"
+  },
+  {
+   "row": "C50",
+   "company": "AMD",
+   "metric": "영업이익 증가율",
+   "period": "FY2023",
+   "display": "-68.3%"
+  },
+  {
+   "row": "C51",
+   "company": "AMD",
+   "metric": "영업이익",
+   "period": "FY2024",
+   "display": "$1.9 billion"
+  },
+  {
+   "row": "C52",
+   "company": "AMD",
+   "metric": "영업이익 증가율",
+   "period": "FY2024",
+   "display": "373.8%"
+  },
+  {
+   "row": "C53",
+   "company": "AMD",
+   "metric": "영업이익",
+   "period": "FY2025",
+   "display": "$3.7 billion"
+  },
+  {
+   "row": "C54",
+   "company": "AMD",
+   "metric": "영업이익 증가율",
+   "period": "FY2025",
+   "display": "94.4%"
+  },
+  {
+   "row": "C55",
+   "company": "AMD",
+   "metric": "순이익",
+   "period": "FY2023",
+   "display": "$854.0 million"
+  },
+  {
+   "row": "C56",
+   "company": "AMD",
+   "metric": "순이익 증가율",
+   "period": "FY2023",
+   "display": "-35.3%"
+  },
+  {
+   "row": "C57",
+   "company": "AMD",
+   "metric": "순이익",
+   "period": "FY2024",
+   "display": "$1.6 billion"
+  },
+  {
+   "row": "C58",
+   "company": "AMD",
+   "metric": "순이익 증가율",
+   "period": "FY2024",
+   "display": "92.2%"
+  },
+  {
+   "row": "C59",
+   "company": "AMD",
+   "metric": "순이익",
+   "period": "FY2025",
+   "display": "$4.3 billion"
+  },
+  {
+   "row": "C60",
+   "company": "AMD",
+   "metric": "순이익 증가율",
+   "period": "FY2025",
+   "display": "164.2%"
+  },
+  {
+   "row": "C61",
+   "company": "AMD",
+   "metric": "설비투자",
+   "period": "FY2023",
+   "display": "$546.0 million"
+  },
+  {
+   "row": "C62",
+   "company": "AMD",
+   "metric": "설비투자 증가율",
+   "period": "FY2023",
+   "display": "21.3%"
+  },
+  {
+   "row": "C63",
+   "company": "AMD",
+   "metric": "설비투자",
+   "period": "FY2024",
+   "display": "$636.0 million"
+  },
+  {
+   "row": "C64",
+   "company": "AMD",
+   "metric": "설비투자 증가율",
+   "period": "FY2024",
+   "display": "16.5%"
+  },
+  {
+   "row": "C65",
+   "company": "AMD",
+   "metric": "설비투자",
+   "period": "FY2025",
+   "display": "$974.0 million"
+  },
+  {
+   "row": "C66",
+   "company": "AMD",
+   "metric": "설비투자 증가율",
+   "period": "FY2025",
+   "display": "53.1%"
+  },
+  {
+   "row": "C67",
+   "company": "AMD",
+   "metric": "영업이익률",
+   "period": "FY2023",
+   "display": "1.8%"
+  },
+  {
+   "row": "C68",
+   "company": "AMD",
+   "metric": "영업이익률",
+   "period": "FY2024",
+   "display": "7.4%"
+  },
+  {
+   "row": "C69",
+   "company": "AMD",
+   "metric": "영업이익률",
+   "period": "FY2025",
+   "display": "10.7%"
+  },
+  {
+   "row": "C70",
+   "company": "AMD",
+   "metric": "순이익률",
+   "period": "FY2023",
+   "display": "3.8%"
+  },
+  {
+   "row": "C71",
+   "company": "AMD",
+   "metric": "순이익률",
+   "period": "FY2024",
+   "display": "6.4%"
+  },
+  {
+   "row": "C72",
+   "company": "AMD",
+   "metric": "순이익률",
+   "period": "FY2025",
+   "display": "12.5%"
+  },
+  {
+   "row": "C73",
+   "company": "AMD",
+   "metric": "매출",
+   "period": "FY2026 Q2",
+   "display": "$11.5 billion"
+  },
+  {
+   "row": "C74",
+   "company": "AMD",
+   "metric": "매출 전년 같은 분기 대비",
+   "period": "FY2026 Q2",
+   "display": "50.1%"
+  },
+  {
+   "row": "C75",
+   "company": "AMD",
+   "metric": "매출",
+   "period": "FY2026 Q3",
+   "display": "$13.4 billion"
+  },
+  {
+   "row": "C76",
+   "company": "AMD",
+   "metric": "매출 전년 같은 분기 대비",
+   "period": "FY2026 Q3",
+   "display": "44.7%"
+  },
+  {
+   "row": "C77",
+   "company": "AMD",
+   "metric": "영업이익",
+   "period": "FY2026 Q2",
+   "display": "$2.0 billion"
+  },
+  {
+   "row": "C78",
+   "company": "AMD",
+   "metric": "영업이익 전년 같은 분기 대비",
+   "period": "FY2026 Q2",
+   "display": "1585.1%"
+  },
+  {
+   "row": "C79",
+   "company": "AMD",
+   "metric": "영업이익",
+   "period": "FY2026 Q3",
+   "display": "$2.8 billion"
+  },
+  {
+   "row": "C80",
+   "company": "AMD",
+   "metric": "영업이익 전년 같은 분기 대비",
+   "period": "FY2026 Q3",
+   "display": "123.0%"
+  },
+  {
+   "row": "C81",
+   "company": "AMD",
+   "metric": "순이익",
+   "period": "FY2026 Q2",
+   "display": "$2.3 billion"
+  },
+  {
+   "row": "C82",
+   "company": "AMD",
+   "metric": "순이익 전년 같은 분기 대비",
+   "period": "FY2026 Q2",
+   "display": "163.4%"
+  },
+  {
+   "row": "C83",
+   "company": "AMD",
+   "metric": "순이익",
+   "period": "FY2026 Q3",
+   "display": "$2.4 billion"
+  },
+  {
+   "row": "C84",
+   "company": "AMD",
+   "metric": "순이익 전년 같은 분기 대비",
+   "period": "FY2026 Q3",
+   "display": "95.3%"
+  },
+  {
+   "row": "C85",
+   "company": "NVDA",
+   "metric": "매출",
+   "period": "CY2024",
+   "display": "$130.5 billion"
+  },
+  {
+   "row": "C86",
+   "company": "NVDA",
+   "metric": "매출",
+   "period": "CY2025",
+   "display": "$215.9 billion"
+  },
+  {
+   "row": "C87",
+   "company": "AMD",
+   "metric": "매출",
+   "period": "CY2024",
+   "display": "$25.8 billion"
+  },
+  {
+   "row": "C88",
+   "company": "AMD",
+   "metric": "매출",
+   "period": "CY2025",
+   "display": "$34.6 billion"
+  },
+  {
+   "row": "C89",
+   "company": "NVDA",
+   "metric": "영업이익",
+   "period": "CY2024",
+   "display": "$81.5 billion"
+  },
+  {
+   "row": "C90",
+   "company": "NVDA",
+   "metric": "영업이익",
+   "period": "CY2025",
+   "display": "$130.4 billion"
+  },
+  {
+   "row": "C91",
+   "company": "AMD",
+   "metric": "영업이익",
+   "period": "CY2024",
+   "display": "$1.9 billion"
+  },
+  {
+   "row": "C92",
+   "company": "AMD",
+   "metric": "영업이익",
+   "period": "CY2025",
+   "display": "$3.7 billion"
+  },
+  {
+   "row": "C93",
+   "company": "NVDA",
+   "metric": "순이익",
+   "period": "CY2024",
+   "display": "$72.9 billion"
+  },
+  {
+   "row": "C94",
+   "company": "NVDA",
+   "metric": "순이익",
+   "period": "CY2025",
+   "display": "$120.1 billion"
+  },
+  {
+   "row": "C95",
+   "company": "AMD",
+   "metric": "순이익",
+   "period": "CY2024",
+   "display": "$1.6 billion"
+  },
+  {
+   "row": "C96",
+   "company": "AMD",
+   "metric": "순이익",
+   "period": "CY2025",
+   "display": "$4.3 billion"
+  },
+  {
+   "row": "C97",
+   "company": "NVDA",
+   "metric": "설비투자",
+   "period": "CY2024",
+   "display": "$3.2 billion"
+  },
+  {
+   "row": "C98",
+   "company": "NVDA",
+   "metric": "설비투자",
+   "period": "CY2025",
+   "display": "$6.0 billion"
+  },
+  {
+   "row": "C99",
+   "company": "AMD",
+   "metric": "설비투자",
+   "period": "CY2024",
+   "display": "$636.0 million"
+  },
+  {
+   "row": "C100",
+   "company": "AMD",
+   "metric": "설비투자",
+   "period": "CY2025",
+   "display": "$974.0 million"
+  }
  ],
  "blocks": [
   {
-   "text": "[사실] NVIDIA 매출은 FY2024 $60.9 billion, FY2025 $130.5 billion(증가율 114.2%), FY2026 $215.9 billion(증가율 65.5%)로 늘었습니다. 최근 분기인 FY2027 Q3 매출은 $115.8 billion으로 전년 같은 분기보다 103.2% 늘었습니다. 회사는 이 성장 동력으로 데이터센터를 들었습니다. ",
+   "text": "[사실] NVIDIA는 FY2026 매출이 $215.9 billion으로 +65.5% 늘었지만, 영업이익률은 62.4%(FY2025)에서 60.4%로 낮아졌습니다. 공시는 ",
    "citations": []
   },
   {
-   "text": "Our Hyperscale and AI Clouds, Industrial, & Enterprise revenue by market platforms both grew substantially, driven by the introduction of our Rubin infrastructure, our fastest architecture ramp ever, standalone Vera CPUs, and the continued growth of Blackwell Ultra.",
-   "citations": [
-    {
-     "cited_text": "Three Months EndedQuarter-over-Quarter ChangeYear-over-Year Change\nRevenue by Market Platform (1) (2)\nAI Clouds, Industrial, & Enterprise47,474 40,313 16,075 18 %195 %\n(1) In the first quarter of fiscal year 2027, we changed our presentation of revenue by market platform, and the comparable periods were recast.\n(2) During the second quarter of fiscal year 2027, we reclassified a company from ACIE to Hyperscale due to a change in its business model and recast the prior period revenue associated with this company.\nRevenue was $115.8 billion, up 103% from a year ago and up 20% sequentially.\nData Center revenue was $107.6 billion, up 110% from a year ago and up 21% sequentially. Our Hyperscale and AI Clouds, Industrial, & Enterprise revenue by market platforms both grew substantially, driven by the introduction of our Rubin infrastructure, our fastest architecture ramp ever, standalone Vera CPUs, and the continued growth of Blackwell Ultra. Data Center Hopper products revenue to China during the quarter were $2.4 billion.\nEdge Computing revenue was $8.2 billion, up 42% from a year ago and up 14% sequentially. Strong Blackwell workstation sales and edge compute for Physical AI applications drove the increases, while higher memory and system prices continue to affect consumer PC demand.\nGross margin increased from a year ago on improved mix from Blackwell Ultra. Gross margin decreased slightly sequentially, reflecting the initial Rubin ramp.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm#p=0001045810-26-000101-p0082"
-    }
-   ]
-  },
-  {
-   "text": "\n\n[사실] AMD 매출은 FY2024 $25.8 billion(증가율 13.7%)에서 FY2025 $34.6 billion(증가율 34.3%)으로 성장했습니다. 공시는 ",
-   "citations": []
-  },
-  {
-   "text": "This growth was driven by the performance of our Data Center and Client and Gaming segments.",
-   "citations": [
-    {
-     "cited_text": "In 2025, we delivered strong annual revenue growth with net revenue increasing 34% to $34.6 billion, compared to $25.8 billion in 2024. This growth was driven by the performance of our Data Center and Client and Gaming segments. Data Center net revenue of $16.6 billion increased by 32% compared to $12.6 billion in 2024, primarily driven by strong demand for our 5th generation AMD EPYC™ processors and AMD Instinct™ MI350 Series GPUs. Client and Gaming segment net revenue of $14.6 billion in 2025 increased by 51% compared to $9.6 billion in 2024, primarily driven by strong demand for our AMD Ryzen™ processors, semi-custom game consoles SoCs and Radeon™ gaming GPUs. The increase in annual net revenue was partially offset by a decrease in net revenue in our Embedded segment. Embedded net revenue of $3.5 billion decreased by 3% compared to net revenue of $3.6 billion in 2024, as certain end market demand remained mixed.\nGross margin of 50% increased by 1% compared to 49% in 2024, primarily due to product mix partially offset by approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct™ MI308 Data Center GPU products.\nCash, cash equivalents and short-term investments as of December 27, 2025 were $10.6 billion, compared to $5.1 billion at the end of 2024. Our aggregate principal amount of total debt as of December 27, 2025 was $3.3 billion, compared to $1.8 billion as of December 28, 2024.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm#p=0000002488-26-000018-p0192"
-    }
-   ]
-  },
-  {
-   "text": "라고 설명합니다. FY2026 Q3 매출은 $13.4 billion으로 전년 같은 분기보다 44.7% 늘었습니다. 증가 요인은 ",
-   "citations": []
-  },
-  {
-   "text": "an increase in Data Center segment revenue primarily driven by the strong demand for our AMD EPYC™ processors and the launch of our AMD Instinct™ MI450 Series GPUs",
-   "citations": [
-    {
-     "cited_text": "In this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three and nine months ended September 26, 2026 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended September 26, 2026 was $13.4 billion, a 45% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by the strong demand for our AMD EPYC™ processors and the launch of our AMD Instinct™ MI450 Series GPUs, and an increase in Embedded segment revenue as demand strengthened across end markets, partially offset by a decrease in our Client and Gaming segment revenue primarily due to lower demand for semi-custom products.\nGross margin for the three months ended September 26, 2026 was 54% compared to gross margin of 52% for the prior year period, a 2 percentage point increase primarily driven by a favorable product mix, including higher Data Center segment revenue.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm#p=0000002488-26-000191-p0050"
-    }
-   ]
-  },
-  {
-   "text": "로 제시됐습니다.\n\n[사실] NVIDIA 영업이익률은 FY2024 54.1%, FY2025 62.4%, FY2026 60.4%입니다. FY2026에 소폭 낮아진 배경으로 공시는 두 가지를 듭니다. 하나는 매출총이익률 하락으로, ",
-   "citations": []
-  },
-  {
-   "text": "as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026",
+   "text": "Hopper HGX 시스템에서 Blackwell 전체 규모 데이터센터 솔루션으로 사업 모델이 전환되고, FY2026 1분기에 H20 초과 재고·구매약정 관련 비용이 발생해 매출총이익률이 하락했다",
    "citations": [
     {
      "cited_text": "Gross Profit and Gross Margin\nGross profit consists of total net revenue less cost of revenue. Cost of revenue consists of the cost of semiconductors, including wafer fabrication, assembly, testing and packaging, board and device costs, manufacturing support costs, including labor and overhead associated with such purchases, final test yield fallout, inventory and warranty provisions, memory and component costs, tariffs, and shipping costs. Cost of revenue also includes acquisition-related intangible amortization expense, costs for license and development and service arrangements, IP-related costs, and stock-based compensation related to personnel associated with manufacturing operations.\nGross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#p=0001045810-26-000021-p0184"
+     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#p=1045810-0001045810-26-000021-p0184"
     }
    ]
   },
   {
-   "text": "를 원인으로 밝혔습니다. 다른 하나는 비용 증가로, ",
+   "text": "고 설명합니다. 또 ",
    "citations": []
   },
   {
-   "text": "Operating expenses for fiscal year 2026 were up 41% from a year ago, driven by higher compensation and benefits expenses due to employee growth and compute and infrastructure costs.",
+   "text": "직원 증가에 따른 보상·복리후생비와 컴퓨팅·인프라 비용 증가로 영업비용이 늘었다",
    "citations": [
     {
      "cited_text": "Professional Visualization revenue for fiscal year 2026 was up 70% from a year ago, driven by exceptional demand for Blackwell as well as the launch of our new DGX Spark.\nAutomotive revenue for fiscal year 2026 was up 39% from a year ago, driven by continued adoption of our self-driving platforms.\nGross margin decreased in fiscal year 2026 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions. The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations.\nOperating expenses for fiscal year 2026 were up 41% from a year ago, driven by higher compensation and benefits expenses due to employee growth and compute and infrastructure costs.\nCritical Accounting Estimates",
-     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#p=0001045810-26-000021-p0173"
+     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#p=1045810-0001045810-26-000021-p0173"
     }
    ]
   },
   {
-   "text": "라고 적었습니다.\n\n[사실] AMD 영업이익률은 FY2023 1.8%, FY2024 7.4%, FY2025 10.7%로 꾸준히 개선됐습니다. 2026년 들어 매출총이익률이 높아진 이유는 ",
+   "text": "고 밝혔습니다.\n\n[사실] AMD는 FY2025 매출이 $34.6 billion으로 +34.3% 늘었고, 영업이익률은 7.4%(FY2024)에서 10.7%로 개선됐습니다. 공시는 ",
    "citations": []
   },
   {
-   "text": "the absence of inventory and related charges associated with the U.S. government export control on AMD Instinct MI308 Data Center GPU products that was recorded in the prior year period and a favorable product mix, including higher Data Center segment revenue",
+   "text": "이 성장이 Data Center와 Client and Gaming 부문 실적에 힘입었으며, Embedded 부문 매출 감소가 일부를 상쇄했다",
    "citations": [
     {
-     "cited_text": "Amortization of acquisition-related intangibles277 302 851 926\nOther income (expense), net(902)82 (139)219\nIncome tax provision (benefit)(555)153 (65)(558)\nIncome from discontinued operations, net of tax— 71 3 175\nGross margin was 54% and 52% for the three months ended September 26, 2026 and September 27, 2025, respectively, where the increase was driven by a favorable product mix, including higher Data Center segment revenue. Gross margin was 54% and 47% for the nine months ended September 26, 2026 and September 27, 2025, respectively, where the increase was driven by the absence of inventory and related charges associated with the U.S. government export control on AMD Instinct MI308 Data Center GPU products that was recorded in the prior year period and a favorable product mix, including higher Data Center segment revenue.\nResearch and Development (R&D) Expenses\nR&D expenses of $2.8 billion for the three months ended September 26, 2026 increased by $0.7 billion, or 31%, compared to $2.1 billion for the prior year period. R&D expenses of $7.7 billion for the nine months ended September 26, 2026 increased by $2.0 billion, or 34%, compared to $5.8 billion for the prior year period. The increase in both periods was primarily due to higher employee-related costs from an increase in headcount as we continue to expand our data center silicon, systems and software capabilities.\nMarketing, General and Administrative (MG&A) Expenses",
-     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm#p=0000002488-26-000191-p0062"
+     "cited_text": "In 2025, we delivered strong annual revenue growth with net revenue increasing 34% to $34.6 billion, compared to $25.8 billion in 2024. This growth was driven by the performance of our Data Center and Client and Gaming segments. Data Center net revenue of $16.6 billion increased by 32% compared to $12.6 billion in 2024, primarily driven by strong demand for our 5th generation AMD EPYC™ processors and AMD Instinct™ MI350 Series GPUs. Client and Gaming segment net revenue of $14.6 billion in 2025 increased by 51% compared to $9.6 billion in 2024, primarily driven by strong demand for our AMD Ryzen™ processors, semi-custom game consoles SoCs and Radeon™ gaming GPUs. The increase in annual net revenue was partially offset by a decrease in net revenue in our Embedded segment. Embedded net revenue of $3.5 billion decreased by 3% compared to net revenue of $3.6 billion in 2024, as certain end market demand remained mixed.\nGross margin of 50% increased by 1% compared to 49% in 2024, primarily due to product mix partially offset by approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct™ MI308 Data Center GPU products.\nCash, cash equivalents and short-term investments as of December 27, 2025 were $10.6 billion, compared to $5.1 billion at the end of 2024. Our aggregate principal amount of total debt as of December 27, 2025 was $3.3 billion, compared to $1.8 billion as of December 28, 2024.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm#p=2488-0000002488-26-000018-p0192"
     }
    ]
   },
   {
-   "text": "로 설명됩니다.\n\n[사실] 두 회사 모두 연구개발비가 크게 늘었습니다. AMD는 ",
+   "text": "고 밝혔습니다.\n\n[사실] AMD의 매출총이익률 개선은 ",
    "citations": []
   },
   {
-   "text": "The increase was primarily due to higher employee-related costs from an increase in headcount in support of our continued focus on our AI strategy.",
+   "text": "주로 제품 믹스 덕분이었고, AMD Instinct MI308 데이터센터 GPU에 대한 미국 정부 수출 통제 관련 재고 비용이 일부를 상쇄했습니다",
    "citations": [
     {
      "cited_text": "(In millions, except for percentages)\nAmortization of acquisition-related intangibles1,031 946\nResearch and development8,091 6,456\nMarketing, general and administrative4,144 2,735\nAmortization of acquisition-related intangibles1,223 1,448\nOther income (expense), net577 181\nIncome tax provision (benefit)\nIncome from discontinued operations, net of tax\nGross margin of 50% increased by 1% compared to 49% in 2024, primarily due to product mix, partially offset by approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct™ MI308 Data Center GPU products.\nResearch and Development Expenses\nResearch and development expenses of $8.1 billion in 2025 increased by $1.6 billion, or 25%, compared to $6.5 billion in 2024. The increase was primarily due to higher employee-related costs from an increase in headcount in support of our continued focus on our AI strategy.\nMarketing, General and Administrative Expenses\nMarketing, general and administrative expenses of $4.1 billion in 2025 increased by $1.4 billion, or 52%, compared to $2.7 billion in 2024. The increase was primarily due to an increase in go-to-market activities to support our revenue growth.\nAmortization of Acquisition-Related Intangibles",
-     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm#p=0000002488-26-000018-p0211"
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm#p=2488-0000002488-26-000018-p0211"
     }
    ]
   },
   {
-   "text": "라고 밝혔습니다. NVIDIA의 연구개발비 증가는 ",
+   "text": ". 비용 측면에서는 ",
    "citations": []
   },
   {
-   "text": "a 29% increase in compensation and benefits expense, including stock-based compensation, reflecting employee growth and compensation increases and a 79% increase in compute and infrastructure",
+   "text": "AI 전략을 위한 인력 증가로 연구개발비가 늘었고, 매출 성장을 지원하는 시장 진출 활동 확대로 마케팅·일반관리비도 늘었습니다",
    "citations": [
     {
-     "cited_text": "Provisions for inventory and excess inventory purchase obligations totaled $7.2 billion and $3.7 billion for fiscal years 2026 and 2025, respectively, including $4.5 billion associated with H20 excess inventory and purchase obligations for the first quarter of fiscal year 2026. Sales of previously reserved inventory and settlements of excess inventory purchase obligations resulted in a provision release of $1.5 billion and $689 million for fiscal years 2026 and 2025, respectively. The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.\nResearch and development$18,497 $12,914 $5,583 43 %\nSales, general and administrative4,579 3,491 1,088 31 %\nTotal operating expenses$23,076 $16,405 $6,671 41 %\nThe increases in research and development expenses for fiscal year 2026 were driven by a 29% increase in compensation and benefits expense, including stock-based compensation, reflecting employee growth and compensation increases and a 79% increase in compute and infrastructure.\nThe increases in sales, general and administrative expenses for fiscal year 2026 were primarily driven by compensation and benefits expense, including stock-based compensation, reflecting employee growth and compensation increases.\nThe increase in interest income was primarily due to growth in cash, cash equivalents, and debt securities.\nInterest expense is primarily comprised of coupon interest and debt discount amortization related to our notes.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#p=0001045810-26-000021-p0185"
+     "cited_text": "(In millions, except for percentages)\nAmortization of acquisition-related intangibles1,031 946\nResearch and development8,091 6,456\nMarketing, general and administrative4,144 2,735\nAmortization of acquisition-related intangibles1,223 1,448\nOther income (expense), net577 181\nIncome tax provision (benefit)\nIncome from discontinued operations, net of tax\nGross margin of 50% increased by 1% compared to 49% in 2024, primarily due to product mix, partially offset by approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct™ MI308 Data Center GPU products.\nResearch and Development Expenses\nResearch and development expenses of $8.1 billion in 2025 increased by $1.6 billion, or 25%, compared to $6.5 billion in 2024. The increase was primarily due to higher employee-related costs from an increase in headcount in support of our continued focus on our AI strategy.\nMarketing, General and Administrative Expenses\nMarketing, general and administrative expenses of $4.1 billion in 2025 increased by $1.4 billion, or 52%, compared to $2.7 billion in 2024. The increase was primarily due to an increase in go-to-market activities to support our revenue growth.\nAmortization of Acquisition-Related Intangibles",
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm#p=2488-0000002488-26-000018-p0211"
     }
    ]
   },
   {
-   "text": "에서 비롯됐습니다.\n\n[해석] 성장 속도는 최근 분기 기준으로 NVIDIA(103.2%)가 AMD(44.7%)보다 빠릅니다. 수익성 격차는 그보다 더 큽니다. 영업이익률은 60%대와 10%대로 차이가 나고, 같은 시기 영업이익 규모도 NVIDIA FY2026 $130.4 billion 대 AMD CY2025 $3.7 billion입니다. AMD는 영업이익률이 개선되는 추세이고 FY2026 Q3 영업이익도 전년 같은 분기보다 123.0% 늘었습니다. 다만 표에 분기 영업이익률이 없어서 격차가 얼마나 좁혀졌는지는 확인할 수 없습니다.\n\n[가정] NVIDIA FY2026(2026년 1월 말 종료)과 AMD FY2025(2025년 12월 말 종료)를 같은 기간으로 놓고 비교했습니다. 계산 표의 CY 매핑을 따른 것이며, 약 한 달의 회계기간 차이는 무시할 만하다고 가정했습니다. 이 차이가 비교에 미치는 영향은 확실하지 않습니다.\n\n[해석] 두 회사 모두 수출 통제 관련 재고 비용(NVIDIA H20, AMD MI308)이 전년 마진을 끌어내렸습니다. 따라서 최근 기간의 이익률 개선에는 그 비용이 사라진 기저효과가 일부 섞여 있습니다. 개선분을 모두 구조적 수익성 향상으로 보기는 어렵습니다.",
+   "text": ".\n\n[사실] 최근 분기에도 두 회사 모두 고성장을 이어갔습니다.\n- NVIDIA FY2027 Q3: 매출 $115.8 billion(전년 같은 분기 대비 +103.2%), 영업이익 $77.5 billion입니다. 공시는 ",
+   "citations": []
+  },
+  {
+   "text": "Rubin 인프라 도입, 단독 Vera CPU, Blackwell Ultra의 지속 성장 덕분에 Hyperscale과 ACIE 매출이 모두 크게 늘었다",
+   "citations": [
+    {
+     "cited_text": "Three Months EndedQuarter-over-Quarter ChangeYear-over-Year Change\nRevenue by Market Platform (1) (2)\nAI Clouds, Industrial, & Enterprise47,474 40,313 16,075 18 %195 %\n(1) In the first quarter of fiscal year 2027, we changed our presentation of revenue by market platform, and the comparable periods were recast.\n(2) During the second quarter of fiscal year 2027, we reclassified a company from ACIE to Hyperscale due to a change in its business model and recast the prior period revenue associated with this company.\nRevenue was $115.8 billion, up 103% from a year ago and up 20% sequentially.\nData Center revenue was $107.6 billion, up 110% from a year ago and up 21% sequentially. Our Hyperscale and AI Clouds, Industrial, & Enterprise revenue by market platforms both grew substantially, driven by the introduction of our Rubin infrastructure, our fastest architecture ramp ever, standalone Vera CPUs, and the continued growth of Blackwell Ultra. Data Center Hopper products revenue to China during the quarter were $2.4 billion.\nEdge Computing revenue was $8.2 billion, up 42% from a year ago and up 14% sequentially. Strong Blackwell workstation sales and edge compute for Physical AI applications drove the increases, while higher memory and system prices continue to affect consumer PC demand.\nGross margin increased from a year ago on improved mix from Blackwell Ultra. Gross margin decreased slightly sequentially, reflecting the initial Rubin ramp.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm#p=1045810-0001045810-26-000101-p0082"
+    }
+   ]
+  },
+  {
+   "text": "고 설명합니다.\n- AMD FY2026 Q3: 매출 $13.4 billion(+44.7%), 영업이익 $2.8 billion입니다. 공시는 ",
+   "citations": []
+  },
+  {
+   "text": "EPYC 프로세서 수요와 Instinct MI450 시리즈 출시에 따른 Data Center 부문 매출 증가가 성장을 이끌었고, 세미커스텀 제품 수요 감소로 Client and Gaming 매출은 줄었다",
+   "citations": [
+    {
+     "cited_text": "In this section, we will describe the general financial condition and the results of operations of Advanced Micro Devices, Inc. and its wholly-owned subsidiaries (collectively, “we”, “us,” “our”, “AMD” or the “Company”), including a discussion of our results of operations for the three and nine months ended September 26, 2026 compared to the prior year period and an analysis of changes in our financial condition.\nNet revenue for the three months ended September 26, 2026 was $13.4 billion, a 45% increase compared to the prior year period. The increase in net revenue was driven by an increase in Data Center segment revenue primarily driven by the strong demand for our AMD EPYC™ processors and the launch of our AMD Instinct™ MI450 Series GPUs, and an increase in Embedded segment revenue as demand strengthened across end markets, partially offset by a decrease in our Client and Gaming segment revenue primarily due to lower demand for semi-custom products.\nGross margin for the three months ended September 26, 2026 was 54% compared to gross margin of 52% for the prior year period, a 2 percentage point increase primarily driven by a favorable product mix, including higher Data Center segment revenue.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm#p=2488-0000002488-26-000191-p0050"
+    }
+   ]
+  },
+  {
+   "text": "고 밝혔습니다.\n\n[가정] 회계연도 기준이 다릅니다. NVIDIA는 1월 말, AMD는 12월 말에 회계연도가 끝나므로, 계산 표의 CY 행처럼 NVIDIA FY2026을 AMD FY2025(달력 2025년)와 대응시켜 비교했습니다. 분기 영업이익률은 계산 표에 없어 직접 비교하지 않았습니다.\n\n[해석] 두 회사 모두 수출 통제 관련 재고 비용의 영향을 받았습니다. 다만 같은 기간에 NVIDIA는 매출 규모, 성장률, 영업이익률 모두 AMD를 크게 앞섭니다. 흐름은 엇갈려서, NVIDIA는 매우 높은 수준에서 이익률이 소폭 낮아졌고, AMD는 낮은 수준에서 빠르게 개선되는 중입니다.\n\n[해석] 최근 분기 공시를 보면 두 회사 모두 데이터센터 신제품(Rubin/Blackwell Ultra, MI450) 출시가 성장을 이끌고 있습니다. 다만 이 흐름이 연간 영업이익률 격차를 얼마나 좁힐지는 공시만으로 판단하기 어렵습니다.\n\n<<<UI\nroot = Panel([annual, quarter])\nannual = CalcTable(\"연간 매출 성장과 영업이익률 비교\", [\"지표\", \"NVDA FY2025\", \"NVDA FY2026\", \"AMD FY2024\", \"AMD FY2025\"], [[\"매출\", \"C3\", \"C5\", \"C45\", \"C47\"], [\"매출 증가율\", \"C4\", \"C6\", \"C46\", \"C48\"], [\"영업이익률\", \"C26\", \"C27\", \"C68\", \"C69\"]])\nquarter = CalcTable(\"최근 분기 비교\", [\"지표\", \"NVDA FY2027 Q3\", \"AMD FY2026 Q3\"], [[\"매출\", \"C33\", \"C75\"], [\"매출 전년 같은 분기 대비\", \"C34\", \"C76\"], [\"영업이익\", \"C37\", \"C79\"]])\nUI>>>",
    "citations": []
   }
  ]

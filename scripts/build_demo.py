@@ -4,7 +4,8 @@
   uv run python scripts/build_demo.py plan     # 질문별 데모 기준 시각과 검색 결과 수 확인 (호출 없음)
   uv run python scripts/build_demo.py record   # 고정 질문 3개 × 기준 시각 3개 = Claude 답 생성 9회를 녹화
 
-.env의 ANTHROPIC_API_KEY와 SEC_USER_AGENT가 있어야 한다. 녹화는 D-39가 허락한 9회(다시 요청 포함)를 넘기지 않는다.
+.env의 ANTHROPIC_API_KEY와 SEC_USER_AGENT가 있어야 한다. 녹화 한 차례는 9회(다시 요청 포함, M1 D-39, M2 D-68)를 넘기지 않는다.
+이미 있는 녹화 파일은 건너뛰므로, 다시 녹화하려면 옛 파일을 먼저 치운다 (M2 재녹화 D-73·D-74).
 """
 from __future__ import annotations
 
@@ -30,7 +31,8 @@ from app.sec import SecClient  # noqa: E402
 from app.timeutil import KST, kst_minute, parse_cutoff_kst, parse_utc, utc_iso  # noqa: E402
 
 DEMO = ROOT / "demo"
-RECORDING_BUDGET = 9
+RECORDING_BUDGET = 9   # 녹화 한 차례의 한도 (M1: D-39, M2 재녹화: D-50·D-68)
+ROUND = "M2"           # M2 재녹화: M1 녹화 시작 시각을 기준 시각의 바탕으로 그대로 쓰고 답만 다시 녹화한다 (D-74)
 
 QUESTIONS = [
     {"id": "q1", "tickers": ["NVDA"],
@@ -121,11 +123,14 @@ def record() -> None:
     """녹화 시작 시각을 data/에 남겨, 중간에 멈추면 같은 기준 시각으로 남은 녹화만 이어서 한다."""
     if SESSION.exists():
         started = parse_utc(json.loads(SESSION.read_text(encoding="utf-8"))["recording_started_at_utc"])
-        print(f"이어서 녹화: 시작 시각 {utc_iso(started)}")
+        print(f"기준 시각의 바탕(녹화 시작 시각): {utc_iso(started)}")
     else:
         started = datetime.now(timezone.utc)
         SESSION.parent.mkdir(parents=True, exist_ok=True)
         SESSION.write_bytes(json.dumps({"recording_started_at_utc": utc_iso(started)}).encode("utf-8"))
+    session = json.loads(SESSION.read_text(encoding="utf-8"))
+    round_started = session.setdefault(f"round_started_{ROUND}", utc_iso(datetime.now(timezone.utc)))
+    SESSION.write_bytes(json.dumps(session).encode("utf-8"))
     planned = plan(started)
     (DEMO / "questions.json").write_bytes(json.dumps(planned, ensure_ascii=False, indent=1).encode("utf-8"))
     settings = load_settings_from_env()
@@ -155,6 +160,7 @@ def record() -> None:
                 "question_id": q["id"], "question": q["question"], "tickers": q["tickers"], "keywords": q["keywords"],
                 "cutoff_kst": cutoff, "cutoff_utc": cutoff_utc, "model": answer.model,
                 "recording_started_at_utc": utc_iso(started), "recorded_at_utc": utc_iso(datetime.now(timezone.utc)),
+                "round": ROUND, "round_started_at_utc": round_started,
                 "passages_sent": [p["passage_id"] for p in found.passages],
                 "calc_table": recorded_table(records),
                 "blocks": [{"text": b.text, "citations": [{"cited_text": c.cited_text, "source": c.source}
@@ -162,16 +168,16 @@ def record() -> None:
             }
             path.write_bytes(json.dumps(data, ensure_ascii=False, indent=1).encode("utf-8"))
             print(f"녹화 {path.name}: 블록 {len(answer.blocks)}개, 모델 {answer.model}, 누적 호출 {recorded_calls()}회")
-    print(f"끝. Claude 호출 누적 {recorded_calls()}회 / 한도 {RECORDING_BUDGET}회")
+    print(f"끝. {ROUND} 녹화 Claude 호출 누적 {recorded_calls()}회 / 한도 {RECORDING_BUDGET}회")
 
 
 def recorded_calls() -> int:
-    return json.loads(SESSION.read_text(encoding="utf-8")).get("calls", 0) if SESSION.exists() else 0
+    return json.loads(SESSION.read_text(encoding="utf-8")).get(f"calls_{ROUND}", 0) if SESSION.exists() else 0
 
 
 def add_recorded_calls(n: int) -> None:
     data = json.loads(SESSION.read_text(encoding="utf-8"))
-    data["calls"] = data.get("calls", 0) + n
+    data[f"calls_{ROUND}"] = data.get(f"calls_{ROUND}", 0) + n
     SESSION.write_bytes(json.dumps(data).encode("utf-8"))
 
 

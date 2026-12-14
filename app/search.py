@@ -46,7 +46,7 @@ class SearchService:
                     "SELECT p.passage_id, p.accession, p.section, p.seq, p.text, d.ticker, d.form, d.title, "
                     "d.available_at_utc, d.source_url, bm25(passages_fts) AS score "
                     "FROM passages_fts JOIN passages p ON p.passage_id = passages_fts.passage_id "
-                    "JOIN documents d ON d.accession = p.accession "
+                    "JOIN documents d ON d.cik = p.cik AND d.accession = p.accession "
                     "WHERE passages_fts MATCH ? AND d.ticker = ? AND d.status='등록됨' AND d.available_at_utc <= ? "
                     "ORDER BY score LIMIT ?", (query, ticker, cutoff_utc, per_company))
         passages.sort(key=lambda p: p["score"])

@@ -98,7 +98,7 @@ def test_concurrent_sec_requests_stay_within_ten_per_second(tmp_path):
 
 def test_reregistration_keeps_passages_cited_by_an_earlier_analysis(tmp_path):
     def build(params):
-        block = next(b for b in sent_search_results(params) if f"#p={Q1_10Q}-" in b["source"])
+        block = next(b for b in sent_search_results(params) if f"{Q1_10Q}-p" in b["source"].split("#p=", 1)[1])
         sentence = block_text(block).split(".")[0].strip()
         return [{"text": "[사실] "},
                 {"text": "1분기 공시가 그렇게 적었다.", "citations": [{"cited_text": sentence, "source": block["source"]}]}]

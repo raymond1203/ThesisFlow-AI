@@ -105,7 +105,7 @@ class App:
                 except RegisterError as exc:
                     self.log.warning("demo snapshot not loaded: %s", exc.kind)
         else:
-            self.db = Database(settings.data_dir / "thesisflow.db")
+            self.db = Database(settings.data_dir / "thesisflow-v2.db")   # M2: 문서·구간 키가 바뀌어 M1 파일과 나눔 (D-51 (3))
             sec = SecClient(settings.sec_user_agent, logs / "sec-requests.jsonl", self.clock, transport=sec_transport)
             self.ingest = IngestService(self.db, RealSource(sec, self.clock), self.clock, self.log)
             if llm is None:
@@ -134,7 +134,7 @@ class App:
 
     def documents(self, cik: int) -> list[dict]:
         docs = self.db.all(
-            "SELECT d.*, (SELECT COUNT(*) FROM passages p WHERE p.accession = d.accession) AS passage_count "
+            "SELECT d.*, (SELECT COUNT(*) FROM passages p WHERE p.cik = d.cik AND p.accession = d.accession) AS passage_count "
             "FROM documents d WHERE d.cik=? ORDER BY d.available_at_utc DESC", (cik,))
         for d in docs:
             d["available_at_kst"] = kst_display(d["available_at_utc"]) if d["available_at_utc"] else None
@@ -142,8 +142,8 @@ class App:
 
     def passage(self, passage_id: str) -> dict | None:
         row = self.db.one(
-            "SELECT p.passage_id, p.accession, p.section, p.seq, p.text, d.ticker, d.form, d.title, d.report_date, "
-            "d.available_at_utc, d.source_url FROM passages p JOIN documents d ON d.accession = p.accession "
+            "SELECT p.passage_id, p.cik, p.accession, p.section, p.seq, p.text, d.ticker, d.form, d.title, d.report_date, "
+            "d.available_at_utc, d.source_url FROM passages p JOIN documents d ON d.cik = p.cik AND d.accession = p.accession "
             "WHERE p.passage_id=?", (passage_id,))
         if row:
             row["available_at_kst"] = kst_display(row["available_at_utc"])
@@ -242,8 +242,9 @@ class App:
                 c.execute("INSERT INTO claims VALUES (?,?,?,?,?,?)",
                           (claim_id, analysis_id, claim.seq, claim.kind, claim.text, claim.status))
                 for i, cit in enumerate(claim.citations):
-                    c.execute("INSERT INTO citations VALUES (?,?,?,?,?)",
-                              (f"{claim_id}-{i}", claim_id, self.passage(cit.passage_id)["accession"], cit.passage_id,
+                    cited = self.passage(cit.passage_id)
+                    c.execute("INSERT INTO citations VALUES (?,?,?,?,?,?)",
+                              (f"{claim_id}-{i}", claim_id, cited["cik"], cited["accession"], cit.passage_id,
                                cit.cited_text))
         calc_module.store(self.db, written.records, prep.cutoff_utc, now, analysis_id)
         self.log.info("analysis %s stored claims=%d removed_citations=%d replaced_numbers=%d genui=%s",

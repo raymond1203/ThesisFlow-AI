@@ -9,122 +9,433 @@
  "cutoff_utc": "2026-11-03T23:00:00Z",
  "model": "claude-opus-5-5",
  "recording_started_at_utc": "2026-12-12T17:54:45Z",
- "recorded_at_utc": "2026-12-12T17:57:08Z",
+ "recorded_at_utc": "2026-12-14T11:13:46Z",
+ "round": "M2",
+ "round_started_at_utc": "2026-12-14T11:11:03Z",
  "passages_sent": [
-  "0000002488-26-000123-p0089",
-  "0000002488-26-000018-p0093",
-  "0000002488-26-000123-p0091",
-  "0000002488-26-000018-p0095",
-  "0000002488-26-000018-p0173",
-  "0000002488-26-000018-p0053"
+  "2488-0000002488-26-000123-p0089",
+  "2488-0000002488-26-000018-p0093",
+  "2488-0000002488-26-000123-p0091",
+  "2488-0000002488-26-000018-p0095",
+  "2488-0000002488-26-000018-p0173",
+  "2488-0000002488-26-000018-p0053"
+ ],
+ "calc_table": [
+  {
+   "row": "C1",
+   "company": "AMD",
+   "metric": "매출",
+   "period": "FY2023",
+   "display": "$22.7 billion"
+  },
+  {
+   "row": "C2",
+   "company": "AMD",
+   "metric": "매출 증가율",
+   "period": "FY2023",
+   "display": "-3.9%"
+  },
+  {
+   "row": "C3",
+   "company": "AMD",
+   "metric": "매출",
+   "period": "FY2024",
+   "display": "$25.8 billion"
+  },
+  {
+   "row": "C4",
+   "company": "AMD",
+   "metric": "매출 증가율",
+   "period": "FY2024",
+   "display": "13.7%"
+  },
+  {
+   "row": "C5",
+   "company": "AMD",
+   "metric": "매출",
+   "period": "FY2025",
+   "display": "$34.6 billion"
+  },
+  {
+   "row": "C6",
+   "company": "AMD",
+   "metric": "매출 증가율",
+   "period": "FY2025",
+   "display": "34.3%"
+  },
+  {
+   "row": "C7",
+   "company": "AMD",
+   "metric": "영업이익",
+   "period": "FY2023",
+   "display": "$401.0 million"
+  },
+  {
+   "row": "C8",
+   "company": "AMD",
+   "metric": "영업이익 증가율",
+   "period": "FY2023",
+   "display": "-68.3%"
+  },
+  {
+   "row": "C9",
+   "company": "AMD",
+   "metric": "영업이익",
+   "period": "FY2024",
+   "display": "$1.9 billion"
+  },
+  {
+   "row": "C10",
+   "company": "AMD",
+   "metric": "영업이익 증가율",
+   "period": "FY2024",
+   "display": "373.8%"
+  },
+  {
+   "row": "C11",
+   "company": "AMD",
+   "metric": "영업이익",
+   "period": "FY2025",
+   "display": "$3.7 billion"
+  },
+  {
+   "row": "C12",
+   "company": "AMD",
+   "metric": "영업이익 증가율",
+   "period": "FY2025",
+   "display": "94.4%"
+  },
+  {
+   "row": "C13",
+   "company": "AMD",
+   "metric": "순이익",
+   "period": "FY2023",
+   "display": "$854.0 million"
+  },
+  {
+   "row": "C14",
+   "company": "AMD",
+   "metric": "순이익 증가율",
+   "period": "FY2023",
+   "display": "-35.3%"
+  },
+  {
+   "row": "C15",
+   "company": "AMD",
+   "metric": "순이익",
+   "period": "FY2024",
+   "display": "$1.6 billion"
+  },
+  {
+   "row": "C16",
+   "company": "AMD",
+   "metric": "순이익 증가율",
+   "period": "FY2024",
+   "display": "92.2%"
+  },
+  {
+   "row": "C17",
+   "company": "AMD",
+   "metric": "순이익",
+   "period": "FY2025",
+   "display": "$4.3 billion"
+  },
+  {
+   "row": "C18",
+   "company": "AMD",
+   "metric": "순이익 증가율",
+   "period": "FY2025",
+   "display": "164.2%"
+  },
+  {
+   "row": "C19",
+   "company": "AMD",
+   "metric": "설비투자",
+   "period": "FY2023",
+   "display": "$546.0 million"
+  },
+  {
+   "row": "C20",
+   "company": "AMD",
+   "metric": "설비투자 증가율",
+   "period": "FY2023",
+   "display": "21.3%"
+  },
+  {
+   "row": "C21",
+   "company": "AMD",
+   "metric": "설비투자",
+   "period": "FY2024",
+   "display": "$636.0 million"
+  },
+  {
+   "row": "C22",
+   "company": "AMD",
+   "metric": "설비투자 증가율",
+   "period": "FY2024",
+   "display": "16.5%"
+  },
+  {
+   "row": "C23",
+   "company": "AMD",
+   "metric": "설비투자",
+   "period": "FY2025",
+   "display": "$974.0 million"
+  },
+  {
+   "row": "C24",
+   "company": "AMD",
+   "metric": "설비투자 증가율",
+   "period": "FY2025",
+   "display": "53.1%"
+  },
+  {
+   "row": "C25",
+   "company": "AMD",
+   "metric": "영업이익률",
+   "period": "FY2023",
+   "display": "1.8%"
+  },
+  {
+   "row": "C26",
+   "company": "AMD",
+   "metric": "영업이익률",
+   "period": "FY2024",
+   "display": "7.4%"
+  },
+  {
+   "row": "C27",
+   "company": "AMD",
+   "metric": "영업이익률",
+   "period": "FY2025",
+   "display": "10.7%"
+  },
+  {
+   "row": "C28",
+   "company": "AMD",
+   "metric": "순이익률",
+   "period": "FY2023",
+   "display": "3.8%"
+  },
+  {
+   "row": "C29",
+   "company": "AMD",
+   "metric": "순이익률",
+   "period": "FY2024",
+   "display": "6.4%"
+  },
+  {
+   "row": "C30",
+   "company": "AMD",
+   "metric": "순이익률",
+   "period": "FY2025",
+   "display": "12.5%"
+  },
+  {
+   "row": "C31",
+   "company": "AMD",
+   "metric": "매출",
+   "period": "FY2026 Q1",
+   "display": "$10.3 billion"
+  },
+  {
+   "row": "C32",
+   "company": "AMD",
+   "metric": "매출 전년 같은 분기 대비",
+   "period": "FY2026 Q1",
+   "display": "37.8%"
+  },
+  {
+   "row": "C33",
+   "company": "AMD",
+   "metric": "매출",
+   "period": "FY2026 Q2",
+   "display": "$11.5 billion"
+  },
+  {
+   "row": "C34",
+   "company": "AMD",
+   "metric": "매출 전년 같은 분기 대비",
+   "period": "FY2026 Q2",
+   "display": "50.1%"
+  },
+  {
+   "row": "C35",
+   "company": "AMD",
+   "metric": "영업이익",
+   "period": "FY2026 Q1",
+   "display": "$1.5 billion"
+  },
+  {
+   "row": "C36",
+   "company": "AMD",
+   "metric": "영업이익 전년 같은 분기 대비",
+   "period": "FY2026 Q1",
+   "display": "83.1%"
+  },
+  {
+   "row": "C37",
+   "company": "AMD",
+   "metric": "영업이익",
+   "period": "FY2026 Q2",
+   "display": "$2.0 billion"
+  },
+  {
+   "row": "C38",
+   "company": "AMD",
+   "metric": "영업이익 전년 같은 분기 대비",
+   "period": "FY2026 Q2",
+   "display": "1585.1%"
+  },
+  {
+   "row": "C39",
+   "company": "AMD",
+   "metric": "순이익",
+   "period": "FY2026 Q1",
+   "display": "$1.4 billion"
+  },
+  {
+   "row": "C40",
+   "company": "AMD",
+   "metric": "순이익 전년 같은 분기 대비",
+   "period": "FY2026 Q1",
+   "display": "95.1%"
+  },
+  {
+   "row": "C41",
+   "company": "AMD",
+   "metric": "순이익",
+   "period": "FY2026 Q2",
+   "display": "$2.3 billion"
+  },
+  {
+   "row": "C42",
+   "company": "AMD",
+   "metric": "순이익 전년 같은 분기 대비",
+   "period": "FY2026 Q2",
+   "display": "163.4%"
+  }
  ],
  "blocks": [
   {
-   "text": "[사실] AMD는 모든 제품의 실리콘 웨이퍼를 외부 파운드리에 맡기고 있습니다. ",
+   "text": "[사실] AMD는 첨단 공정 웨이퍼를 사실상 TSMC 한 곳에 의존합니다. 공시는 ",
    "citations": []
   },
   {
-   "text": "AMD utilizes third-party wafer foundries to fabricate the silicon wafers for all of its products. It relies on TSMC for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes, and primarily on GLOBALFOUNDRIES Inc. (GF) for wafers manufactured at process nodes larger than 7 nm.",
+   "text": "7나노미터(nm) 이하 노드의 마이크로프로세서·GPU 제품 웨이퍼는 전부 TSMC에서, 7nm보다 큰 노드 제품 웨이퍼는 주로 GLOBALFOUNDRIES(GF)에서 생산한다",
    "citations": [
     {
      "cited_text": "We utilize third-party wafer foundries to fabricate the silicon wafers for all of our products. We rely on Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes, and we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm. We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programmable logic devices. We also rely on third-party manufacturers to assemble, test, mark and pack (ATMP) our products. Our third-party package assembly partners are responsible for packaging technology used to fabricate our products. It is important to have reliable relationships with all of these third-party manufacturing suppliers to ensure adequate product supply to respond to customer demand.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=0000002488-26-000123-p0089"
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=2488-0000002488-26-000123-p0089"
     }
    ]
   },
   {
-   "text": " 즉 최첨단 공정 제품은 사실상 TSMC 한 곳에 의존합니다.\n\n[사실] 후공정도 외부에 맡깁니다. AMD는 ",
+   "text": "고 밝힙니다. ",
    "citations": []
   },
   {
-   "text": "조립·테스트·마킹·패키징(ATMP)을 제3자 제조업체에 의존하며, 패키지 조립 파트너가 제품 제조에 쓰이는 패키징 기술을 책임진다",
+   "text": "프로그래머블 로직 디바이스 형태의 IC는 TSMC, UMC, 삼성전자를 활용한다",
    "citations": [
     {
      "cited_text": "We utilize third-party wafer foundries to fabricate the silicon wafers for all of our products. We rely on Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes, and we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm. We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programmable logic devices. We also rely on third-party manufacturers to assemble, test, mark and pack (ATMP) our products. Our third-party package assembly partners are responsible for packaging technology used to fabricate our products. It is important to have reliable relationships with all of these third-party manufacturing suppliers to ensure adequate product supply to respond to customer demand.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=0000002488-26-000123-p0089"
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=2488-0000002488-26-000123-p0089"
     }
    ]
   },
   {
-   "text": "고 밝혔습니다. 또한 ",
+   "text": "고도 적고 있습니다.\n\n[사실] 조립·테스트·마킹·패키징(ATMP)도 외부에 맡깁니다. AMD는 ",
    "citations": []
   },
   {
-   "text": "제품 조립과 최종 테스트는 거의 모두 중국, 말레이시아, 대만에 있는 제3자 운영 시설에서 이루어집니다.",
+   "text": "제3자 제조업체에 ATMP를 의존하며, 제품 제조에 쓰이는 패키징 기술도 외부 패키지 조립 파트너가 책임진다",
+   "citations": [
+    {
+     "cited_text": "We utilize third-party wafer foundries to fabricate the silicon wafers for all of our products. We rely on Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes, and we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm. We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programmable logic devices. We also rely on third-party manufacturers to assemble, test, mark and pack (ATMP) our products. Our third-party package assembly partners are responsible for packaging technology used to fabricate our products. It is important to have reliable relationships with all of these third-party manufacturing suppliers to ensure adequate product supply to respond to customer demand.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=2488-0000002488-26-000123-p0089"
+    }
+   ]
+  },
+  {
+   "text": "고 설명합니다. 또 ",
+   "citations": []
+  },
+  {
+   "text": "제품 조립과 최종 테스트는 거의 전부 중국, 말레이시아, 대만의 제3자 운영 시설에서 이뤄진다",
    "citations": [
     {
      "cited_text": "Our worldwide operations are subject to political, legal and economic risks and natural disasters, which could have a material adverse effect on us.\nWe maintain operations around the world, including in the United States, Canada, Europe, Australia, Latin America and Asia. We rely on third-party wafer foundries in the United States, Europe and Asia. Nearly all product assembly and final testing of our products is performed at third-party operated manufacturing facilities, in China, Malaysia and Taiwan. Our shipping services are provided by third-party subcontractors. We also have international sales operations. International sales, as a percent of net revenue, were 67% for the year ended December 27, 2025. We expect that international sales will continue to be a significant portion of total sales in the foreseeable future.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm#p=0000002488-26-000018-p0173"
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm#p=2488-0000002488-26-000018-p0173"
     }
    ]
   },
   {
-   "text": "\n\n[사실] 일부 공급업체와는 장기 확정 계약이 없습니다. ",
+   "text": "고 공시합니다.\n\n[사실] 일부 공급업체와는 장기 확약 계약이 없어 생산능력 확보가 불확실합니다. 공시에 따르면 ",
    "citations": []
   },
   {
-   "text": "상당수 제조 서비스를 구매주문 기준으로 조달하기 때문에, 이 업체들은 기존 주문을 넘는 최소 수량을 공급할 의무가 없습니다.",
+   "text": "많은 제조 서비스를 발주서 기준으로 조달하며, 제조업체는 기존 발주 수량을 넘어서는 최소 물량을 공급할 의무가 없습니다.",
    "citations": [
     {
      "cited_text": "We do not have long-term commitment contracts with some of our third-party manufacturing suppliers. We obtain many of these manufacturing services on a purchase order basis and these manufacturers are not required to provide us with any specified minimum quantity of product beyond the quantities in an existing purchase order. Accordingly, we depend on these suppliers to allocate to us a portion of their manufacturing capacity sufficient to meet our needs, to produce products of acceptable quality and at acceptable manufacturing yields and to deliver those products to us on a timely basis and at acceptable prices. The manufacturers we use also fabricate wafers and ATMP products for other companies, including certain of our competitors. They could choose to prioritize capacity for other customers, increase the prices that they charge us on short notice, require onerous prepayments, or reduce or eliminate deliveries to us, which could have a material adverse effect on our business. If we overestimate our customer demand or experience a decrease in customer demand, either could result in excess inventory and an increase in our production costs. We are party to a wafer supply agreement with GF where GF will provide a minimum annual capacity allocation to us and set pricing through 2026. If our actual wafer requirements are less than the number of wafers required to meet the applicable annual wafer purchase target, we could have excess inventory or higher inventory unit costs, both of which may adversely impact our gross margin and our results of operations.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=0000002488-26-000123-p0091"
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=2488-0000002488-26-000123-p0091"
     }
    ]
   },
   {
-   "text": " 공시는 이들이 ",
+   "text": " 이들 업체는 ",
    "citations": []
   },
   {
-   "text": "경쟁사를 포함한 다른 고객에게 생산능력을 우선 배정하거나, 단기 통보로 가격을 올리거나, 과도한 선급금을 요구하거나, AMD에 대한 납품을 줄이거나 중단할 수 있으며, 이는 사업에 중대한 악영향을 줄 수 있다",
+   "text": "경쟁사를 포함한 다른 회사의 웨이퍼와 ATMP 제품도 생산하므로, 다른 고객에게 생산능력을 우선 배정하거나, 단기 통보로 가격을 올리거나, 과도한 선급금을 요구하거나, 납품을 줄이거나 중단할 수 있습니다.",
    "citations": [
     {
      "cited_text": "We do not have long-term commitment contracts with some of our third-party manufacturing suppliers. We obtain many of these manufacturing services on a purchase order basis and these manufacturers are not required to provide us with any specified minimum quantity of product beyond the quantities in an existing purchase order. Accordingly, we depend on these suppliers to allocate to us a portion of their manufacturing capacity sufficient to meet our needs, to produce products of acceptable quality and at acceptable manufacturing yields and to deliver those products to us on a timely basis and at acceptable prices. The manufacturers we use also fabricate wafers and ATMP products for other companies, including certain of our competitors. They could choose to prioritize capacity for other customers, increase the prices that they charge us on short notice, require onerous prepayments, or reduce or eliminate deliveries to us, which could have a material adverse effect on our business. If we overestimate our customer demand or experience a decrease in customer demand, either could result in excess inventory and an increase in our production costs. We are party to a wafer supply agreement with GF where GF will provide a minimum annual capacity allocation to us and set pricing through 2026. If our actual wafer requirements are less than the number of wafers required to meet the applicable annual wafer purchase target, we could have excess inventory or higher inventory unit costs, both of which may adversely impact our gross margin and our results of operations.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=0000002488-26-000123-p0091"
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=2488-0000002488-26-000123-p0091"
     }
    ]
   },
   {
-   "text": "고 경고합니다.\n\n[사실] GF와는 최소 물량 약정이 있어 반대 방향의 위험도 있습니다. AMD는 ",
+   "text": "\n\n[사실] 수요 예측이 빗나가면 재고와 원가 부담이 생길 수 있습니다. 공시는 ",
    "citations": []
   },
   {
-   "text": "GF가 2026년까지 최소 연간 생산능력을 배정하고 가격을 정하는 웨이퍼 공급 계약을 맺고 있습니다. 실제 웨이퍼 수요가 연간 구매 목표에 못 미치면 재고 과잉이나 재고 단가 상승이 생겨 매출총이익률과 실적에 악영향을 줄 수 있습니다.",
+   "text": "고객 수요를 과대 추정하거나 수요가 감소하면 초과 재고와 생산비용 증가로 이어질 수 있다",
    "citations": [
     {
      "cited_text": "We do not have long-term commitment contracts with some of our third-party manufacturing suppliers. We obtain many of these manufacturing services on a purchase order basis and these manufacturers are not required to provide us with any specified minimum quantity of product beyond the quantities in an existing purchase order. Accordingly, we depend on these suppliers to allocate to us a portion of their manufacturing capacity sufficient to meet our needs, to produce products of acceptable quality and at acceptable manufacturing yields and to deliver those products to us on a timely basis and at acceptable prices. The manufacturers we use also fabricate wafers and ATMP products for other companies, including certain of our competitors. They could choose to prioritize capacity for other customers, increase the prices that they charge us on short notice, require onerous prepayments, or reduce or eliminate deliveries to us, which could have a material adverse effect on our business. If we overestimate our customer demand or experience a decrease in customer demand, either could result in excess inventory and an increase in our production costs. We are party to a wafer supply agreement with GF where GF will provide a minimum annual capacity allocation to us and set pricing through 2026. If our actual wafer requirements are less than the number of wafers required to meet the applicable annual wafer purchase target, we could have excess inventory or higher inventory unit costs, both of which may adversely impact our gross margin and our results of operations.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=0000002488-26-000123-p0091"
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=2488-0000002488-26-000123-p0091"
     }
    ]
   },
   {
-   "text": " 아울러 ",
+   "text": "고 적습니다. 또 ",
    "citations": []
   },
   {
-   "text": "고객 수요를 과대 추정하거나 수요가 줄면 재고 과잉과 생산비 증가로 이어질 수 있다",
+   "text": "GF와 맺은 웨이퍼 공급 계약에 따라 GF는 2026년까지 연간 최소 생산능력을 배정하고 가격을 정합니다. 실제 웨이퍼 수요가 연간 구매 목표에 못 미치면 초과 재고나 재고 단위원가 상승이 생겨 매출총이익률과 영업실적에 악영향을 줄 수 있습니다.",
    "citations": [
     {
      "cited_text": "We do not have long-term commitment contracts with some of our third-party manufacturing suppliers. We obtain many of these manufacturing services on a purchase order basis and these manufacturers are not required to provide us with any specified minimum quantity of product beyond the quantities in an existing purchase order. Accordingly, we depend on these suppliers to allocate to us a portion of their manufacturing capacity sufficient to meet our needs, to produce products of acceptable quality and at acceptable manufacturing yields and to deliver those products to us on a timely basis and at acceptable prices. The manufacturers we use also fabricate wafers and ATMP products for other companies, including certain of our competitors. They could choose to prioritize capacity for other customers, increase the prices that they charge us on short notice, require onerous prepayments, or reduce or eliminate deliveries to us, which could have a material adverse effect on our business. If we overestimate our customer demand or experience a decrease in customer demand, either could result in excess inventory and an increase in our production costs. We are party to a wafer supply agreement with GF where GF will provide a minimum annual capacity allocation to us and set pricing through 2026. If our actual wafer requirements are less than the number of wafers required to meet the applicable annual wafer purchase target, we could have excess inventory or higher inventory unit costs, both of which may adversely impact our gross margin and our results of operations.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=0000002488-26-000123-p0091"
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/amd-20260627.htm#p=2488-0000002488-26-000123-p0091"
     }
    ]
   },
   {
-   "text": "고 밝혔습니다.\n\n[사실] 지리적 위험도 공시돼 있습니다. ",
+   "text": "\n\n[사실] 생산 거점이 여러 지역에 흩어져 있어 지정학·재해 위험에도 노출됩니다. 공시는 ",
    "citations": []
   },
   {
-   "text": "전 세계 사업은 정치·법률·경제적 위험과 자연재해에 노출되어 있어 중대한 악영향을 받을 수 있으며, 운송 서비스도 제3자 하청업체가 제공합니다.",
+   "text": "전 세계 사업이 정치적·법적·경제적 위험과 자연재해에 노출되어 있으며, 미국·유럽·아시아의 제3자 웨이퍼 파운드리에 의존하고, 운송 서비스도 제3자 하청업체가 제공한다",
    "citations": [
     {
      "cited_text": "Our worldwide operations are subject to political, legal and economic risks and natural disasters, which could have a material adverse effect on us.\nWe maintain operations around the world, including in the United States, Canada, Europe, Australia, Latin America and Asia. We rely on third-party wafer foundries in the United States, Europe and Asia. Nearly all product assembly and final testing of our products is performed at third-party operated manufacturing facilities, in China, Malaysia and Taiwan. Our shipping services are provided by third-party subcontractors. We also have international sales operations. International sales, as a percent of net revenue, were 67% for the year ended December 27, 2025. We expect that international sales will continue to be a significant portion of total sales in the foreseeable future.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm#p=0000002488-26-000018-p0173"
+     "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm#p=2488-0000002488-26-000018-p0173"
     }
    ]
   },
   {
-   "text": "\n\n[해석] 2025 회계연도 10-K와 2026년 2분기 10-Q의 공급망 위험 문구는 사실상 동일합니다. 따라서 공시상 위험 구조에는 큰 변화가 없었던 것으로 보입니다. 다만 같은 기간 매출이 FY2026 Q2에 전년 같은 분기 대비 50.1% 늘었습니다. 수요가 빠르게 늘수록 외부 파운드리의 생산능력 배정과 가격 조건이 실적에 미치는 영향은 더 커질 수 있습니다. 이는 공시가 직접 밝힌 내용이 아니라 추론입니다.\n\n[가정] GF 계약은 2026년까지 가격과 물량을 정해 두고 있습니다. 그 이후 갱신 여부나 조건이 어떻게 될지는 제공된 공시에서 확인되지 않으므로, 계약 만료 뒤 비용이나 물량 조건이 바뀔 가능성은 불확실합니다.",
+   "text": "고 밝힙니다.\n\n[해석] 첨단 웨이퍼는 TSMC에, 조립·테스트는 중국·말레이시아·대만에 몰려 있어 핵심 위험은 단일 공급자 집중과 아시아 지역 집중이 겹친 구조로 보입니다. 동아시아에서 지정학적 긴장이나 재해가 생기면 영향이 클 수 있습니다.\n\n[해석] 2026년 6월 기준 10-Q의 위험 요인 문구는 2025 회계연도 10-K와 사실상 같습니다. 따라서 상반기 동안 공급망 위험 구조에 공시상 큰 변화는 없었던 것으로 보입니다.\n\n[가정] GF 계약이 2026년까지로 명시되어 있으므로 2027년 이후 GF와의 물량·가격 조건은 재협상 대상일 가능성이 있습니다. 다만 제공된 공시에는 이에 관한 내용이 없어 확실하지 않습니다.",
    "citations": []
   }
  ]

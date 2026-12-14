@@ -13,10 +13,12 @@ CREATE TABLE IF NOT EXISTS filings (
   cik INTEGER NOT NULL, accession TEXT NOT NULL, form TEXT, filing_date TEXT, report_date TEXT,
   acceptance_utc TEXT, primary_document TEXT, PRIMARY KEY (cik, accession));
 CREATE TABLE IF NOT EXISTS documents (
-  accession TEXT PRIMARY KEY, cik INTEGER NOT NULL, ticker TEXT, form TEXT, report_date TEXT,
-  available_at_utc TEXT, source_url TEXT, title TEXT, status TEXT NOT NULL, fail_reason TEXT);
+  accession TEXT NOT NULL, cik INTEGER NOT NULL, ticker TEXT, form TEXT, report_date TEXT,
+  available_at_utc TEXT, source_url TEXT, title TEXT, status TEXT NOT NULL, fail_reason TEXT,
+  PRIMARY KEY (cik, accession));
 CREATE TABLE IF NOT EXISTS passages (
-  passage_id TEXT PRIMARY KEY, accession TEXT NOT NULL, section TEXT, seq INTEGER NOT NULL, text TEXT NOT NULL);
+  passage_id TEXT PRIMARY KEY, cik INTEGER NOT NULL, accession TEXT NOT NULL, section TEXT, seq INTEGER NOT NULL,
+  text TEXT NOT NULL);
 CREATE VIRTUAL TABLE IF NOT EXISTS passages_fts USING fts5(text, passage_id UNINDEXED, tokenize='porter unicode61');
 CREATE TABLE IF NOT EXISTS facts (
   cik INTEGER NOT NULL, tag TEXT NOT NULL, unit TEXT NOT NULL, start TEXT, end TEXT NOT NULL, val REAL,
@@ -30,8 +32,8 @@ CREATE TABLE IF NOT EXISTS claims (
   claim_id TEXT PRIMARY KEY, analysis_id TEXT NOT NULL, seq INTEGER NOT NULL, kind TEXT NOT NULL,
   text TEXT NOT NULL, status TEXT);
 CREATE TABLE IF NOT EXISTS citations (
-  citation_id TEXT PRIMARY KEY, claim_id TEXT NOT NULL, accession TEXT NOT NULL, passage_id TEXT NOT NULL,
-  cited_text TEXT NOT NULL);
+  citation_id TEXT PRIMARY KEY, claim_id TEXT NOT NULL, cik INTEGER NOT NULL, accession TEXT NOT NULL,
+  passage_id TEXT NOT NULL, cited_text TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS calc_records (
   calc_id TEXT PRIMARY KEY, analysis_id TEXT, created_at TEXT NOT NULL, cutoff_utc TEXT NOT NULL, company TEXT,
   view TEXT, metric TEXT, period TEXT, inputs TEXT NOT NULL, formula TEXT NOT NULL, unit TEXT,

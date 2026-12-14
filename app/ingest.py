@@ -195,8 +195,9 @@ def from_snapshot(snap: dict) -> CompanyData:
                        facts=snap["facts"], docs=docs)
 
 
-def passage_id(accession: str, seq: int) -> str:
-    return f"{accession}-p{seq:04d}"
+def passage_id(cik: int, accession: str, seq: int) -> str:
+    """합본 제출은 같은 문서 ID를 여러 기업이 쓰므로 구간 ID에 CIK를 넣는다 (D-51 (3), T-02e)."""
+    return f"{cik}-{accession}-p{seq:04d}"
 
 
 class IngestService:
@@ -232,15 +233,17 @@ class IngestService:
         targeted = {d.accession for d in data.docs}
         with self.db.tx() as c:
             old = [r[0] for r in c.execute("SELECT accession FROM documents WHERE cik=?", (data.cik,)).fetchall()]
-            cited = {r[0] for r in c.execute("SELECT DISTINCT accession FROM citations").fetchall()}
+            cited = {r[0] for r in c.execute("SELECT DISTINCT accession FROM citations WHERE cik=?",
+                                             (data.cik,)).fetchall()}
             archived = [acc for acc in old if acc in cited and acc not in targeted]
             for acc in old:
-                c.execute("DELETE FROM passages_fts WHERE passage_id IN (SELECT passage_id FROM passages WHERE accession=?)", (acc,))
+                c.execute("DELETE FROM passages_fts WHERE passage_id IN "
+                          "(SELECT passage_id FROM passages WHERE cik=? AND accession=?)", (data.cik, acc))
                 if acc not in archived:
-                    c.execute("DELETE FROM passages WHERE accession=?", (acc,))
-                    c.execute("DELETE FROM documents WHERE accession=?", (acc,))
-            c.executemany("UPDATE documents SET status=?, fail_reason=? WHERE accession=?",
-                          [(ARCHIVED, ARCHIVED_REASON, acc) for acc in archived])
+                    c.execute("DELETE FROM passages WHERE cik=? AND accession=?", (data.cik, acc))
+                    c.execute("DELETE FROM documents WHERE cik=? AND accession=?", (data.cik, acc))
+            c.executemany("UPDATE documents SET status=?, fail_reason=? WHERE cik=? AND accession=?",
+                          [(ARCHIVED, ARCHIVED_REASON, data.cik, acc) for acc in archived])
             for table in ("facts", "filings", "companies"):
                 c.execute(f"DELETE FROM {table} WHERE cik=?", (data.cik,))
             c.execute("DELETE FROM companies WHERE ticker=?", (data.ticker,))
@@ -264,6 +267,7 @@ class IngestService:
                 if d.status != "등록됨":
                     continue
                 for seq, chunk in enumerate(d.chunks):
-                    pid = passage_id(d.accession, seq)
-                    c.execute("INSERT INTO passages VALUES (?,?,?,?,?)", (pid, d.accession, chunk.section, seq, chunk.text))
+                    pid = passage_id(data.cik, d.accession, seq)
+                    c.execute("INSERT INTO passages VALUES (?,?,?,?,?,?)",
+                              (pid, data.cik, d.accession, chunk.section, seq, chunk.text))
                     c.execute("INSERT INTO passages_fts (text, passage_id) VALUES (?,?)", (chunk.text, pid))
