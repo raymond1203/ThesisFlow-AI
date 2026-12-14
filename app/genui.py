@@ -17,9 +17,10 @@ from dataclasses import dataclass, field
 from app.claims import NUMBER
 from app.llm import TextBlock
 
-OPEN, CLOSE = "<<<UI", "UI>>>"
 ALLOWED = ("Panel", "CalcTable")
-ROW_REF = re.compile(r"^C(\d+)$")
+ROW_REF = re.compile(r"^C(\d{1,6})$")
+OPEN_LINE = re.compile(r"^[ \t]*<<<UI[ \t]*$", re.M)
+CLOSE_LINE = re.compile(r"^[ \t]*UI>>>[ \t]*$", re.M)
 TOKEN = re.compile(r'\s*(?:(?P<string>"(?:[^"\\\n]|\\["\\])*")|(?P<name>[A-Za-z_][A-Za-z0-9_]*)|(?P<punct>[=()\[\],])'
                    r'|(?P<number>\d[\d.]*)|(?P<op>[+\-*/%])|(?P<at>@)|(?P<other>\S))')
 
@@ -50,22 +51,22 @@ class GenUI:
 def marker_spans(full: str) -> tuple[list[tuple[int, int]], list[str], str | None]:
     spans, programs, problem, pos = [], [], None, 0
     while True:
-        start, close = full.find(OPEN, pos), full.find(CLOSE, pos)
-        if start < 0 and close < 0:
+        start, close = OPEN_LINE.search(full, pos), CLOSE_LINE.search(full, pos)
+        if start is None and close is None:
             break
-        if start < 0 or (0 <= close < start):
-            spans.append((close, close + len(CLOSE)))
+        if start is None or (close is not None and close.start() < start.start()):
+            spans.append((close.start(), close.end()))
             problem = "unbalanced_markers"
-            pos = close + len(CLOSE)
+            pos = close.end()
             continue
-        end = full.find(CLOSE, start + len(OPEN))
-        if end < 0:
-            spans.append((start, len(full)))
+        end = CLOSE_LINE.search(full, start.end())
+        if end is None:
+            spans.append((start.start(), len(full)))
             problem = "unbalanced_markers"
             break
-        spans.append((start, end + len(CLOSE)))
-        programs.append(full[start + len(OPEN):end].strip())
-        pos = end + len(CLOSE)
+        spans.append((start.start(), end.end()))
+        programs.append(full[start.end():end.start()].strip())
+        pos = end.end()
     if len(programs) > 1 and problem is None:
         problem = "multiple_blocks"
     return spans, programs, problem

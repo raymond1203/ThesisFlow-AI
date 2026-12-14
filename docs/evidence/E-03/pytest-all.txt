@@ -1,6 +1,6 @@
 ........................................................................ [ 78%]
 ..............ssss..                                                     [100%]
 =========================== short test summary info ===========================
-SKIPPED [1] tests\oracle\test_real_mode.py:60: ½ÇÁ¦ ¸ğµå ½ÃÇèÀº THESISFLOW_REAL_TESTS=1 ÀÏ ¶§¸¸
-SKIPPED [3] tests\oracle\test_real_mode.py:78: ½ÇÁ¦ ¸ğµå ½ÃÇèÀº THESISFLOW_REAL_TESTS=1 ÀÏ ¶§¸¸
+SKIPPED [1] tests\oracle\test_real_mode.py:60: ì‹¤ì œ ëª¨ë“œ ì‹œí—˜ì€ THESISFLOW_REAL_TESTS=1 ì¼ ë•Œë§Œ
+SKIPPED [3] tests\oracle\test_real_mode.py:78: ì‹¤ì œ ëª¨ë“œ ì‹œí—˜ì€ THESISFLOW_REAL_TESTS=1 ì¼ ë•Œë§Œ
 88 passed, 4 skipped in 8.74s

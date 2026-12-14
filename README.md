@@ -18,7 +18,7 @@ API Key가 없어도 저장소에 든 예시(NVDA·AMD)로 바로 체험할 수 
 
 ## What — 무엇을 하나
 
-1. **채팅창** (M2): 입력칸 위의 칩으로 종목과 분석 기준 시각을 정하고 질문합니다. 답을 쓰는 동안 진행 상태(근거 찾는 중 → 답 쓰는 중 → 검사 중)가 보이고, 같은 대화에서 이어 물으면 앞 질문과 검사를 마친 앞 답을 맥락으로 씁니다. 대화는 저장되어 페이지를 다시 열어도 그대로 보입니다.
+1. **채팅창** (M2): 입력칸 위의 칩으로 종목과 분석 기준 시각을 정하고 질문합니다. 답을 쓰는 동안 진행 상태(검색 중 → 답 쓰는 중 → 검사 중)가 보이고, 같은 대화에서 이어 물으면 앞 질문과 검사를 마친 앞 답을 맥락으로 씁니다. 대화는 저장되어 페이지를 다시 열어도 그대로 보입니다.
 2. **공시 등록**: 처음 보는 티커는 SEC에서 최신 10-K 1건과 10-Q 2건의 원문을 받아 구간으로 나누고, 재무 수치(XBRL)를 저장합니다. 두 회사가 한 문서를 함께 낸 합본 제출도 회사마다 따로 등록됩니다.
 3. **기준 시각 검색**: 분석 기준 시각(KST)까지 공개된 공시만 검색합니다.
 4. **출처 달린 답**: Claude가 검색된 공시 구간과 계산 표만 근거로 한국어로 답합니다. 답은 `[사실]`·`[해석]`·`[가정]` 주장 카드로 나뉘고, 인용을 누르면 원문 패널이 열립니다.
@@ -38,13 +38,13 @@ API Key가 없어도 저장소에 든 예시(NVDA·AMD)로 바로 체험할 수 
 | 마일스톤 | 화면 | 상태 |
 |---|---|---|
 | M1 최소기능제품 | 입력 폼(종목·기준 시각·질문) → 출처 달린 답 → 수치 비교 표 | 완료. 계획 `docs/milestones/M1-plan.md`, 결과 `docs/milestones/M1-result.md`. 화면은 아래 "M1 화면으로 실행" |
-| M2 최종 | **채팅창**에서 대화로 묻고, 답에 **OpenUI 생성형 UI 표**와 주장 카드, `docker compose up` 실행 | 구현 (계획 `docs/milestones/M2-plan.md`). 막대 차트·질문에서 종목 찾기·투자 가설 검토·PostgreSQL은 다음 반복 (D-62), 승인 흐름·보고서 출력도 다음 반복 (D-49) |
+| M2 최종 | **채팅창**에서 대화로 묻고, 답에 **OpenUI 생성형 UI 표**와 주장 카드, `docker compose up` 실행 | 구현·확인. 계획 `docs/milestones/M2-plan.md`, 결과 `docs/milestones/M2-result.md`. 막대 차트·질문에서 종목 찾기·투자 가설 검토·PostgreSQL은 다음 반복 (D-62), 승인 흐름·보고서 출력도 다음 반복 (D-49) |
 
 ## How — 설치와 실행
 
 ### 방법 1: Docker Compose (권장)
 
-필요한 것: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows·macOS) 또는 Docker Engine + Compose 플러그인 (Linux)
+필요한 것: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows는 WSL2 기반, macOS) 또는 Docker Engine + Compose 플러그인 (Linux). Compose는 2.24 이상(`.env`가 없어도 되는 설정을 씀). 처음 빌드할 때는 베이스 이미지와 패키지를 받으므로 인터넷이 필요합니다.
 
 ```sh
 git clone https://github.com/raymond1203/ThesisFlow-AI.git
@@ -53,11 +53,11 @@ docker compose up -d --build
 ```
 
 처음에는 이미지 두 개(`api`: Python, `web`: Next.js)를 만드느라 몇 분 걸립니다. 끝나면 브라우저에서 http://localhost:3000 을 엽니다.
-`.env` 파일이 없으면 **데모 모드**로 뜨고, 머리의 모드 띠에 "데모 모드"와 빠진 설정 이름이 보입니다. 입력칸 위의 제안(고정 질문 3개)을 골라 보내면 미리 녹화한 답이 재생되고, 다른 제안을 골라 같은 대화에서 이어 물을 수 있습니다. 데모 모드는 네트워크 없이 동작합니다.
+`.env` 파일이 없으면 **데모 모드**로 뜨고, 머리의 모드 띠에 "데모 모드"와 빠진 설정 이름이 보입니다. 입력칸 위의 제안(고정 질문 3개)을 골라 보내면 미리 녹화한 답이 재생되고, 다른 제안을 골라 같은 대화에서 이어 물을 수 있습니다. 이미지를 만든 뒤 데모 모드는 네트워크 없이 동작합니다.
 
 ```sh
 docker compose ps      # api(healthy)·web 두 컨테이너
-docker compose down    # 끄기 (대화 기록을 지우려면 down -v)
+docker compose down    # 끄기. 데모 모드는 다시 띄우면 빈 대화로 시작 (실제 모드의 대화·공시 저장까지 지우려면 down -v)
 ```
 
 ### 실제 모드 (Key가 있을 때)
@@ -153,7 +153,7 @@ docs/           문제 정의, SRS, 설계, 결정, Contract, 증빙, Inspection
 | 층 | 파일 | 하는 일 |
 |---|---|---|
 | 운영 지침 | `AGENTS.md` | 모든 코딩 Agent 공용 지침: 절대 규칙(AI 작성자 표기 금지, Key·`.env` 금지, 식별 정보 금지, 단계 전 제품 코드 금지, 승인 없는 push 금지, 오라클 고치기 금지), 일하는 순서, 기록 규칙 |
-| Claude Code Hook | `.claude/settings.json` → `.claude/hooks/harness.py` | 세션 시작에 단계·열린 Contract·최근 결정을 넣음 / 도구 실행 전에 위험 명령·`.env`·보호 파일·오라클 수정·Key 문자열을 막음 / 코드 수정 뒤 시험 자동 실행 / 시험이 실패하거나 추적표가 그대로면 세션 종료를 막음 |
+| Claude Code Hook | `.claude/settings.json` → `.claude/hooks/harness.py` | 세션 시작에 단계·열린 Contract·최근 결정을 넣음 / 사람의 지시를 로컬 `private/prompt-log.md`에 남기고, 지시에 나온 ID(D-07, C-02, FR-03 …)의 기록을 찾아 붙임 / 도구 실행 전에 위험 명령·`.env`·보호 파일·오라클 수정·Key 문자열을 막음 / 코드 수정 뒤 시험 자동 실행 / 시험이 실패하거나 추적표가 그대로면 세션 종료를 막고, 대화 원본을 로컬 `private/transcripts/`에 보관 |
 | git hook | `.githooks/` (pre-commit, commit-msg, pre-push) | 커밋 메시지에 추적 ID 필수, AI 작성자 표기 거부, Key·식별 단어 검사, 단계 관문 |
 | 단계·보호 설정 | `.claude/harness.json` | 지금 단계(`build`)와 보호 경로. 사람만 바꿈 |
 | 스킬 | `.claude/skills/` | contract, spec-oracle, evidence, inspection, trace, submission-report(자체) + test-driven-development, systematic-debugging, verification-before-completion, using-git-worktrees, frontend-design, webapp-testing, claude-api, mcp-builder, diagram-design(외부, 출처·라이선스는 `.claude/skills/THIRD_PARTY.md`). OpenUI 스킬(openui)은 라이선스 파일이 없어 저장소에 넣지 않고 로컬에만 설치해 썼습니다 (같은 파일) |

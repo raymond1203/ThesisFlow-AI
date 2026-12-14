@@ -408,12 +408,12 @@ def create_app(settings, *, sec_transport=None, llm=None, clock=None) -> FastAPI
     @api.get("/api/chat/conversations/{conversation_id}")
     def get_conversation(conversation_id: str):
         found = chat.conversation(conversation_id)
-        return found if found else error(404, NO_CONVERSATION)
+        return found if found else error(404, NO_CONVERSATION, kind="conversation")
 
     @api.post("/api/chat/conversations/{conversation_id}/turns")
     def add_turn(conversation_id: str, body: dict = Body(default={})):
         if not chat.exists(conversation_id):
-            return error(404, NO_CONVERSATION)
+            return error(404, NO_CONVERSATION, kind="conversation")
         prep = core.prepare(body)
         lines = (json.dumps(event, ensure_ascii=False) + "\n" for event in chat.stream(conversation_id, prep))
         return StreamingResponse(lines, media_type="application/x-ndjson", headers={"Cache-Control": "no-store"})

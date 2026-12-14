@@ -5,7 +5,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from app.genui import numbered_rows
+from app.genui import extract, numbered_rows
 from app.llm import FALLBACK_BETA, LLMError, LLMResponse, LLMTimeout, TextBlock, Citation
 
 ANSWER_SYSTEM = """당신은 미국 SEC 공시(10-K, 10-Q)를 읽는 투자 리서치 보조다. 제공된 검색 결과(공시 구간)와 계산 표만 근거로 한국어로 답한다.
@@ -40,8 +40,8 @@ def response_problem(response: LLMResponse) -> str | None:
         return "거절(refusal)"
     if response.stop_reason == "max_tokens":
         return "형식 오류: 길이 한도로 잘림"
-    if not "".join(b.text for b in response.blocks).strip():
-        return "형식 오류: 응답에 글이 없음"
+    if not "".join(b.text for b in extract(response.blocks).blocks).strip():
+        return "형식 오류: 응답에 글이 없음 (생성형 UI 블록 밖)"
     return None
 
 

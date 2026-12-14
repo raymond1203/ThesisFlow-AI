@@ -75,6 +75,7 @@ def scenario(shot: Path | None) -> None:
     fixed = {q["id"]: q for q in questions}
     with sync_playwright() as p:
         b = p.chromium.launch(channel="chrome", headless=True)
+        print("브라우저: Chrome", b.version, "(headless)")
         page = b.new_page(viewport={"width": 1440, "height": 900})
         requests: list[str] = []
         page.on("request", lambda req: requests.append(req.url))
@@ -127,6 +128,12 @@ def scenario(shot: Path | None) -> None:
     saved = len(httpx.get(f"{BASE}/api/analyses", timeout=30).json())
     print("저장된 분석(답) 수 =", saved, "(제안 2개를 보냈으므로 2, 자유 입력은 0)")
     assert saved == 2
+    q = questions[0]
+    m1 = httpx.post(f"{BASE}/api/analyses", timeout=60, json={
+        "tickers": q["tickers"], "cutoff": sorted(q["cutoffs"])[-1], "question": q["question"], "question_id": q["id"]})
+    claims = len(m1.json().get("claims", [])) if m1.status_code == 200 else 0
+    print("M2-K1 M1 API (web을 거침) POST /api/analyses →", m1.status_code, "주장", claims, "개")
+    assert m1.status_code == 200 and claims >= 1
 
 
 def main() -> None:

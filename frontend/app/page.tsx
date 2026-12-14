@@ -47,7 +47,12 @@ export default function ChatPage() {
 
   useEffect(() => {
     (async () => {
-      const st = await json<Status>(await fetch("/api/status", { cache: "no-store" }));
+      const res = await fetch("/api/status", { cache: "no-store" });
+      const st = await json<Status>(res);
+      if (!res.ok || (st.mode !== "demo" && st.mode !== "real")) {
+        setError(`처리 서버(api)에 닿지 못함 (HTTP ${res.status}${st.error ? `, ${st.error}` : ""})`);
+        return;
+      }
       setStatus(st);
       if (st.mode === "demo") {
         const qs = await json<DemoQuestion[]>(await fetch("/api/demo/questions", { cache: "no-store" }));
@@ -110,29 +115,41 @@ export default function ChatPage() {
     try {
       let id = conversationId ?? (await newConversation());
       let res = await postTurn(id, body);
-      if (res.status === 404) {
+      if (!res.ok || !res.body) {
+        const data = await json<{ kind?: string }>(res);
+        if (res.status !== 404 || data.kind !== "conversation") {
+          setError(data.error ?? `요청 실패 (HTTP ${res.status})`);
+          return;
+        }
         window.localStorage.removeItem(CONVERSATION_KEY);
         setTurns([]);
         id = await newConversation();
         res = await postTurn(id, body);
-      }
-      if (!res.ok || !res.body) {
-        const data = await json<object>(res);
-        setError(data.error ?? `요청 실패 (HTTP ${res.status})`);
-        return;
+        if (!res.ok || !res.body) {
+          const again = await json<object>(res);
+          setError(again.error ?? `요청 실패 (HTTP ${res.status})`);
+          return;
+        }
       }
       setPending(asked);
       setStage(null);
+      let finished = false;
       for await (const ev of readEvents(res.body)) {
         if (ev.type === "stage") setStage(ev.stage);
         else if (ev.type === "answer") {
+          finished = true;
           setPending(null);
           setTurns((t) => [...t, ev.turn]);
         } else if (ev.type === "error") {
+          finished = true;
           setPending(null);
           setError(ev.message);
           setTurns((t) => [...t, failedTurn(asked, names, cutoff.trim(), ev.message, selected?.id ?? null)]);
         }
+      }
+      if (!finished) {
+        setError("답을 받지 못함 (응답 흐름이 끊김). 다시 보내 보세요");
+        return;
       }
       setQuestion("");
       if (demo) {
