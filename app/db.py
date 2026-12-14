@@ -38,6 +38,14 @@ CREATE TABLE IF NOT EXISTS calc_records (
   result REAL, status TEXT NOT NULL, reason TEXT, display TEXT);
 CREATE TABLE IF NOT EXISTS job_failures (
   id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, kind TEXT NOT NULL, target TEXT, reason TEXT);
+CREATE TABLE IF NOT EXISTS conversations (
+  conversation_id TEXT PRIMARY KEY, created_at TEXT NOT NULL, mode TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS turns (
+  turn_id TEXT PRIMARY KEY, conversation_id TEXT NOT NULL, seq INTEGER NOT NULL, created_at TEXT NOT NULL,
+  question TEXT NOT NULL, question_id TEXT, tickers TEXT NOT NULL, cutoff_utc TEXT NOT NULL, cutoff_kst TEXT NOT NULL,
+  status TEXT NOT NULL, analysis_id TEXT, message TEXT, detail TEXT,
+  genui TEXT, calc_values TEXT, genui_dropped TEXT);
+CREATE INDEX IF NOT EXISTS turns_by_conversation ON turns (conversation_id, seq);
 """
 
 

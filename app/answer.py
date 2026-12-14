@@ -97,14 +97,19 @@ class AnswerService:
         response = call_with_retry(self.llm, "translate", params, self.log)
         return " ".join(b.text for b in response.blocks).strip()
 
-    def answer_params(self, question: str, passages: list[dict], calcs: list[dict]) -> dict:
+    def answer_params(self, question: str, passages: list[dict], calcs: list[dict],
+                      history: list[dict] | None = None) -> dict:
+        """history: 이어 묻기 맥락(설계 10.4). user·assistant 메시지 쌍들이고, 이번 질문 앞에 둔다."""
         content = search_result_blocks(passages) + [
             {"type": "text", "text": f"계산 표 (수치는 이 표에서만, 표기 그대로):\n{calc_table(calcs)}\n\n질문: {question}"}]
+        messages = list(history or []) + [{"role": "user", "content": content}]
         return {**self._common(), "max_tokens": 16000, "output_config": {"effort": "medium"},
-                "system": ANSWER_SYSTEM, "messages": [{"role": "user", "content": content}]}
+                "system": ANSWER_SYSTEM, "messages": messages}
 
-    def answer(self, question: str, passages: list[dict], calcs: list[dict]) -> Answer:
-        response = call_with_retry(self.llm, "answer", self.answer_params(question, passages, calcs), self.log)
+    def answer(self, question: str, passages: list[dict], calcs: list[dict],
+               history: list[dict] | None = None) -> Answer:
+        params = self.answer_params(question, passages, calcs, history)
+        response = call_with_retry(self.llm, "answer", params, self.log)
         return Answer(blocks=response.blocks, model=response.model)
 
 

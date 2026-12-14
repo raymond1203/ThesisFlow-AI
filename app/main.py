@@ -4,16 +4,18 @@ from __future__ import annotations
 import json
 import logging
 import uuid
+from dataclasses import dataclass
 from pathlib import Path
 
 from fastapi import Body, FastAPI, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from app import calc as calc_module
-from app.answer import AnswerFailed, AnswerService, DemoAnswers
+from app.answer import Answer, AnswerFailed, AnswerService, DemoAnswers
 from app.calc import CalcService
+from app.chat import ChatService
 from app.claims import split_claims, verify
 from app.clock import SystemClock
 from app.db import Database
@@ -24,7 +26,28 @@ from app.timeutil import CutoffFormatError, epoch_to_utc, kst_display, kst_minut
 
 HERE = Path(__file__).resolve().parent
 DEMO_ONLY = "데모 모드에서는 NVDA·AMD만 쓸 수 있음"
+NO_EVIDENCE = "근거를 찾지 못함"
+NO_CONVERSATION = "대화를 찾을 수 없음"
 STATUS_BY_KIND = {"not_found": 404, "sec_access": 502, "demo_only": 400, "demo_missing": 503, "input": 400}
+
+
+@dataclass
+class Prepared:
+    """검사를 마친 질문 하나 (M1 분석과 채팅 턴이 같이 쓴다)."""
+    question: str
+    question_id: str | None
+    tickers: list[str]
+    cutoff_utc: str
+    cutoff_kst: str
+    fixed: dict | None
+    companies: list[dict]
+
+
+@dataclass
+class Written:
+    records: list
+    calcs: list[dict]
+    answer: Answer
 
 
 class InputError(Exception):
@@ -87,12 +110,17 @@ class App:
         self.answers = AnswerService(settings, self.llm, self.log)
         self.log.info("app started mode=%s", settings.mode)
 
+    no_evidence_message = NO_EVIDENCE
+
     @property
     def demo_mode(self) -> bool:
         return self.settings.mode == "demo"
 
     def now_utc(self):
         return epoch_to_utc(self.clock.now())
+
+    def now_text(self) -> str:
+        return utc_iso(self.now_utc())
 
     def companies(self) -> list[dict]:
         return self.db.all("SELECT cik, ticker, name, registered_at FROM companies ORDER BY ticker")
@@ -147,7 +175,8 @@ class App:
         calc_module.store(self.db, records, cutoff_utc, utc_iso(self.now_utc()))
         return {"cutoff_kst": cutoff_kst, "cutoff_utc": cutoff_utc, "calcs": [r.to_dict() for r in records]}
 
-    def analyze(self, body: dict) -> tuple[int, dict]:
+    def prepare(self, body: dict) -> Prepared:
+        """입력 검사와 종목 등록 (IF-01, FR-10). 실패는 예외로, 흐름을 열기 전에 알린다 (설계 10.4)."""
         question_id = (body.get("question_id") or "").strip() or None
         fixed = self.demo.question(question_id) if (self.demo_mode and question_id) else None
         question = (body.get("question") or "").strip() or (fixed["question"] if fixed else "")
@@ -168,39 +197,37 @@ class App:
                 raise InputError("데모 모드에서는 고정 질문의 글을 바꿀 수 없습니다: " + fixed["question"])
             tickers = fixed["tickers"]
         companies = self.ensure_companies(tickers)
-        if self.demo_mode:
-            keywords = fixed["keywords"]
-        else:
-            try:
-                keywords = self.answers.keywords(question)
-            except AnswerFailed as exc:
-                return self.failed(question, "검색어 변환", exc.reason)
-        found = self.search.search(keywords, tickers, cutoff_utc)
-        if not found.passages:
-            return 200, {"status": "no_evidence", "message": "근거를 찾지 못함", "claims": [], "keywords": keywords,
-                         "documents_searched": found.documents_searched, "cutoff_kst": cutoff_kst,
-                         "cutoff_utc": cutoff_utc, "tickers": tickers}
-        records = self.calcs.compare(companies, cutoff_utc)
+        return Prepared(question, question_id, tickers, cutoff_utc, cutoff_kst, fixed, companies)
+
+    def find(self, prep: Prepared) -> tuple[str, object]:
+        """검색 단계: (실제) 검색어 변환 → 기준 시각 이전 구간 검색. 변환 실패는 AnswerFailed."""
+        keywords = prep.fixed["keywords"] if self.demo_mode else self.answers.keywords(prep.question)
+        return keywords, self.search.search(keywords, prep.tickers, prep.cutoff_utc)
+
+    def write(self, prep: Prepared, found, history: list[dict] | None = None) -> Written:
+        """답 쓰기 단계: 계산 → 답 생성(실제) 또는 녹화 재생(데모). 생성 실패는 AnswerFailed."""
+        records = self.calcs.compare(prep.companies, prep.cutoff_utc)
         calcs = [r.to_dict() for r in records]
         if self.demo_mode:
             try:
-                answer = self.demo.replay(fixed["id"], cutoff_kst)
+                answer = self.demo.replay(prep.fixed["id"], prep.cutoff_kst)
             except FileNotFoundError:
                 raise InputError("이 질문·기준 시각의 녹화가 없음", status=503)
         else:
-            try:
-                answer = self.answers.answer(question, found.passages, calcs)
-            except AnswerFailed as exc:
-                return self.failed(question, "답 생성", exc.reason)
-        claims = split_claims(answer.blocks)
-        report = verify(claims, self.passage, cutoff_utc, calcs)
+            answer = self.answers.answer(prep.question, found.passages, calcs, history)
+        return Written(records, calcs, answer)
+
+    def check(self, prep: Prepared, keywords: str, found, written: Written) -> str:
+        """검사 단계: 주장 나누기 → 인용·수치 검사 → 저장. 저장한 분석 ID를 돌려준다."""
+        claims = split_claims(written.answer.blocks)
+        report = verify(claims, self.passage, prep.cutoff_utc, written.calcs)
         analysis_id = uuid.uuid4().hex[:12]
-        now = utc_iso(self.now_utc())
+        now = self.now_text()
         with self.db.tx() as c:
             c.execute("INSERT INTO analysis_requests VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                      (analysis_id, now, self.settings.mode, ",".join(tickers), cutoff_utc, cutoff_kst, question,
-                       question_id, keywords, answer.model, found.documents_searched, answer.recorded_cutoff_kst,
-                       json.dumps(report.to_dict(), ensure_ascii=False)))
+                      (analysis_id, now, self.settings.mode, ",".join(prep.tickers), prep.cutoff_utc, prep.cutoff_kst,
+                       prep.question, prep.question_id, keywords, written.answer.model, found.documents_searched,
+                       written.answer.recorded_cutoff_kst, json.dumps(report.to_dict(), ensure_ascii=False)))
             for claim in claims:
                 claim_id = f"{analysis_id}-c{claim.seq}"
                 c.execute("INSERT INTO claims VALUES (?,?,?,?,?,?)",
@@ -209,18 +236,43 @@ class App:
                     c.execute("INSERT INTO citations VALUES (?,?,?,?,?)",
                               (f"{claim_id}-{i}", claim_id, self.passage(cit.passage_id)["accession"], cit.passage_id,
                                cit.cited_text))
-        calc_module.store(self.db, records, cutoff_utc, now, analysis_id)
+        calc_module.store(self.db, written.records, prep.cutoff_utc, now, analysis_id)
         self.log.info("analysis %s stored claims=%d removed_citations=%d replaced_numbers=%d", analysis_id,
                       len(claims), report.removed_citations, report.replaced_numbers)
+        return analysis_id
+
+    def no_evidence(self, prep: Prepared, keywords: str, found) -> dict:
+        return {"status": "no_evidence", "message": NO_EVIDENCE, "claims": [], "keywords": keywords,
+                "documents_searched": found.documents_searched, "cutoff_kst": prep.cutoff_kst,
+                "cutoff_utc": prep.cutoff_utc, "tickers": prep.tickers}
+
+    def analyze(self, body: dict) -> tuple[int, dict]:
+        """M1 `/api/analyses`: 단계 함수를 차례로 부른다. 응답 계약은 M1 그대로다."""
+        prep = self.prepare(body)
+        try:
+            keywords, found = self.find(prep)
+        except AnswerFailed as exc:
+            return self.failed(prep.question, "검색어 변환", exc.reason)
+        if not found.passages:
+            return 200, self.no_evidence(prep, keywords, found)
+        try:
+            written = self.write(prep, found)
+        except AnswerFailed as exc:
+            return self.failed(prep.question, "답 생성", exc.reason)
+        analysis_id = self.check(prep, keywords, found, written)
         return 200, {"status": "ok", **self.load_analysis(analysis_id)}
 
-    def failed(self, question: str, stage: str, reason: str) -> tuple[int, dict]:
+    def record_failure(self, question: str, stage: str, reason: str) -> str:
+        """IF-03: 실패를 job_failures에 남기고 화면에 보일 문구를 돌려준다."""
         with self.db.tx() as c:
             c.execute("INSERT INTO job_failures (at, kind, target, reason) VALUES (?,?,?,?)",
-                      (utc_iso(self.now_utc()), f"llm:{stage}", question[:200], reason))
+                      (self.now_text(), f"llm:{stage}", question[:200], reason))
         self.log.warning("analysis failed at %s: %s", stage, reason)
-        return 502, {"status": "failed", "error": f"{stage} 실패: {reason}. 1회 다시 요청했지만 실패해 답을 저장하지 않음",
-                     "stage": stage, "reason": reason}
+        return f"{stage} 실패: {reason}. 1회 다시 요청했지만 실패해 답을 저장하지 않음"
+
+    def failed(self, question: str, stage: str, reason: str) -> tuple[int, dict]:
+        message = self.record_failure(question, stage, reason)
+        return 502, {"status": "failed", "error": message, "stage": stage, "reason": reason}
 
     def load_analysis(self, analysis_id: str) -> dict | None:
         row = self.db.one("SELECT * FROM analysis_requests WHERE analysis_id=?", (analysis_id,))
@@ -251,6 +303,7 @@ def error(status: int, message: str, **extra) -> JSONResponse:
 
 def create_app(settings, *, sec_transport=None, llm=None, clock=None) -> FastAPI:
     core = App(settings, sec_transport=sec_transport, llm=llm, clock=clock)
+    chat = ChatService(core)
     api = FastAPI(title="ThesisFlow AI")
     api.state.core = core
     templates = Jinja2Templates(directory=str(HERE / "templates"))
@@ -336,5 +389,22 @@ def create_app(settings, *, sec_transport=None, llm=None, clock=None) -> FastAPI
     def get_calc(calc_id: str):
         found = calc_module.load(core.db, calc_id)
         return found if found else error(404, "계산 기록을 찾을 수 없음")
+
+    @api.post("/api/chat/conversations")
+    def new_conversation():
+        return chat.create()
+
+    @api.get("/api/chat/conversations/{conversation_id}")
+    def get_conversation(conversation_id: str):
+        found = chat.conversation(conversation_id)
+        return found if found else error(404, NO_CONVERSATION)
+
+    @api.post("/api/chat/conversations/{conversation_id}/turns")
+    def add_turn(conversation_id: str, body: dict = Body(default={})):
+        if not chat.exists(conversation_id):
+            return error(404, NO_CONVERSATION)
+        prep = core.prepare(body)
+        lines = (json.dumps(event, ensure_ascii=False) + "\n" for event in chat.stream(conversation_id, prep))
+        return StreamingResponse(lines, media_type="application/x-ndjson", headers={"Cache-Control": "no-store"})
 
     return api
