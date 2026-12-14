@@ -1,0 +1,19 @@
+# M2-K12: uv run python docs/evidence/E-04/compose_check.py --dir <GitHub에서 새로 clone한 폴더(d7760d4)> --fake-key  (2026-12-14 20:5x KST)
+# 가짜 값(시험용, 실제 Key 아님)을 설정 파일에 잠시 써서 띄우고, 끝나면 지움. 값 자체는 출력하지 않음
+docker: Docker version 29.9.2, build a82e528
+compose: Docker Compose version v5.6.1
+$ docker compose up -d --build  → 종료 코드 0
+up부터 준비까지 10초, 상태: {'api': ('running', 'healthy'), 'web': ('running', '')}
+web을 거친 /api/status: mode = real (가짜 값이 api에 들어갔는지 보는 것)
+web 컨테이너 환경의 ANTHROPIC_API_KEY: 없음 (printenv 종료 코드 1)
+web 컨테이너 환경의 SEC_USER_AGENT: 없음 (printenv 종료 코드 1)
+web의 .next 안 가짜 Key를 담은 파일 수: 0
+web의 .next 안 가짜 User-Agent를 담은 파일 수: 0
+브라우저: 모드 띠 = 실제 모드 — SEC EDGAR와 Claude(claude-opus-5-5)를 부름
+브라우저가 받은 응답 9개 가운데 가짜 값을 담은 것: 0
+docker compose logs (7줄) 안 가짜 값: 0건
+이미지 thesisflow-api: 설정 파일·private/·data/ 경로 0건 []
+이미지 thesisflow-web: 설정 파일·private/·data/ 경로 0건 []
+결과: 통과
+$ docker compose down -v  → 종료 코드 0
+exit 0

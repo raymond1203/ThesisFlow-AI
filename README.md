@@ -89,13 +89,14 @@ uv run python -m app                      # api: http://127.0.0.1:8000 (모드 �
 
 ```sh
 cd frontend
-OPENUI_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 npm ci   # PowerShell: $env:OPENUI_TELEMETRY_DISABLED=1; $env:DO_NOT_TRACK=1; npm ci
+export OPENUI_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 NEXT_TELEMETRY_DISABLED=1
+npm ci
 npm run build
-API_ORIGIN=http://127.0.0.1:8000 npm start          # PowerShell: $env:API_ORIGIN="http://127.0.0.1:8000"; npm start
+API_ORIGIN=http://127.0.0.1:8000 npm start
 ```
 
-http://127.0.0.1:3000 을 엽니다.
-- 설치 때 붙인 두 변수는 OpenUI 패키지(`@openuidev/lang-core`)가 설치하면서 바깥 서버로 보내는 사용 통계를 끕니다 (D-72).
+PowerShell에서는 첫 두 줄 대신 `cd frontend; $env:OPENUI_TELEMETRY_DISABLED=1; $env:DO_NOT_TRACK=1; $env:NEXT_TELEMETRY_DISABLED=1`, 마지막 줄 대신 `$env:API_ORIGIN="http://127.0.0.1:8000"; npm start`를 씁니다. http://127.0.0.1:3000 을 엽니다.
+- 세 변수는 OpenUI 패키지(`@openuidev/lang-core`)가 설치하면서, Next.js가 빌드하면서 바깥 서버로 보내는 사용 통계를 끕니다 (D-72, Compose의 `web`과 같은 설정).
 - `next dev`(개발 서버)는 쓰지 않습니다. 개발 도구를 CDN에서 받아 데모 모드의 "네트워크 없이" 약속이 깨집니다. `npm run build` 뒤 `npm start`로 띄웁니다.
 
 ### M1 화면으로 실행 (입력 폼)

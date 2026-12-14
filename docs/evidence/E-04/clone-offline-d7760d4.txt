@@ -1,0 +1,40 @@
+# M2-K13: uv run python docs/evidence/E-04/clone_offline_check.py --dir <GitHub에서 새로 clone한 폴더> --shot <png>  (2026-12-14 20:4x KST)
+# clone: git clone https://github.com/raymond1203/ThesisFlow-AI.git (main = d7760d4). 이 PC의 셸에 Key·SEC_USER_AGENT 없음
+
+## 1차 실행 (중계 컨테이너 없음): 내부 전용 네트워크로 옮긴 뒤 공개 포트로 들어갈 수 없어 시나리오 전에 멈춤. 오류 위치 줄(로컬 경로)만 뺌
+clone: HEAD d7760d4, 작업 트리 깨끗, 설정 파일 없음
+compose: Docker Compose version v5.6.1
+$ docker compose up -d --build → 종료 코드 0 (46초)
+M2-K1 docker compose ps: {'api': ('running', 'healthy'), 'web': ('running', '')}
+M2-K1 /api/status (web을 거침): {"mode": "demo", "missing": ["ANTHROPIC_API_KEY", "SEC_USER_AGENT"], "model": "claude-opus-5-5"}
+네트워크를 끊은 뒤 연결된 네트워크: {'api': ['thesisflow-offline'], 'web': ['thesisflow-offline']} / 내부 전용: true
+  api 컨테이너에서 바깥(1.1.1.1:443) TCP 연결: blocked OSError
+  web 컨테이너에서 바깥(1.1.1.1:443) TCP 연결: blocked ENETUNREACH
+끊은 뒤 http://localhost:3000 /api/status: 응답 없음
+정리: docker compose down -v, 내부 네트워크 삭제
+AssertionError: 내부 전용 네트워크에서는 공개 포트로 들어갈 수 없음
+exit 1
+
+## 2차 실행 (시험용 중계 컨테이너 추가): 통과
+clone: HEAD d7760d4, 작업 트리 깨끗, 설정 파일 없음
+compose: Docker Compose version v5.6.1
+$ docker compose up -d --build → 종료 코드 0 (10초)
+M2-K1 docker compose ps: {'api': ('running', 'healthy'), 'web': ('running', '')}
+M2-K1 /api/status (web을 거침): {"mode": "demo", "missing": ["ANTHROPIC_API_KEY", "SEC_USER_AGENT"], "model": "claude-opus-5-5"}
+네트워크를 끊은 뒤 연결된 네트워크: {'api': ['thesisflow-offline'], 'web': ['thesisflow-offline']} / 내부 전용: true
+  api 컨테이너에서 바깥(1.1.1.1:443) TCP 연결: blocked OSError
+  web 컨테이너에서 바깥(1.1.1.1:443) TCP 연결: blocked ENETUNREACH
+끊은 뒤 중계(localhost:3001 → web:3000)로 /api/status: {"mode": "demo", "missing": ["ANTHROPIC_API_KEY", "SEC_USER_AGENT"], "model": "claude-opus-5-5"}
+M2-K1 화면: 모드 띠 = 데모 모드 — 녹화된 답과 저장된 공시만 씀 (네트워크 없음). 빠진 설정: ANTHROPIC_API_KEY, SEC_USER_AGENT
+M2-K2 제안 수 = 3
+M2-K2 q1을 고른 뒤 칩 = ('NVDA', '2026-12-13 02:54') 질문 = NVIDIA 공시는 데이터센터 매출이 늘어난 까닭으로 무엇을 드는가?
+M2-K2 첫 답: 주장 카드 8 인용 6 생성형 UI 표 1 값 칸 8
+원문 패널 = NVDA 10-K (보고 기간 2026-01-25) / 공개 시각 2026-02-26 06:42:19 KST · 문서 0001045810-26-000021
+M2-K2 이어 묻기 뒤 메시지 수 = 4
+M2-K2 자유 입력: 안내 = 데모 모드에서는 아래 제안의 고정 질문 3개 가운데서 골라 보냅니다. 자유롭게 물으려면 Key를 넣고 실제 모드로 실행하세요 / 메시지 수 = 4
+화면 저장: m2-k13-offline.png
+브라우저 요청 수 = 14 localhost 밖 = 0
+저장된 분석(답) 수 = 2 (제안 2개를 보냈으므로 2, 자유 입력은 0)
+결과: 통과
+정리: docker compose down -v, 내부 네트워크 삭제
+exit 0
