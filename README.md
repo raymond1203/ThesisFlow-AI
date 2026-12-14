@@ -1,9 +1,9 @@
 # ThesisFlow AI
 
-미국 SEC 공시(10-K·10-Q)를 읽고, 질문에 **출처가 달린 답**을 쓰고, 재무 수치를 **코드로 계산해** 비교하는 AI 리서치 보조 도구입니다.
-API Key가 없어도 저장소에 든 예시(NVDA·AMD)로 바로 체험할 수 있습니다(데모 모드).
+미국 SEC 공시(10-K·10-Q)를 읽고, 채팅창에서 묻는 질문에 **출처가 달린 답**을 쓰고, 재무 수치를 **코드로 계산해** 표로 비교하는 AI 리서치 보조 도구입니다.
+API Key가 없어도 저장소에 든 예시(NVDA·AMD)로 바로 체험할 수 있습니다(데모 모드). `docker compose up` 하나로 뜹니다.
 
-![데모 모드 실행 화면: 출처 달린 답의 주장과, 인용을 눌러 연 공시 원문 구간](docs/images/demo.png)
+![M2 채팅창(데모 모드): 질문에 대한 출처 달린 주장 카드, 계산 기록 값만 채운 생성형 UI 표, 인용을 눌러 연 공시 원문 패널](docs/images/m2-chat.png)
 
 ## Why — 왜 만들었나
 
@@ -16,13 +16,15 @@ API Key가 없어도 저장소에 든 예시(NVDA·AMD)로 바로 체험할 수 
 | 분석 기준일 뒤 정보가 섞임 | 모든 검색·계산에 **기준 시각 조건**(SEC 접수 시각 ≤ 기준 시각) |
 | AI 결과를 믿어도 되는지 확인하는 비용 | 주장을 사실·해석·가정으로 나누고, 근거 없는 사실 주장은 "확인 필요"로 표시. 검사기가 지운 인용 수와 바꾼 수치 수를 답 위에 보임 |
 
-## What — 무엇을 하나 (M1)
+## What — 무엇을 하나
 
-1. **공시 등록**: 티커를 넣으면 SEC에서 최신 10-K 1건과 10-Q 2건의 원문을 받아 구간으로 나누고, 재무 수치(XBRL)를 저장합니다.
-2. **기준 시각 검색**: 분석 기준 시각(KST)을 정하면 그때까지 공개된 공시만 검색합니다.
-3. **출처 달린 답**: Claude가 검색된 공시 구간과 계산 표만 근거로 한국어로 답합니다. 답은 `[사실]`·`[해석]`·`[가정]` 주장으로 나뉩니다.
-4. **수치 비교**: 매출·영업이익·순이익·설비투자의 3년 추이와 성장률, 이익률, 분기 비교, 기업 간 비교를 계산식·출처(XBRL 태그와 공시 번호)와 함께 보입니다.
-5. **두 가지 모드**
+1. **채팅창** (M2): 입력칸 위의 칩으로 종목과 분석 기준 시각을 정하고 질문합니다. 답을 쓰는 동안 진행 상태(근거 찾는 중 → 답 쓰는 중 → 검사 중)가 보이고, 같은 대화에서 이어 물으면 앞 질문과 검사를 마친 앞 답을 맥락으로 씁니다. 대화는 저장되어 페이지를 다시 열어도 그대로 보입니다.
+2. **공시 등록**: 처음 보는 티커는 SEC에서 최신 10-K 1건과 10-Q 2건의 원문을 받아 구간으로 나누고, 재무 수치(XBRL)를 저장합니다. 두 회사가 한 문서를 함께 낸 합본 제출도 회사마다 따로 등록됩니다.
+3. **기준 시각 검색**: 분석 기준 시각(KST)까지 공개된 공시만 검색합니다.
+4. **출처 달린 답**: Claude가 검색된 공시 구간과 계산 표만 근거로 한국어로 답합니다. 답은 `[사실]`·`[해석]`·`[가정]` 주장 카드로 나뉘고, 인용을 누르면 원문 패널이 열립니다.
+5. **생성형 UI 표** (M2, OpenUI): 답이 수치를 비교하면 표를 함께 그립니다. 표의 칸에는 수치를 직접 쓰지 못하고 계산 기록 번호만 쓸 수 있으며, 값은 서버가 계산 기록에서 채웁니다. 검사를 통과하지 못한 표는 빼고 주장 카드만 보입니다.
+6. **검사기**: 원문에 없는 인용은 지우고, 계산 기록과 맞지 않는 수치(부호, "만"·"달러" 금액 포함)는 "(수치 확인 필요)"로 바꿉니다. 지우고 바꾼 수는 답 위에 보입니다.
+7. **두 가지 모드**
 
 | 모드 | 언제 | 동작 |
 |---|---|---|
@@ -35,31 +37,32 @@ API Key가 없어도 저장소에 든 예시(NVDA·AMD)로 바로 체험할 수 
 
 | 마일스톤 | 화면 | 상태 |
 |---|---|---|
-| M1 최소기능제품 | 입력 폼(종목·기준 시각·질문) → 출처 달린 답 → 수치 비교 표 | 이 README의 화면. 계획 `docs/milestones/M1-plan.md` |
-| M2 최종 | Claude 같은 **채팅창**에서 대화로 묻고, 답을 **OpenUI 생성형 UI**(표·차트·카드)로 보이고, 투자 가설을 검토 | 진행 중 (D-46~D-49). 승인 흐름·보고서 출력은 다음 반복 |
+| M1 최소기능제품 | 입력 폼(종목·기준 시각·질문) → 출처 달린 답 → 수치 비교 표 | 완료. 계획 `docs/milestones/M1-plan.md`, 결과 `docs/milestones/M1-result.md`. 화면은 아래 "M1 화면으로 실행" |
+| M2 최종 | **채팅창**에서 대화로 묻고, 답에 **OpenUI 생성형 UI 표**와 주장 카드, `docker compose up` 실행 | 구현 (계획 `docs/milestones/M2-plan.md`). 막대 차트·질문에서 종목 찾기·투자 가설 검토·PostgreSQL은 다음 반복 (D-62), 승인 흐름·보고서 출력도 다음 반복 (D-49) |
 
 ## How — 설치와 실행
 
-### 필요한 것
+### 방법 1: Docker Compose (권장)
 
-- [uv](https://docs.astral.sh/uv/) (Python 패키지 관리자). Python 3.12는 uv가 알아서 받습니다.
-- 화면 시험을 돌리려면 Google Chrome (없으면 그 시험만 건너뜀)
-
-### 데모 모드로 실행 (Key 없이)
+필요한 것: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows·macOS) 또는 Docker Engine + Compose 플러그인 (Linux)
 
 ```sh
 git clone https://github.com/raymond1203/ThesisFlow-AI.git
 cd ThesisFlow-AI
-uv sync
-uv run python -m app
+docker compose up -d --build
 ```
 
-브라우저에서 http://127.0.0.1:8000 을 엽니다. 머리 띠에 "데모 모드"와 빠진 설정 이름이 보입니다.
-고정 질문과 기준 시각을 고르고 **근거 찾고 답하기**, 인용을 눌러 원문 확인, **수치 비교**로 계산 표를 봅니다.
+처음에는 이미지 두 개(`api`: Python, `web`: Next.js)를 만드느라 몇 분 걸립니다. 끝나면 브라우저에서 http://localhost:3000 을 엽니다.
+`.env` 파일이 없으면 **데모 모드**로 뜨고, 머리의 모드 띠에 "데모 모드"와 빠진 설정 이름이 보입니다. 입력칸 위의 제안(고정 질문 3개)을 골라 보내면 미리 녹화한 답이 재생되고, 다른 제안을 골라 같은 대화에서 이어 물을 수 있습니다. 데모 모드는 네트워크 없이 동작합니다.
 
-### 실제 모드로 실행
+```sh
+docker compose ps      # api(healthy)·web 두 컨테이너
+docker compose down    # 끄기 (대화 기록을 지우려면 down -v)
+```
 
-저장소 맨 위에 `.env` 파일을 만들고 두 값을 넣습니다 (`.env`는 `.gitignore`에 있어 커밋되지 않습니다).
+### 실제 모드 (Key가 있을 때)
+
+저장소 맨 위에 `.env` 파일을 만들고 두 값을 넣습니다 (`.env`는 `.gitignore`·`.dockerignore`에 있어 커밋되지도, 이미지에 들어가지도 않습니다).
 
 ```sh
 ANTHROPIC_API_KEY=발급받은_Claude_API_Key
@@ -68,39 +71,75 @@ SEC_USER_AGENT=이름 연락처이메일
 
 - `SEC_USER_AGENT`에는 SEC 안내대로 이름과 연락처 이메일을 넣습니다. 이메일(`@`)이 없으면 빠진 설정으로 보고 데모 모드로 뜹니다.
 - 선택: `THESISFLOW_MODEL` (기본 `claude-opus-5-5`)
+- Compose는 이 값을 `api` 컨테이너에만 넘깁니다. 화면을 그리는 `web`에는 넘기지 않습니다.
 
-같은 명령 `uv run python -m app`으로 띄우면 "실제 모드"로 뜹니다. 처음 보는 티커는 질문할 때 SEC에서 자동으로 등록합니다.
-기록은 `data/`(커밋 안 함)에 남습니다: SQLite DB, SEC 요청 기록 `data/logs/sec-requests.jsonl`, 앱 로그 `data/logs/app.log`. Key와 `SEC_USER_AGENT` 값은 어느 기록에도 쓰지 않습니다.
+같은 명령 `docker compose up -d --build`로 띄우면 "실제 모드"로 뜹니다. 종목 칩에 티커를 넣고 질문하면, 처음 보는 티커는 SEC에서 자동으로 등록합니다.
+기록은 `api` 컨테이너의 `data/`(볼륨 `thesisflow-data`)에 남습니다: SQLite DB, SEC 요청 기록 `logs/sec-requests.jsonl`, 앱 로그 `logs/app.log`. Key와 `SEC_USER_AGENT` 값은 어느 기록에도 쓰지 않습니다.
+
+### 방법 2: Docker 없이 (uv + Node.js)
+
+필요한 것: [uv](https://docs.astral.sh/uv/) (Python 3.12는 uv가 알아서 받습니다), Node.js 24
+
+```sh
+uv sync
+uv run python -m app                      # api: http://127.0.0.1:8000 (모드 판정은 위와 같음)
+```
+
+다른 터미널에서:
+
+```sh
+cd frontend
+OPENUI_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 npm ci   # PowerShell: $env:OPENUI_TELEMETRY_DISABLED=1; $env:DO_NOT_TRACK=1; npm ci
+npm run build
+API_ORIGIN=http://127.0.0.1:8000 npm start          # PowerShell: $env:API_ORIGIN="http://127.0.0.1:8000"; npm start
+```
+
+http://127.0.0.1:3000 을 엽니다.
+- 설치 때 붙인 두 변수는 OpenUI 패키지(`@openuidev/lang-core`)가 설치하면서 바깥 서버로 보내는 사용 통계를 끕니다 (D-72).
+- `next dev`(개발 서버)는 쓰지 않습니다. 개발 도구를 CDN에서 받아 데모 모드의 "네트워크 없이" 약속이 깨집니다. `npm run build` 뒤 `npm start`로 띄웁니다.
+
+### M1 화면으로 실행 (입력 폼)
+
+M1의 입력 폼 화면과 API는 M2에서도 그대로 남아 있습니다. 방법 2의 `uv run python -m app`만 띄우고 http://127.0.0.1:8000 을 엽니다. 고정 질문과 기준 시각을 고르고 **근거 찾고 답하기**, 인용을 눌러 원문 확인, **수치 비교**로 계산 표를 봅니다.
+
+![M1 화면(데모 모드): 출처 달린 답의 주장과, 인용을 눌러 연 공시 원문 구간](docs/images/demo.png)
 
 ### 시험
 
 ```sh
+uv sync
 uv run pytest -q
 ```
 
 - `tests/oracle/`: SRS 판정 기준 문장에서 뽑은 시험(기대 결과). 가짜 SEC·가짜 Claude로 돌아 네트워크와 비용이 들지 않습니다.
-- 실제 모드 시험은 `THESISFLOW_REAL_TESTS=1`을 줄 때만 돕니다 (실제 SEC·Claude 호출, 호출 횟수 한도 `THESISFLOW_CALL_BUDGET`, 기본 10).
+- 채팅창 화면 시험(`tests/oracle/test_chat_screen.py`)은 Google Chrome과 `frontend/`의 빌드(`npm ci`, `npm run build`)가 있어야 돕니다. 없으면 그 까닭을 적고 건너뜁니다.
+- 실제 모드 시험은 `.env`를 넣고 `THESISFLOW_REAL_TESTS=1`을 줄 때만 돕니다 (실제 SEC·Claude 호출). M1 시험 `test_real_mode.py`는 호출 한도 `THESISFLOW_CALL_BUDGET`(기본 10), M2 채팅 시험 `test_real_chat.py`는 14회 안에서 돕니다.
+- Compose 확인: `uv run python docs/evidence/E-04/compose_check.py --dir <clone한 폴더>` (데모 모드 확인), `--fake-key`(가짜 Key가 `web`·로그·화면에 새지 않는지 확인)
 
 ### 데모 스냅샷 다시 만들기 (개발자용)
 
 ```sh
 uv run python scripts/build_demo.py sec      # SEC에서 NVDA·AMD 받기 (Claude 호출 없음)
 uv run python scripts/build_demo.py plan     # 질문별 기준 시각과 검색 결과 확인 (호출 없음)
-uv run python scripts/build_demo.py record   # 답 녹화: Claude 호출 9회
+uv run python scripts/build_demo.py record   # 답 녹화: Claude 호출 9회 (이미 있는 녹화는 건너뜀)
+uv run python scripts/capture_m2.py          # README 화면 캡처 (데모 모드 채팅창이 떠 있을 때)
 ```
 
 ## 구조
 
 ```
-app/            제품 코드 (FastAPI)
-  main.py       웹 경로·입력 검사·분석 흐름        config.py   모드 판정(.env)
+compose.yaml    api·web 두 컨테이너 (docker/api.Dockerfile, frontend/Dockerfile)
+app/            api: 제품 코드 (FastAPI)
+  main.py       웹 경로·입력 검사·단계 함수        config.py   모드 판정(.env)
+  chat.py       채팅 대화·진행 상태 흐름            genui.py    생성형 UI 블록 검사기
   ingest.py     SEC 수집·데모 스냅샷 읽기           sec.py      SEC 요청(간격·다시 요청·기록)
   text.py       공시 HTML → 구간                    search.py   SQLite FTS5 검색 + 기준 시각 조건
   calc.py       수치 계산·계산 기록                  answer.py   Claude 호출·데모 재생
   claims.py     주장 나누기·검사기(인용·수치)         llm.py      Claude API 연결
-  templates/, static/   화면 (규칙: DESIGN.md)
+  templates/, static/   M1 화면 (규칙: DESIGN.md)
+frontend/       web: M2 채팅창 (Next.js, OpenUI 렌더러 lib/genui.tsx)
 demo/           데모 스냅샷(SEC 자료)과 녹화한 답
-scripts/        데모 스냅샷 만들기
+scripts/        데모 스냅샷 만들기, README 화면 캡처
 tests/oracle/   판정 기준 시험 (Agent가 고치지 못하는 보호 폴더)
 tests/support/  가짜 SEC·Claude·시계 (측정 도구)
 docs/           문제 정의, SRS, 설계, 결정, Contract, 증빙, Inspection, 추적표
@@ -116,7 +155,7 @@ docs/           문제 정의, SRS, 설계, 결정, Contract, 증빙, Inspection
 | Claude Code Hook | `.claude/settings.json` → `.claude/hooks/harness.py` | 세션 시작에 단계·열린 Contract·최근 결정을 넣음 / 도구 실행 전에 위험 명령·`.env`·보호 파일·오라클 수정·Key 문자열을 막음 / 코드 수정 뒤 시험 자동 실행 / 시험이 실패하거나 추적표가 그대로면 세션 종료를 막음 |
 | git hook | `.githooks/` (pre-commit, commit-msg, pre-push) | 커밋 메시지에 추적 ID 필수, AI 작성자 표기 거부, Key·식별 단어 검사, 단계 관문 |
 | 단계·보호 설정 | `.claude/harness.json` | 지금 단계(`build`)와 보호 경로. 사람만 바꿈 |
-| 스킬 | `.claude/skills/` | contract, spec-oracle, evidence, inspection, trace, submission-report(자체) + test-driven-development, systematic-debugging, verification-before-completion, using-git-worktrees, frontend-design, webapp-testing, claude-api, mcp-builder, diagram-design(외부, 출처·라이선스는 `.claude/skills/THIRD_PARTY.md`) |
+| 스킬 | `.claude/skills/` | contract, spec-oracle, evidence, inspection, trace, submission-report(자체) + test-driven-development, systematic-debugging, verification-before-completion, using-git-worktrees, frontend-design, webapp-testing, claude-api, mcp-builder, diagram-design(외부, 출처·라이선스는 `.claude/skills/THIRD_PARTY.md`). OpenUI 스킬(openui)은 라이선스 파일이 없어 저장소에 넣지 않고 로컬에만 설치해 썼습니다 (같은 파일) |
 | 미리보기 | `.claude/launch.json` | Claude Code 데스크톱 앱의 옆 브라우저 창에 개발 서버(`uv run python -m app`)를 띄우는 설정 |
 | MCP | (계획) | 추적 기록 조회용 프로젝트 MCP는 `docs/harness-design.md` 9절의 계획 단계이며 아직 저장소에 없습니다 |
 
