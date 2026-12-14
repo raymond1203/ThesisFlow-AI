@@ -58,6 +58,8 @@ contract: C-02   requirements: A-01~A-18 (D-25)
 | 달라진 것 | `M1-result.md` 4절, `M2-result.md` 4절 |
 | 계획·MVP 기준 ↔ 최종 비교표 | `M2-result.md` 1절 "M1 기준 ↔ M2 기준 ↔ 최종" |
 
+**덧붙임 (E-05 뒤, D-78).** 사람의 지시로 실습 과제 1·2를 이 주제로 다시 한 결과를 `practice/`에 과제 양식 그대로 더했다 (과제 1: `assignment-1/report.md`·`report.pdf`·`m1-architecture.svg`, 과제 2: `assignment-2/summary.md`·`summary.pdf`와 I-03 1회차 Inspection 원문 2개). 이 폴더를 더한 커밋을 올리기 전에 다시 확인한 것: 위 표의 원천 문서와 숫자·결정 ID 대조, 마크다운 상대 링크 검사(새 파일과 README의 깨진 링크 0개. 깨진 14개는 모두 이전과 같은 I-04 Codex 원문 안의 줄 번호 링크), 올릴 파일의 식별 단어·이메일·로컬 경로 검사 0건(`Docker Desktop` 3곳은 제품 이름), PDF 두 개의 메타데이터와 바이트에서 로컬 경로·이메일·식별 단어 0건, `harness.py scan-tree` 통과, `gitleaks git --staged` 0건.
+
 ## I-06 (A-07·A-08 독립 검토)
 
 C-02의 A-08 확인 방법(새 세션 Inspection)대로 `2d5bf43`을 두 Inspector가 따로 읽었다 (지시서 `docs/inspection/I-06-brief.md`, 원문 `I-06-R1-claude.md`·`I-06-R1-codex.md`, 처리 표 `I-06-R1-response.md`).

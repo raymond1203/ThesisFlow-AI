@@ -46,7 +46,7 @@ oracle_edit: no
 | A-13 | `docs/sessions.md`(Agent 세션 원장), `docs/harness-design.md` 10절, `docs/decisions.md`의 "정한 사람" (D-26, D-28) | PDF |
 | A-14 | `docs/worklog.md` → 사람이 읽고 직접 고침 | PDF |
 | A-15 | PDF에 문장 포함 (초안: 로컬 `private/assignment-final.md`). README에도 넣을지는 사람이 결정 | PDF |
-| A-16 | `docs/milestones/`(계획·M1 기준·증빙·Inspection) ↔ 최종 기능 비교표. 아래 A-16 체크리스트 | 문서, PDF |
+| A-16 | `practice/`(실습 과제 1·2를 이 주제로 다시 한 결과, D-78), `docs/milestones/`(계획·M1 기준·증빙·Inspection) ↔ 최종 기능 비교표. 아래 A-16 체크리스트 | 문서, PDF |
 | A-17 | `git log --format=%B` 전체에서 `co-authored-by`, `generated with` 검색 → 0건 | E-05 |
 | A-18 | `docs/evidence/E-05-final-check.md` (처음 이름은 `E-final-*`, 2026-12-15에 바꿈) | — |
 
@@ -74,7 +74,7 @@ oracle_edit: no
 - 사람 승인 없이 저장소를 만들거나 공개하기
 
 ## 사람에게 확인할 것
-- ~~A-15·A-16: 실습 과제 1·2 실수 때문에 "별도로 첨부해야 하는 것"이 정확히 무엇인지~~ → 답 (2026-12-12, D-30): **PDF 안의 설명 + 저장소의 `docs/milestones/` 문서**. 그 밖의 별도 파일은 없다.
+- ~~A-15·A-16: 실습 과제 1·2 실수 때문에 "별도로 첨부해야 하는 것"이 정확히 무엇인지~~ → 답 (2026-12-12, D-30): **PDF 안의 설명 + 저장소의 `docs/milestones/` 문서**. 그 밖의 별도 파일은 없다. → 2026-12-15 사람이 바꿈 (D-78): 실습 과제 1·2를 이 주제로 다시 한 결과를 별도 폴더 `practice/`에도 둔다
 - ~~A-15를 README에도 넣을지~~ → 답 (2026-12-15): README에도 짧게 넣음 (README "마일스톤" 절의 "실습 과제와의 관계")
 
 ## Evidence
@@ -87,3 +87,4 @@ oracle_edit: no
 - 2026-12-12: 원격 저장소 연결, 커밋 이메일 결정 (D-31)
 - 2026-12-15: 최종 점검 E-05, 독립 검토 I-06. 증빙 이름 `E-final`을 실제 파일 이름 E-05로 맞춤 (I-06 Claude F-8, Codex F-2). A-16 체크리스트를 E-05의 위치 표로 확인해 표시
 - 2026-12-15: 사람의 지시로 `submission-report` 스킬이 PDF 초안(A-11~A-15)을 로컬 `private/submission/`에 만듦 (커밋 안 함, A4 3쪽). ③은 사람이 고친 뒤 PDF로 확정
+- 2026-12-15: 사람의 지시로 실습 과제 1·2를 이 주제로 다시 한 결과를 새 폴더 `practice/`에 둠 (D-78). README "실습 과제와의 관계"와 PDF 초안의 같은 문단이 이 폴더를 가리킴
