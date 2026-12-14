@@ -66,6 +66,10 @@ M1 결과(I-02 R2 참고 5)와 같은 방식으로, 검사기를 거친 뒤의 �
 | 새 clone에서 README "Docker 없이" 절차 뒤 `uv run pytest -q -rs` (I-05 처리 뒤) | `45601f7` | 183 passed, 6 skipped(실제 모드), 화면 시험 14개 건너뜀 없음, 종료 코드 0 | `docs/evidence/E-04/pytest-clone-45601f7.txt` |
 | 새 clone + Compose + 내부 전용 네트워크 + 데모 화면 시나리오 + M1 API 스모크 (I-05 처리 뒤) | `45601f7` | 통과 (1차는 Docker Desktop이 꺼져 있어 멈춤) | `docs/evidence/E-04/clone-offline-45601f7.txt`, `m2-k13-offline-45601f7.png` |
 | I-05 회귀 시험 10개를 처리 전 코드에서 | `b1b07e0` | 8 failed, 2 passed (처리 뒤 10 passed) | `docs/evidence/E-04/regression-i05-before-b1b07e0.txt` |
+| 새 clone에서 README "Docker 없이" 절차 뒤 `uv run pytest -q -rs` (I-05 2회차 처리 뒤) | `1a407a8` | 187 passed, 6 skipped(실제 모드), 화면 시험 14개 건너뜀 없음, 종료 코드 0 | `docs/evidence/E-04/pytest-clone-1a407a8.txt` |
+| 새 clone + Compose + 내부 전용 네트워크 + 데모 화면 시나리오 + M1 API 스모크 (I-05 2회차 처리 뒤) | `1a407a8` | 통과 | `docs/evidence/E-04/clone-offline-1a407a8.txt`, `m2-k13-offline-1a407a8.png` |
+| 데모 녹화 9건 재생 (I-05 2회차 처리 뒤) | `1a407a8` | 9건 상태 ok, 위반 0, `a4902cd` 재생과 같음 | `docs/evidence/E-04/demo-replay-1a407a8.txt` |
+| git 이력 전체 gitleaks | `1a407a8` | 커밋 74개, 비밀값 0건 | `docs/evidence/E-04/gitleaks-1a407a8.txt` |
 | 데모 녹화 9건 재생 (I-05 처리 뒤) | `45601f7` | 9건 상태 ok, 위반 0, `a4902cd` 재생과 같음 | `docs/evidence/E-04/demo-replay-45601f7.txt` |
 | 새 clone에서 README "Docker 없이" 절차 뒤 `uv run pytest -q -rs` | `5c3c2a9` | 173 passed, 6 skipped(실제 모드), 화면 시험 11개 건너뜀 없음, 종료 코드 0 | `docs/evidence/E-04/pytest-clone-5c3c2a9.txt` |
 | `THESISFLOW_REAL_TESTS=1 uv run pytest tests/oracle/test_real_chat.py` | `a4902cd` | 2 passed (162.5초), Claude 14회 (D-65 한도 14) | `docs/evidence/E-04/pytest-real-chat.txt`, `real-chat-judge.txt` |
@@ -104,9 +108,13 @@ M2의 Claude 실제 호출은 재녹화 9 + 실제 모드 채팅 시험 14 + 개
 | 회차 | Inspector | 판정 | 지적 | 처리 |
 |---|---|---|---|---|
 | 1회차 (`b1b07e0`) | Claude (맥락 없는 하위 Agent, 읽기 전용 worktree, D-75) | 수정 요청 | 9건 | 7건 고침, 2건(F-2·F-3, 답 수치 검사의 금액 표기 범위)은 사람이 다음 반복으로 미룸 (D-76) |
+| 2회차 (`191259b`) | Claude (같은 방식, 화면 빌드를 미리 해 둠) | 수정 요청 | 3건 | 고침 2건, D-75 사람 승인 1건 (`I-05-R2-response.md`) |
+| 2회차 (`191259b`) | Codex (같은 방식) | 수정 요청 | 2건 | 모두 고침. 1건은 Claude와 겹침 |
 | 1회차 (`b1b07e0`) | Codex (`gpt-6-luna`, max, 읽기 전용) | 수정 요청 | 5건 | 모두 고침. 2건은 Claude 지적과 겹침 (`I-05-R1-response.md`) |
 
 코드 결함으로 고친 것은 다섯 가지다: 없는 티커로 보낸 질문이 화면의 대화를 지우던 것(404 구분), 생성형 UI 블록만 온 응답이 빈 답으로 저장되던 것, 응답 흐름이 끊기거나 상태 조회가 실패해도 화면이 조용하던 것, 아주 긴 행 번호가 답 전체를 실패시키던 것, 문장 가운데의 `<<<UI` 글자가 뒤 주장을 지우던 것. 지적마다 회귀 시험을 두어(10개) 처리 전 코드에서 8개가 실패하고 처리 뒤 모두 통과함을 원문으로 남겼다. 증빙 쪽에서는 K1·K6·K13 판정 문구를 원문에 맞게 고치고, clone 확인 스크립트에 M1 API 스모크를 더해 새 clone에서 다시 돌렸다. 사람은 금액 표기 범위를 다음 반복으로 미루고(D-76), Agent가 정했던 재녹화 기준 시각 해석(D-74)을 승인했다.
+
+2회차(사람이 "고친 부분만"으로 정함)에서 두 Inspector는 1회차 지적 가운데 사람이 미룬 것을 뺀 전부를 "해결"로 봤다. 새로 나온 결함은 하나였다: 표식을 줄 단위로 바꾸면서 CRLF 줄바꿈과 NBSP를 공백으로 받지 않게 된 것(두 Inspector가 함께 짚음). 표식 줄의 공백을 "줄바꿈이 아닌 모든 공백"으로 넓히고, 처리 전 코드에서 4개가 실패하는 회귀 시험을 더했다. 나머지는 기록 지적(M2 결과에 D-76의 세 한계, gitleaks 원문)이었다. 사람은 Inspector를 부른 방식(D-75)을 승인하고, 3회차 없이 I-05를 닫았다 (`1a407a8`).
 
 ## 4. 달라진 것
 

@@ -1,0 +1,12 @@
+commit 1a407a8, GitHub에서 새로 clone한 폴더 (작업 트리 깨끗)
+데모 녹화 9건을 채팅 API(demo_client)로 재생하고 판정 규칙 전체(T-04a~d)로 판정
+q1 2026-12-10 06:41 ok claims 7 cites 7 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui shown viol [] pid-sample ['1045810-0001045810-26-000021-p0168']
+q1 2026-12-10 06:42 ok claims 7 cites 8 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui shown viol [] pid-sample ['1045810-0001045810-26-000021-p0168']
+q1 2026-12-13 02:54 ok claims 8 cites 6 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui shown viol [] pid-sample ['1045810-0001045810-26-000021-p0168']
+q2 2026-12-10 06:41 ok claims 7 cites 2 확인필요 2 verifier {'removed_citations': 7, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 2, 'notes': ['주장 1: 인용 문장이 빈 인용을 지움', '주장 1: 인용 문장이 빈 인용을 지움', '주장 2: 인용 문장이 빈 인용을 지움', '주장 2: 인용 문장이 빈 인용을 지움', '주장 3: 인용 문장이 빈 인용을 지움', '주장 4: 인용 문장이 빈 인용을 지움', '주장 4: 인용 문장이 빈 인용을 지움']} genui shown viol [] pid-sample ['1045810-0001045810-26-000075-p0060']
+q2 2026-12-10 06:42 ok claims 7 cites 11 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui shown viol [] pid-sample ['1045810-0001045810-26-000021-p0173']
+q2 2026-12-13 02:54 ok claims 7 cites 7 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui shown viol [] pid-sample ['1045810-0001045810-26-000021-p0173']
+q3 2026-11-04 08:00 ok claims 8 cites 9 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui none/None viol [] pid-sample ['2488-0000002488-26-000018-p0173']
+q3 2026-11-04 08:01 ok claims 8 cites 6 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui none/None viol [] pid-sample ['2488-0000002488-26-000018-p0095']
+q3 2026-12-13 02:54 ok claims 8 cites 1 확인필요 5 verifier {'removed_citations': 6, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 5, 'notes': ['주장 1: 인용 문장이 빈 인용을 지움', '주장 2: 인용 문장이 빈 인용을 지움', '주장 2: 인용 문장이 빈 인용을 지움', '주장 3: 인용 문장이 빈 인용을 지움', '주장 4: 인용 문장이 빈 인용을 지움', '주장 5: 인용 문장이 빈 인용을 지움']} genui none/None viol [] pid-sample ['2488-0000002488-26-000018-p0173']
+exit 0

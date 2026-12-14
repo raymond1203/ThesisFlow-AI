@@ -1,0 +1,19 @@
+HEAD 1a407a8 dirty=0
+ + typing-inspection==0.4.5
+ + uvicorn==0.56.0
+
+found 0 vulnerabilities
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+tree dirty after build: 0
+........................................................................ [ 37%]
+......................................................................ss [ 74%]
+ssss.............................................                        [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\oracle\test_real_chat.py:107: 실제 모드 시험은 THESISFLOW_REAL_TESTS=1 일 때만
+SKIPPED [1] tests\oracle\test_real_chat.py:123: 실제 모드 시험은 THESISFLOW_REAL_TESTS=1 일 때만
+SKIPPED [1] tests\oracle\test_real_mode.py:60: 실제 모드 시험은 THESISFLOW_REAL_TESTS=1 일 때만
+SKIPPED [3] tests\oracle\test_real_mode.py:78: 실제 모드 시험은 THESISFLOW_REAL_TESTS=1 일 때만
+187 passed, 6 skipped in 62.99s (0:01:02)
+exit 0

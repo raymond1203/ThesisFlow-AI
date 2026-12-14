@@ -1,11 +1,15 @@
 # E-04 M2 확인 기준 M2-K1~K15 판정
 
-commit: `45601f7` (I-05 1회차 처리로 제품 코드가 바뀐 커밋. 그 전 결과는 `5c3c2a9`·`a4902cd`. 각 결과의 커밋은 아래 표의 코드 칸)   tree: clean (아래 각 명령을 돌린 시점)
+commit: `1a407a8` (I-05 2회차 처리까지 한 마지막 제품 코드. 그 전 결과는 `45601f7`(1회차 처리)·`5c3c2a9`·`a4902cd`. 각 결과의 커밋은 아래 표의 코드 칸)   tree: clean (아래 각 명령을 돌린 시점)
 contract: C-06   requirements: IF-01, IF-03, FR-02, FR-04, FR-09, FR-11, FR-12, NFR-01, NFR-06, NFR-08, NFR-09
-date: 2026-12-14~15 (KST), Claude Code (S-09 대화를 이어 온 세션). I-05 처리 뒤 다시 돌린 결과(`45601f7`)를 위 줄에 더했다
+date: 2026-12-14~15 (KST), Claude Code (S-09 대화를 이어 온 세션). I-05 처리 뒤 다시 돌린 결과(1회차 `45601f7`, 2회차 `1a407a8`)를 위 줄에 더했다
 
 | 명령 | 코드 | 종료 코드 | 결과 | 원문 |
 |---|---|---|---|---|
+| GitHub에서 새로 clone한 폴더에서 README "Docker 없이" 절차 뒤 `uv run pytest -q -rs` (I-05 2회차 처리 뒤) | `1a407a8` | 0 | 187 passed, 6 skipped (건너뛴 6개는 모두 실제 모드 시험). 화면 시험 14개 건너뜀 없음, 빌드 뒤 작업 트리 깨끗 | `E-04/pytest-clone-1a407a8.txt` |
+| `clone_offline_check.py` (새 clone, I-05 2회차 처리 뒤) | `1a407a8` | 0 | 통과 (M1 API 스모크 200·주장 8, 브라우저 요청 14건 모두 localhost) | `E-04/clone-offline-1a407a8.txt`, `E-04/m2-k13-offline-1a407a8.png` |
+| I-05 2회차 회귀 시험 `tests/regression/test_i05_r2.py` 4개를 처리 전 코드에서 | `191259b` (+ 이 시험 파일만) | 1 | 4 failed. 처리 뒤에는 위 전체 시험에서 통과 | `E-04/regression-i05-r2-before-191259b.txt` |
+| 데모 녹화 9건 재생, I-05 2회차 처리 뒤 | `1a407a8` (새 clone) | 0 | 9건 모두 상태 ok, T-04a~d 위반 0건, `a4902cd` 재생과 9건 모두 같음 | `E-04/demo-replay-1a407a8.txt` |
 | GitHub에서 새로 clone한 폴더에서 README "Docker 없이" 절차 뒤 `uv run pytest -q -rs` (I-05 처리 뒤) | `45601f7` | 0 | 183 passed, 6 skipped (건너뛴 6개는 모두 실제 모드 시험). 채팅 화면 9·I-05 회귀 화면 3·M1 화면 2 포함, 빌드 뒤 작업 트리 깨끗 | `E-04/pytest-clone-45601f7.txt` |
 | `clone_offline_check.py` (새 clone, I-05 처리 뒤. M1 API 스모크와 브라우저 판을 더한 판) | `45601f7` | 0 (2차) | 통과. 1차는 Docker Desktop이 꺼져 있어 `docker compose up`에서 멈춤(이 PC 상태, 켠 뒤 새 폴더에 다시 clone) | `E-04/clone-offline-45601f7.txt`, `E-04/clone-offline-45601f7-try1.txt`, `E-04/m2-k13-offline-45601f7.png` |
 | I-05 회귀 시험 `tests/regression/test_i05_r1.py` 10개를 처리 전 코드에서 | `b1b07e0` (+ 이 시험 파일만) | 1 | 8 failed, 2 passed. 통과한 둘은 "시험이 빠졌다"는 지적(Claude F-6, Codex F-3)이라 처리 전에도 통과가 맞음. 처리 뒤에는 위 전체 시험에서 10개 모두 통과 | `E-04/regression-i05-before-b1b07e0.txt` |
@@ -18,7 +22,7 @@ date: 2026-12-14~15 (KST), Claude Code (S-09 대화를 이어 온 세션). I-05 
 | `compose_check.py` (데모, `a4902cd`를 내보낸 폴더) | `a4902cd` | 0 | 통과 | `E-04/compose-demo-a4902cd.txt` |
 | 데모 녹화 9건 재생(채팅 API, 판정 규칙 전체) | `a4902cd` | 0 | 9건 모두 상태 ok, T-04a~d 위반 0건 | `E-04/demo-replay-m2.txt` |
 | `scripts/build_demo.py record` (재녹화) | `a4902cd` 직전 작업 트리 | 0 | 9건 녹화, Claude 호출 9회(다시 요청 0, 한도 9) | 녹화 파일 `demo/recordings/*.json`의 `round: M2` |
-| `harness.py scan-tree`, `gitleaks`, 커밋 메시지 AI 표기 검사 | push마다, 마지막은 `45601f7` | 0 | 매번 통과. git 이력 전체(`5c3c2a9`에서 커밋 69개, `45601f7`에서 71개) 비밀값 0건, 커밋 메시지 AI 작성자 표기 0건, 작성자 `raymond1203` 하나 | `E-04/gitleaks.txt`, `E-04/scan-tree.txt` |
+| `harness.py scan-tree`, `gitleaks`, 커밋 메시지 AI 표기 검사 | push마다, 마지막은 `45601f7` | 0 | 매번 통과. git 이력 전체 비밀값 0건, 커밋 메시지 AI 작성자 표기 0건, 작성자 `raymond1203` 하나. gitleaks 원문은 `5c3c2a9` 무렵 커밋 69개를 본 실행(`gitleaks.txt`)과 `1a407a8`에서 74개를 본 실행(`gitleaks-1a407a8.txt`) 두 개다. 그 사이 push 때의 실행(`45601f7`의 71개 등)은 출력을 남기지 않았다 (I-05 2회차 Claude F-2) | `E-04/gitleaks.txt`, `E-04/gitleaks-1a407a8.txt`, `E-04/scan-tree.txt` |
 
 M2의 Claude 실제 호출: 재녹화 9 + 실제 모드 채팅 시험 14 + 개발 확인 0 = **23회** (사람이 허락한 29회 안, D-50·D-65).
 시험 파일별 개수(`45601f7`, 모두 189개): 채팅 API 34, 수집 23, 입력·Claude 실패 21, T-04d 부호·단위 20, 수치 계산 16, 생성형 UI 12, I-05 회귀 10(서버 7·화면 3), 채팅 화면 9, I-03 회귀 8, 데모 스냅샷 8, 데모 모드 6, 답 6, M1 실제 모드 4, 감사·비밀 3, 기준 시각 3, M1 화면 2, M2 실제 모드 2, T-02e 1, NFR-01 검색 1.
@@ -55,3 +59,4 @@ M2의 Claude 실제 호출: 재녹화 9 + 실제 모드 채팅 시험 14 + 개�
 - 화면은 Windows의 Chrome(headless)에서만 돌렸다. macOS·Linux와 다른 브라우저는 보지 않았다.
 - **답 수치 검사의 범위 (D-76)**: 수와 `달러` 사이를 띄어 쓴 금액, `천`·`백`·`십`이 붙은 금액, 한글 바로 뒤의 `-` 부호, 범위 표기(`10-12%`)는 검사기와 판정 규칙이 모두 세지 않거나 다르게 센다(I-05 Claude F-2·F-3, Codex 참고). 지금 녹화 9건과 실제 모드 답 7개에는 이런 표기가 없었다. 사람이 다음 반복으로 미뤘다.
 - **증빙 원문의 글자 인코딩**: `E-03/pytest-all*.txt` 3개와 `E-04/pytest-clone-5c3c2a9.txt`, `E-04/pytest-real-chat.txt`에 cp949로 저장된 줄이 섞여 있어 `45601f7`에서 UTF-8로 바꿨다(글자는 같음). 새 원문은 처음부터 UTF-8로 저장했다.
+- **실제 모드 답의 표 수**: "실제 모드 7개 답 중 6개에 표"는 UI 표식을 줄 단위로 바꾸기 전 코드(`a4902cd`)로 잰 값이다. 실제 모드 원문 응답은 저장소에 없어 새 규칙(`45601f7`·`1a407a8`)으로 다시 보지 않았다. 같은 지시문으로 녹화한 데모 9건은 새 규칙에서도 같았다 (I-05 2회차 Claude 참고 4).

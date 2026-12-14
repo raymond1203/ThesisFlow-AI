@@ -1,5 +1,5 @@
 # C-06 M2 구현 — 채팅창과 생성형 UI 표, Compose 실행
-status: 열림
+status: 완료
 opened: 2026-12-14
 owner: Agent (Claude Code, 새 폴더 clone 실행 포함 D-66) / 사람 (승인·Key·실제 호출 허락)
 approved_by: 사람 (D-68)
@@ -36,10 +36,12 @@ M2 계획(`docs/milestones/M2-plan.md`)을 D-62로 줄인 범위대로 구현한
 ## Evidence
 - E-04 (`docs/evidence/E-04-m2-check.md`): M2-K1~K4, K6, K7, K9~K15 판정과 원문(`docs/evidence/E-04/`). 새 clone `5c3c2a9`에서 전체 시험 173 passed·6 skipped(실제 모드), 화면 시험 건너뜀 없음. I-05 처리 뒤 새 clone `45601f7`에서 183 passed·6 skipped, 오프라인 Compose 확인(M1 API 스모크 포함) 통과. 실제 모드 채팅 시험 `a4902cd` 2 passed, Claude 23회(재녹화 9 + 실제 모드 14)
 - M2 결과: `docs/milestones/M2-result.md`. README M2: `d7760d4`, `5c3c2a9`
-- I-05: 지시서 `docs/inspection/I-05-brief.md`, 1회차 보고서 `I-05-R1-claude.md`(9건)·`I-05-R1-codex.md`(5건), 처리 표 `I-05-R1-response.md`. 고침은 `45601f7`, 사람 결정 D-76(금액 표기 범위는 다음 반복)·D-74 승인
+- I-05: 지시서 `docs/inspection/I-05-brief.md`, 1회차 보고서 `I-05-R1-claude.md`(9건)·`I-05-R1-codex.md`(5건), 처리 표 `I-05-R1-response.md`. 고침은 `45601f7`, 사람 결정 D-76(금액 표기 범위는 다음 반복)·D-74 승인. 2회차 보고서 `I-05-R2-claude.md`(3건)·`I-05-R2-codex.md`(2건), 처리 표 `I-05-R2-response.md`, 고침 `1a407a8`, D-75 사람 승인. 사람이 3회차 없이 닫음
+- Done when 확인 (2026-12-15, `1a407a8`): (1) M2-K 판정 E-04 (2) 새 clone 전체 시험 187 passed·6 skipped, 화면 시험 건너뜀 없음 `E-04/pytest-clone-1a407a8.txt` (3) `git diff --diff-filter=M c6a720e..HEAD -- tests/oracle/` → `judge.py`뿐 (4) README Compose·화면·M1 실행 (5) 추적표 M2 행 (6) `M2-result.md` (7) I-05 원문·처리 표
 
 ## 변경 이력
 - 2026-12-14: Agent가 제안 (C-05 끝, D-62 범위). `oracle_edit`의 범위는 D-51과 새 오라클 파일
 - 2026-12-14: I-04 1회차 처리 반영: 순서에서 D-51 (3)을 재녹화와 한 커밋으로 옮김 (I-04 Claude F-1)
 - 2026-12-14: 사람이 승인해 열림 (D-68). 순서는 Compose를 OpenUI 표보다 먼저 (D-69)
 - 2026-12-14: 답 지시문 동결(D-73), D-51 (3)·T-02e·재녹화 9회(`a4902cd`), 실제 모드 채팅 시험(14회) 뒤 새 오라클을 다 써서 `oracle_edit: no`로 되돌림. 이 Contract에서 쓴 새 오라클: `test_chat_api.py`, `test_chat_screen.py`, `test_genui.py`, `test_t04d_sign_units.py`, `test_t02e_combined_filing.py`, `test_nfr01_search_speed.py`, `test_real_chat.py`, `fixtures/genui_demo/`. 고친 기존 오라클: `judge.py`의 T-04d 규칙(D-51)
+- 2026-12-15: I-05 2회차 처리(`1a407a8`)와 새 clone 확인 뒤, 사람이 3회차 없이 I-05를 닫고 C-06을 끝내기로 정함. Done when 7개를 확인하고 완료

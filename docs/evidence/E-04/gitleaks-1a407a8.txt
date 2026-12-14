@@ -1,0 +1,4 @@
+# gitleaks git --redact (저장소 git 이력 전체, HEAD 1a407a8, 커밋 74개, 2026-12-15 00:44 KST)
+12:44AM INF 74 commits scanned.
+12:44AM INF scanned ~13237962 bytes (13.24 MB) in 1.29s
+12:44AM INF no leaks found
