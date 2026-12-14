@@ -54,13 +54,13 @@ class SecClient:
         log_path.parent.mkdir(parents=True, exist_ok=True)
 
     def _wait_for_turn(self) -> float:
-        """`_send_lock` 안에서만 부른다. 앞 요청을 보낸 뒤 MIN_INTERVAL이 지나야 보낸다 (IF-02)."""
+        """`_send_lock` 안에서만 부른다. 앞 요청이 끝난 뒤 MIN_INTERVAL이 지나야 보낸다 (IF-02).
+        `_last`는 앞 요청의 응답을 받은 시각이라, 실제로 나간 시각이 늦어져도 두 요청 사이가 MIN_INTERVAL보다 짧지 않다."""
         if self._last is not None:
             wait = self._last + MIN_INTERVAL - self._clock.now()
             if wait > 0:
                 self._clock.sleep(wait)
-        self._last = self._clock.now()
-        return self._last
+        return self._clock.now()
 
     def _log(self, url: str, status, attempt: int, sent: float) -> None:
         record = {"at": epoch_to_utc(sent).isoformat().replace("+00:00", "Z"),
@@ -79,6 +79,8 @@ class SecClient:
                     response, status = None, "timeout"
                 except httpx.TransportError:
                     response, status = None, "connection"
+                finally:
+                    self._last = self._clock.now()
             self._log(url, status, attempt, sent)
             if status == 200:
                 return response
