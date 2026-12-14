@@ -1,5 +1,5 @@
 # C-05 M2 기획~설계 — 나선형 2회전의 목표 설정·위험 분석
-status: 열림
+status: 완료
 opened: 2026-12-13
 owner: Agent (Claude Code: 초안·조사·위험 확인) / 사람 (결정·승인)
 approved_by: 사람 (D-55)
@@ -26,10 +26,18 @@ M2를 구현하기 전에 나선형 2회전의 기획(목표 설정·위험 분�
 - 사람 승인 없는 push, 외부 게시
 
 ## Evidence
-- (완료 시)
+- Done when 1 (계획·위험 분석·판정 가능한 M2-K): `docs/milestones/M2-plan.md` (실습 1 양식, 위험 표 R-1~R-16, 일정과 절단선, M2-K1~K15). 판정 가능성은 I-04에서 검토하고 고침
+- Done when 2 (별도 Agent 타당성 평가 원문과 반영 표): `docs/milestones/M2-feasibility.md`, 계획 5절 반영 표
+- Done when 3 (SRS 판정 기준과 이전 문장): `docs/srs.md` v1.1, 7.6절 표와 변경 이력의 바꾸기 전 문장
+- Done when 4 (설계 M2 절): `docs/design.md` 10절(배치 다이어그램·기술 환경 명세·대화 표·채팅 API와 NDJSON 흐름·OpenUI 부분 문법·Compose·시험 설계). 외부 사용법은 research R-10~R-13에 출처·확인일
+- Done when 5 (추적표): `docs/trace.md`의 FR-02, FR-06, FR-09, FR-11, FR-12, NFR-01, NFR-06, NFR-08, NFR-09, IF-01, IF-03 행
+- Done when 6 (I-04): `docs/inspection/I-04-brief.md`, `I-04-R1-codex.md`, `I-04-R1-claude.md`, `I-04-R1-response.md`. 1회차로 닫음 (D-64)
+- Done when 7 (사람 승인, C-06 제안): D-67(계획·명세·설계 승인), D-68(C-06 승인). `docs/contracts/C-06-m2-build.md`
+- 제품 코드 변경 없음: `git diff --stat c6a720e..HEAD -- app/ tests/ frontend/` 빈 출력
 
 ## 변경 이력
 - 2026-12-13: Agent가 제안. D-50은 M2 Contract를 하나로 보았으나, D-52·D-53으로 스택이 바뀌어 기획~설계(C-05)와 구현(C-06)을 나눈다. D-51의 "M2 Contract(C-05)의 `oracle_edit` 승인"은 구현 Contract인 C-06을 가리키게 된다
 - 2026-12-13: 사람이 승인해 열림 (D-55). 실행 방식 Docker Compose(D-56), 범위는 D-49 유지·밀리면 FR-06부터 뺌(D-57)
 - 2026-12-14: 사람 결정 D-62~D-65를 반영. 데이터 설계 문장을 PostgreSQL에서 대화 표·SQLite FTS5 유지로 고치고(D-62), I-04는 1회차만(D-64)
 - 2026-12-14: Goal의 DB 문장을 D-62에 맞춤 (I-04 Codex F-4)
+- 2026-12-14: 사람이 계획·명세·설계를 승인해 완료 (D-67)

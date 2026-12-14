@@ -1,10 +1,10 @@
 # C-06 M2 구현 — 채팅창과 생성형 UI 표, Compose 실행
-status: 제안
+status: 열림
 opened: 2026-12-14
 owner: Agent (Claude Code, 새 폴더 clone 실행 포함 D-66) / 사람 (승인·Key·실제 호출 허락)
-approved_by: (사람 승인 대기)
-links: IF-01, IF-03, FR-02, FR-04, FR-09, FR-11, FR-12, NFR-01, NFR-06, NFR-08, NFR-09, D-50, D-51, D-52, D-56, D-58, D-59, D-62, D-63, D-65
-oracle_edit: approved (D-51, 사람 승인 대기) — 아래 Not allowed의 범위 안에서만
+approved_by: 사람 (D-68)
+links: IF-01, IF-03, FR-02, FR-04, FR-09, FR-11, FR-12, NFR-01, NFR-06, NFR-08, NFR-09, D-50, D-51, D-52, D-56, D-58, D-59, D-62, D-63, D-65, D-66, D-67, D-68, D-69
+oracle_edit: approved (D-51, D-68) — 아래 Not allowed의 범위 안에서만
 
 ## Goal
 M2 계획(`docs/milestones/M2-plan.md`)을 D-62로 줄인 범위대로 구현한다. Next.js 채팅창에서 종목·기준 시각 칩과 질문으로 묻고, 진행 상태를 본 뒤 검사를 마친 출처 달린 답과 계산 기록에서만 값을 채운 생성형 UI 표를 받고, 같은 대화에서 이어 묻는다. `docker compose up` 하나로 실행되고 Key가 없으면 데모 모드다. 설계는 `docs/design.md` 10절.
@@ -23,7 +23,7 @@ M2 계획(`docs/milestones/M2-plan.md`)을 D-62로 줄인 범위대로 구현한
 - M2 끝 Inspection(I-05, Claude 새 세션 + Codex) 원문과 처리 결과가 `docs/inspection/`에 있다
 
 ## 순서와 점검 (M2 계획 7절)
-① 채팅 API(대화 표, 진행 상태 흐름, 이어 묻기, 종목 등록) → ② `frontend/` 채팅창 → ③ OpenUI 표와 서버 검사기 → ④ Compose → ⑤ D-51 (1)(2) 부호·금액 단위(`judge.py` T-04d) → 답 지시문 동결 → D-51 (3) 구간 ID 변경·T-02e와 데모 재녹화 9회를 한 커밋으로 → 실제 모드 시험. 재녹화를 못 하면 (3)과 T-02e는 다음 반복 (I-04 Claude F-1). 단계마다 시험 전체가 통과한 커밋과 비밀값 검사 뒤 push(D-63). **12-15 06:00 점검**에서 남은 단계를 사람에게 묻는다(Agent 안 절단선: OpenUI 표 → M1 수치 표를 채팅 메시지에 그대로 / Compose → README의 `uv`·`npm` 두 명령).
+① 채팅 API(대화 표, 진행 상태 흐름, 이어 묻기, 종목 등록) → ② `frontend/` 채팅창 → ③ Compose → ④ OpenUI 표와 서버 검사기 (D-69) → ⑤ D-51 (1)(2) 부호·금액 단위(`judge.py` T-04d) → 답 지시문 동결 → D-51 (3) 구간 ID 변경·T-02e와 데모 재녹화 9회를 한 커밋으로 → 실제 모드 시험. 재녹화를 못 하면 (3)과 T-02e는 다음 반복 (I-04 Claude F-1). 단계마다 시험 전체가 통과한 커밋과 비밀값 검사 뒤 push(D-63). **12-15 06:00 점검**에서 남은 단계를 사람에게 묻는다(절단선 D-69: OpenUI 표 → M1 수치 표를 채팅 메시지에 그대로. 그래도 모자라면 Compose → README의 `uv`·`npm` 두 명령).
 
 ## Not allowed
 - D-62로 다음 반복에 넘긴 것 구현: PostgreSQL 이전, 막대 차트, 질문에서 종목 찾기(T-12b), 가설 검토(FR-06). M1 계획·M2 계획의 제외 범위
@@ -39,3 +39,4 @@ M2 계획(`docs/milestones/M2-plan.md`)을 D-62로 줄인 범위대로 구현한
 ## 변경 이력
 - 2026-12-14: Agent가 제안 (C-05 끝, D-62 범위). `oracle_edit`의 범위는 D-51과 새 오라클 파일
 - 2026-12-14: I-04 1회차 처리 반영: 순서에서 D-51 (3)을 재녹화와 한 커밋으로 옮김 (I-04 Claude F-1)
+- 2026-12-14: 사람이 승인해 열림 (D-68). 순서는 Compose를 OpenUI 표보다 먼저 (D-69)
