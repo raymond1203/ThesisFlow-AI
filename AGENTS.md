@@ -75,11 +75,11 @@ Agent 쪽 기록은 `sessions.md`, 사람 쪽 기록은 `worklog.md`다. Cowork 
 | 요구·설계·코드·테스트가 바뀔 때 | `trace` |
 | 마일스톤 끝, 기준선 확정 전 | `inspection`, `using-git-worktrees` |
 | 분석·설계 다이어그램 | `diagram-design` |
-| GUI 구현 | `frontend-design` (+ 루트 `DESIGN.md`가 생기면 따름) |
+| GUI 구현 | `frontend-design` (+ 루트 `DESIGN.md`를 따름) |
 | GUI 동작 확인, README 화면 캡처 | `webapp-testing` |
 | Claude API 호출 코드 | `claude-api` |
 | 프로젝트 MCP 서버 | `mcp-builder` |
-| 생성형 UI (OpenUI 채택 시, 로컬에만 설치됨) | `openui` |
+| 생성형 UI (OpenUI, D-48로 채택. 스킬은 로컬에만 설치됨) | `openui` |
 | 제출 보고서 초안 | `submission-report` |
 
 외부 스킬 출처·라이선스: `.claude/skills/THIRD_PARTY.md`. 외부 스킬이 이 파일과 부딪히면 이 파일을 따른다 (예: 외부 저장소에 이슈 올리기는 사람 승인 후).
@@ -97,4 +97,4 @@ Agent 쪽 기록은 `sessions.md`, 사람 쪽 기록은 `worklog.md`다. Cowork 
 
 - 하네스 사용 설정 (clone 후 한 번): `git config core.hooksPath .githooks`
 - 하네스 테스트: `py -3 -m unittest discover -s .claude/hooks/tests` (macOS/Linux는 `python3`)
-- 제품 설치·실행·테스트: build 단계에서 추가
+- 제품 설치·실행·테스트: `README.md`의 "How — 설치와 실행" 절

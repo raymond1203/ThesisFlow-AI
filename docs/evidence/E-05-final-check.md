@@ -14,12 +14,12 @@ contract: C-02   requirements: A-01~A-18 (D-25)
 | A-04 Why-What-How | README 절 "Why — 왜 만들었나", "What — 무엇을 하나", "How — 설치와 실행" (GitHub 화면에서도 같은 제목) | 충족 | `README.md`, `E-05/github-public.txt` |
 | A-05 설치·실행 방법 | README "How": 방법 1 Docker Compose(Docker Desktop 또는 Engine + Compose 2.24 이상), 방법 2 uv(Python 3.12)·Node.js 24, 실제 모드 설정, 시험 명령 | 충족 | `README.md` |
 | A-06 실행 화면 | README 맨 위 `docs/images/m2-chat.png`(M2 채팅창), M1 절 `docs/images/demo.png`. 로그인 없는 GitHub 화면에서 두 그림 모두 불러와짐(1440×900) | 충족 | `E-05/github-public.txt`, `E-05/links-2d5bf43.txt` |
-| A-07 Agent/Harness 설정 | README 하네스 표 ↔ 추적 파일 대조(Agent), I-06 검토(Claude·Codex) | 설정 파일은 모두 저장소에 있음. README 설명의 빠짐·틀림(MCP 줄, 권한 설정, 로컬 전용 파일, Hook의 시험 조건)은 I-06 처리에서 고침. git hook 세 파일에 실행 권한이 없어 macOS·Linux에서 hook이 돌지 않는 것(I-06 Claude F-1)은 보호 경로라 **사람 결정 대기** | 아래 "A-07 대조", `docs/inspection/I-06-*` |
-| A-08 문서 ↔ 저장소 | 상대 링크·그림 검사, 문서 속 경로 검사(Agent), I-06 검토(Claude·Codex) | 문서끼리·문서와 저장소가 어긋난 곳(CI 층, Inspector 운용, 형광펜, worklog 표현, 실습 목적 문구)은 I-06 처리에서 고침. `AGENTS.md`·`THIRD_PARTY.md`의 오래된 문장(I-06 Claude F-6)은 보호 경로라 **사람 결정 대기** | `E-05/links-2d5bf43.txt`, 아래 "A-08 경로 검사", `docs/inspection/I-06-*` |
+| A-07 Agent/Harness 설정 | README 하네스 표 ↔ 추적 파일 대조(Agent), I-06 검토(Claude·Codex) | 설정 파일은 모두 저장소에 있음. README 설명의 빠짐·틀림(MCP 줄, 권한 설정, 로컬 전용 파일, Hook의 시험 조건)은 I-06 처리에서 고침. git hook 세 파일에 실행 권한이 없어 macOS·Linux에서 hook이 돌지 않던 것(I-06 Claude F-1)은 사람이 승인해(D-77) 파일 모드를 100755로 고침 |  아래 "A-07 대조", `docs/inspection/I-06-*` |
+| A-08 문서 ↔ 저장소 | 상대 링크·그림 검사, 문서 속 경로 검사(Agent), I-06 검토(Claude·Codex) | 문서끼리·문서와 저장소가 어긋난 곳(CI 층, Inspector 운용, 형광펜, worklog 표현, 실습 목적 문구)은 I-06 처리에서 고침. `AGENTS.md`·`THIRD_PARTY.md`·`inspection` 스킬·`harness.py` 도움말의 오래된 문장(I-06 Claude F-2·F-3·F-6)은 사람이 승인해 고침 (D-77) |  `E-05/links-2d5bf43.txt`, 아래 "A-08 경로 검사", `docs/inspection/I-06-*` |
 | A-09 Key·개인 정보 | `gitleaks git`(이력 전체, `442a13b`에서 커밋 77개) 0건, 이력 속 파일 내용 952개에 비밀값 패턴 0건, `scan-tree` 통과 (`d4e7ec1`에서도 같음). 커밋 작성자 이메일은 커밋 정보에만 있고(사람이 공개를 받아들임, D-31) 이력 속 어느 파일 내용에도 없음 | 충족 (사람이 직접 훑어보기는 남음) | `E-05/gitleaks-442a13b.txt`, `E-05/history-scan-442a13b.txt`, `E-05/scan-tree-442a13b.txt`, `E-05/personal-and-marker-d4e7ec1.txt` (그 전 실행: `*-d4e7ec1.txt`) |
-| A-10 식별 정보 | 이력 속 파일 내용 952개와 커밋 메시지·작성자에 식별 단어 0건 (`442a13b`). 커밋마다 pre-commit이 같은 단어를 검사 | 파일 내용·메시지는 충족. 파일 경로·ref 이름·GitHub 저장소 설명은 확인하지 못함 (아래) | `E-05/history-scan-442a13b.txt` |
+| A-10 식별 정보 | 이력 속 파일 내용 952개와 커밋 메시지·작성자에 식별 단어 0건 (`442a13b`). 커밋마다 pre-commit이 같은 단어를 검사 | 충족. 사람이 실행을 허락한 검사로 이력 속 파일 경로 731개, 로컬 ref 10개·원격 ref 3개, GitHub 저장소 이름·설명·토픽에도 0건. 비밀 파일은 추적·이력 모두 0개, 무시 규칙에 걸림 | `E-05/history-scan-442a13b.txt`, `E-05/paths-refs-c6d5723.txt` |
 | A-11~A-14 PDF | 사람이 로컬에서 씀 | 저장소로 판정하지 않음 | — |
-| A-15 실습 1·2 주제 | 근거는 결정 D-18(주제를 바꾼 까닭, 사람), M1 계획 2절 끝(선행 기획 v0에서 나온 주제, D-32). PDF 문장은 사람이 씀. README에 넣을지는 아직 사람이 정하지 않음 | 사람 | `docs/decisions.md`, `docs/milestones/M1-plan.md` |
+| A-15 실습 1·2 주제 | 근거는 결정 D-18(주제를 바꾼 까닭, 사람), M1 계획 2절 끝(선행 기획 v0에서 나온 주제, D-32). PDF 문장은 사람이 씀. 사람이 정해 README "마일스톤" 절에도 "실습 과제와의 관계"로 넣음 | README 충족, PDF는 사람 | `docs/decisions.md`, `docs/milestones/M1-plan.md` |
 | A-16 고도화 | 아래 "A-16 체크리스트" | 충족 (M1 아키텍처 그림은 M2에서 처음 만듦) | `docs/milestones/` |
 | A-17 AI 작성자 표기 | 커밋 메시지 전체(`442a13b`에서 커밋 77개)에 표기 0건, 작성자 `raymond1203` 하나. 추적 파일 가운데 표기 문자열이 든 8개는 모두 규칙 문장·검사 코드·검사 시험이고 트레일러 꼴 줄은 0개 | 충족 | `E-05/ai-marker-442a13b.txt`, `E-05/personal-and-marker-d4e7ec1.txt` |
 | A-18 점검 증빙 | 이 문서와 `E-05/`. C-02가 적은 이름 `E-final-*`은 이 문서로 바꿈 (I-06 Claude F-8, Codex F-2) | 충족 | — |
@@ -28,9 +28,9 @@ contract: C-02   requirements: A-01~A-18 (D-25)
 
 | README 표의 층 | 저장소 | 대조 |
 |---|---|---|
-| 운영 지침 | `AGENTS.md` (추적) | 있음. Claude Code·Codex 공용, `CLAUDE.md`는 두지 않음 (D-19). 오래된 문장 세 줄은 사람 결정 대기 (I-06 Claude F-6) |
+| 운영 지침 | `AGENTS.md` (추적) | 있음. Claude Code·Codex 공용, `CLAUDE.md`는 두지 않음 (D-19). 오래된 문장 세 줄은 I-06 Claude F-6에 따라 고침 (D-77) |
 | Claude Code Hook | `.claude/settings.json`(이벤트 5개: SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, Stop) → `.claude/hooks/harness.py`, 하네스 시험 `.claude/hooks/tests/test_harness.py` | 있음 |
-| git hook | `.githooks/` pre-commit, commit-msg, pre-push | 있음. 파일 모드 100644라 macOS·Linux에서는 실행되지 않음 (I-06 Claude F-1, 사람 결정 대기) |
+| git hook | `.githooks/` pre-commit, commit-msg, pre-push | 있음. 점검 때 파일 모드가 100644라 macOS·Linux에서는 실행되지 않았음 → 100755로 고침 (I-06 Claude F-1, D-77) |
 | 권한·작성자 표기 | `.claude/settings.json`의 `permissions`(허용 7·거부 8), `attribution`·`includeCoAuthoredBy: false` | 있음. 점검 전 README 표에 없었음 → I-06 처리에서 더함 |
 | 로컬 전용 | `.claude/harness.local.json`(식별 단어 목록), `.claude/settings.local.json`, `private/` | 무시 파일. 점검 전 README가 밝히지 않았음 → I-06 처리에서 더함 |
 | 단계·보호 설정 | `.claude/harness.json` (추적). 로컬 전용 `.claude/harness.local.json`·`.claude/settings.local.json`은 무시 파일 (D-23) | 있음 |
@@ -64,14 +64,14 @@ C-02의 A-08 확인 방법(새 세션 Inspection)대로 `2d5bf43`을 두 Inspect
 
 | Inspector | 방식 | 판정 | 지적 | 처리 |
 |---|---|---|---|---|
-| Claude | 맥락 없는 하위 Agent, 별도 worktree 읽기만 (D-75), 약 11분 | 수정 요청 | 10건 | 고침 7건(F-2·F-3·F-4·F-5·F-7·F-9·F-10), A-18은 이 문서로(F-8). 보호 경로 2건(F-1, F-6)과 F-2·F-3의 보호 파일 부분은 사람 결정 대기 |
+| Claude | 맥락 없는 하위 Agent, 별도 worktree 읽기만 (D-75), 약 11분 | 수정 요청 | 10건 | 고침 7건(F-2·F-3·F-4·F-5·F-7·F-9·F-10), A-18은 이 문서로(F-8). 보호 경로 2건(F-1, F-6)과 F-2·F-3의 보호 파일 부분은 사람이 승인해 고침(D-77). 사람이 1회차로 닫음 |
 | Codex | `gpt-6-luna` max, `codex exec -s read-only`, 별도 worktree, 01:15–01:29 | 수정 요청 | 2건 | F-1 고침, F-2는 Claude F-8과 같음 |
 
 두 Inspector 모두 A-02~A-06, A-09, A-10(파일 내용 수준), A-16, A-17을 충족으로 봤다. A-01은 Codex가 충족, Claude는 네트워크를 쓰지 않아 저장소로 판정하지 않음(원문이 없었음 → `E-05/github-public.txt`).
 
 ## 확인하지 않은 것
 
-- **A-10 일부**: 이력 속 파일 경로, git ref 이름, GitHub 저장소 설명·토픽에 식별 단어가 있는지 보는 스크립트를 12-15 01:1x에 돌리려 했으나, 이 세션의 자동 권한 검사가 실행을 거절했다. 같은 스크립트로 하려던 "비밀 파일이 추적되는지" 확인도 따로 하지 않았다 (파일 내용은 gitleaks·`scan-tree`·이력 검사로 봄). 사람이 확인하거나 실행을 허락해야 한다.
+- **A-10 경로·ref 검사의 첫 시도**: 12-15 01:1x에 자동 권한 검사가 실행을 거절했고, 사람이 허락한 뒤 `c6d5723`에서 돌렸다 (`E-05/paths-refs-c6d5723.txt`). 이 검사는 `c6d5723` 뒤의 커밋(문서와 하네스 파일만)에는 돌리지 않았고, 그 커밋들의 파일 내용은 pre-commit·`gitleaks protect --staged`가 봄.
 - **A-09 사람의 훑어보기**: C-02의 확인 방법에 있는 "사람이 직접 훑어봄"은 사람이 할 일이다.
 - **A-11~A-14**: PDF는 저장소에 없고 사람이 쓴다.
 - **A-02 실제 모드**: 새 clone에서 Key를 넣은 실제 모드는 돌리지 않았다 (비용). 실제 모드는 사람 환경에서 E-04로 확인.

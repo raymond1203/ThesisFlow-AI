@@ -21,8 +21,8 @@
 | 스킬 | 까닭 | 쓰려면 |
 |---|---|---|
 | openui (github.com/thesysdev/skills `e900a62`) | 저장소에 라이선스 파일이 없어 공개 저장소에 다시 배포할 수 없음. 로컬에만 설치해 씀 (D-17, D-24). OpenUI 라이브러리 자체(github.com/thesysdev/openui)는 MIT | `npx skills add thesysdev/skills --skill openui` (`.claude/skills/openui/`는 `.gitignore`) |
-| DESIGN.md (github.com/VoltAgent/awesome-design-md) | 스킬이 아니라 디자인 시스템 문서 모음. 설계 단계에서 하나를 골라 루트 `DESIGN.md`로 둔다 (MIT) | 설계 단계 |
+| DESIGN.md (github.com/VoltAgent/awesome-design-md) | 스킬이 아니라 디자인 시스템 문서 모음 (MIT). 쓰지 않았다: 루트 `DESIGN.md`는 이 저장소에서 자체 작성 (D-37 H-06) | — |
 
 ## 자체 스킬
 
-contract, spec-oracle, evidence, inspection, trace: 이 저장소에서 작성. 수업에서 다룬 Contract, Test Oracle, Evidence, Inspection, Traceability를 이 프로젝트의 절차로 옮긴 것.
+contract, spec-oracle, evidence, inspection, trace, submission-report: 이 저장소에서 작성. 수업에서 다룬 Contract, Test Oracle, Evidence, Inspection, Traceability를 이 프로젝트의 절차로 옮긴 것.

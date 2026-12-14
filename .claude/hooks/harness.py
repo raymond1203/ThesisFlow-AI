@@ -12,7 +12,7 @@ Git hooks:
   commit-msg FILE message checks (trace ID required, no AI attribution trailers)
   pre-push        full test run in build phase
 Other:
-  scan-tree       secret scan of all tracked files (CI)
+  scan-tree       secret scan of all tracked files
 """
 from __future__ import annotations
 

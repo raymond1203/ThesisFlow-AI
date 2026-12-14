@@ -40,6 +40,8 @@ API Key가 없어도 저장소에 든 예시(NVDA·AMD)로 바로 체험할 수 
 | M1 최소기능제품 | 입력 폼(종목·기준 시각·질문) → 출처 달린 답 → 수치 비교 표 | 완료. 계획 `docs/milestones/M1-plan.md`, 결과 `docs/milestones/M1-result.md`. 화면은 아래 "M1 화면으로 실행" |
 | M2 최종 | **채팅창**에서 대화로 묻고, 답에 **OpenUI 생성형 UI 표**와 주장 카드, `docker compose up` 실행 | 완료 (검토 I-05를 2회차로 닫음). 계획 `docs/milestones/M2-plan.md`, 결과 `docs/milestones/M2-result.md`. 막대 차트·질문에서 종목 찾기·투자 가설 검토·PostgreSQL은 다음 반복 (D-62), 승인 흐름·보고서 출력도 다음 반복 (D-49) |
 
+**실습 과제와의 관계**: 실습 과제 1·2는 과제 취지를 잘못 이해해 이 프로젝트와 다른 주제로 진행했습니다. 담당자와 상의한 뒤 기말 프로젝트는 선행 기획(v0)의 주제인 ThesisFlow로 진행했고 (`docs/decisions.md` D-18), 실습 과제 1·2의 양식(계획·타당성 평가·마일스톤 기준 / 기준과 결과·증빙·Inspection)은 이 주제로 다시 써서 `docs/milestones/`에 두었습니다 (D-30). 실습에서 익힌 방법(판정할 수 있는 마일스톤 기준, 증빙, Inspection)은 그대로 썼습니다.
+
 ## How — 설치와 실행
 
 ### 방법 1: Docker Compose (권장)

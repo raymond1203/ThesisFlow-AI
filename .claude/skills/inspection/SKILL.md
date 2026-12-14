@@ -22,6 +22,7 @@ Test는 명세에 따른 결정론적 판정이고, Inspection은 사람이 읽�
 3. Inspector를 부른다 (사람이 승인한 방식으로):
    - Codex: `codex exec --json -s read-only -C ../inspect-I-xx "<지시서 내용>"`
    - Claude: `claude -p "<지시서 내용>" --permission-mode dontAsk --output-format json` (worktree 폴더에서. 허용 목록 밖의 도구·수정은 거절됨)
+   - 이 저장소에서 실제로 쓴 Claude 쪽 방식: I-02~I-04는 Claude Code 앱의 새 세션(D-37), I-05부터는 작성 Agent의 맥락을 넘기지 않는 하위 Agent(같은 모델, 지시서만 받음, 별도 worktree를 읽기만, D-75). `claude -p`는 CLI 로그인이 만료돼 쓰지 않음
 4. 보고서 원문을 저장하고, 지적마다 처리(수정 커밋 / 기준 밖이라 보류 + 까닭)를 표로 남긴다.
 5. worktree를 정리한다: `git worktree remove ../inspect-I-xx`
 
