@@ -291,7 +291,7 @@ sequenceDiagram
 - M1의 "최신 10-Q 2건"은 원본 양식(`10-K`, `10-Q`)만 센다. 정정본은 T-02c와 함께 다음 반복 (D-49, 이전 M2 H-15).
 - 결정론적 부분(FR-02·03·05·07·08, Verifier)은 단위·통합 시험. 생성 부분(FR-04·06)은 데모 스냅샷과 실제 모드 표본에 성질 오라클.
 - 화면 시험은 Playwright(`webapp-testing` 스킬)로 Windows Chrome에서 (NFR-06). README 화면 캡처도 같은 도구로.
-- README만 보고 새 폴더에 clone해 설치·실행하는 시험은 push 승인 뒤 Agent가, M2 전에 사람이 한 번 더 한다 (NFR-08). NFR-04는 제외된 요구라 설계 요소가 없다.
+- README만 보고 새 폴더에 clone해 설치·실행하는 시험은 push 승인 뒤 Agent가 한다. M2도 Agent가 한다(사람 지시 D-66, 바꾸기 전: "M2 전에 사람이 한 번 더") (NFR-08). NFR-04는 제외된 요구라 설계 요소가 없다.
 - M1 끝과 M2 끝에 `docs/evidence/`에 증빙, `docs/inspection/`에 Inspection 원문.
 
 ## 9. 사람이 정한 설계 선택 (Agent 추천 → 사람 승인, D-37)

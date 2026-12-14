@@ -1,7 +1,7 @@
 # C-06 M2 구현 — 채팅창과 생성형 UI 표, Compose 실행
 status: 제안
 opened: 2026-12-14
-owner: Agent (Claude Code) / 사람 (승인·Key·실제 호출 허락·clone 실행)
+owner: Agent (Claude Code, 새 폴더 clone 실행 포함 D-66) / 사람 (승인·Key·실제 호출 허락)
 approved_by: (사람 승인 대기)
 links: IF-01, IF-03, FR-02, FR-04, FR-09, FR-11, FR-12, NFR-01, NFR-06, NFR-08, NFR-09, D-50, D-51, D-52, D-56, D-58, D-59, D-62, D-63, D-65
 oracle_edit: approved (D-51, 사람 승인 대기) — 아래 Not allowed의 범위 안에서만

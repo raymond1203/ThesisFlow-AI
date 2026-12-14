@@ -156,7 +156,7 @@
 | NFR-05 | 수정 · 다음 반복 (D-49, 이전 M2) | 실패 기록: 공시 가져오기·LLM 호출·출력이 실패하면 상태와 원인을 남기고, 다시 해도 중복 보고서·중복 승인 0건 | T-05R: 실패 주입 후 재시도 → PASS if 실패 기록 1건, 중복 0건 | v0의 월 가용률 99.5%는 운영 단계 요구라 다음 반복 |
 | NFR-06 | 수정 · M2 | 사용 환경: Windows의 Chrome 최신 버전, 한국어 화면 | M2 화면 시험(Playwright, 설치된 Chrome 채널)이 Windows에서 모두 통과 → PASS. 증빙에 시험 파일 목록과 Chrome 판을 적는다. 사용성: 답의 인용에서 원문 구간까지 클릭 1번(T-11b) (Q-12) | macOS는 확인할 장비가 없음. 5명 사용성 평가는 다음 반복 후보 |
 | NFR-07 | 유지 · M1(계산·모델 이름) / 다음 반복(승인·출력, D-49) | 재현성·감사: 입력·문서 버전·계산식·모델 이름·승인·출력 이력 보존 | T-05d, T-08c, T-N07 (I-02): 분석 요청마다 실제로 답한 모델 이름(데모는 녹화 때 모델 이름)이 저장되어 있음 | — |
-| NFR-08 | 신규 · M1 / 변경 · M2 (D-56) | README만 보고 새 폴더에서 설치·실행 (G6, A-02) | M1: GitHub에서 새 폴더로 clone → README 절차 그대로 → 데모 시나리오 완료 기록. M1은 push 승인 뒤 Agent가 (Q-20). M2: 준비물은 Docker Desktop(Windows는 WSL2)과 첫 빌드 때의 인터넷. 사람이 새 폴더에 clone → `.env` 없이 README의 `docker compose up -d --build` → `docker compose ps`에 `api`·`web`이 running → `http://localhost:3000`에서 데모 채팅 시나리오(T-12c) 완료 → PASS. 실행 결과는 사람이 worklog와 증빙에 남김 | M2는 Python·Node를 따로 설치하지 않게 Compose로 (D-56, D-62) |
+| NFR-08 | 신규 · M1 / 변경 · M2 (D-56) | README만 보고 새 폴더에서 설치·실행 (G6, A-02) | M1: GitHub에서 새 폴더로 clone → README 절차 그대로 → 데모 시나리오 완료 기록. M1은 push 승인 뒤 Agent가 (Q-20). M2: 준비물은 Docker Desktop(Windows는 WSL2)과 첫 빌드 때의 인터넷. push 뒤 Agent가 새 폴더에 clone → `.env` 없이 README의 `docker compose up -d --build` → `docker compose ps`에 `api`·`web`이 running → `http://localhost:3000`에서 데모 채팅 시나리오(T-12c) 완료 → PASS. 실행 결과는 Agent가 증빙에 남김 (clone 실행은 M1·M2 모두 Agent, 사람 지시 D-66) | M2는 Python·Node를 따로 설치하지 않게 Compose로 (D-56, D-62) |
 | NFR-09 | 신규 · M1 | API Key·개인정보를 저장소·화면·로그에 두지 않음, Key는 `.env`로만 (D-02, A-09) | `harness.py scan-tree`·`gitleaks git` 0건, 실행 로그에 Key 문자열 0건. M2: 시험용 가짜 Key로 Compose를 띄운 뒤 `web` 컨테이너 환경, `web` 빌드 산출물, 브라우저가 받은 응답, `docker compose logs`에서 그 값 0건 | M2: Key는 `api` 컨테이너만 받음 |
 
 ---
@@ -297,6 +297,7 @@ M2 계획(`docs/milestones/M2-plan.md`), 별도 Agent의 타당성 평가(`M2-fe
 | 타당성 평가 추천 3, 18 | IF-01, IF-03, NFR-01, NFR-06, NFR-08, NFR-09 | 기준 없던 채팅 경로의 검사(칩, 재시도, 모델 이름), 측정 방법, M1 화면·API 유지, Compose 실행, 가짜 Key 검사 |
 | D-51 | FR-02 T-02e | 합본 제출의 등록 판정 |
 | D-65 | NFR-01 | 실제 모드 Claude 호출 한도 14회 |
+| D-66 | NFR-08 | 새 폴더 clone 실행은 M2도 Agent가 함 (7.2 Q-20의 "최종(M2) 전에 사람이 한 번 더"를 바꿈) |
 
 ## 변경 이력
 - 2026-12-12: v1.0 초안 (C-01)
