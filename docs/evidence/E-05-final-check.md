@@ -1,6 +1,6 @@
 # E-05 최종 제출 점검 (C-02 A-01~A-18)
 
-commit: 검사 원문은 `d4e7ec1`(C-06 완료)·`2d5bf43`(점검 중 문서 수정) — 둘 다 작업 트리 깨끗한 상태에서 돌림. 제품 코드와 README 실행 절차는 GitHub 새 clone으로 확인한 `1a407a8`과 같다 (`E-05/changes-since-1a407a8.txt`: 그 뒤 문서 밖에서 바뀐 것은 README의 마일스톤 상태 줄과 MCP 줄 둘뿐)
+commit: 검사 원문은 `d4e7ec1`(C-06 완료)·`2d5bf43`(점검 중 문서 수정)·`442a13b`(I-06 처리) — 모두 작업 트리 깨끗한 상태에서 돌림. 이 문서를 고친 마지막 커밋은 문서만 더하며 pre-commit과 `gitleaks protect --staged`를 거침. 제품 코드와 README 실행 절차는 GitHub 새 clone으로 확인한 `1a407a8`과 같다 (`E-05/changes-since-1a407a8.txt`: 그 뒤 문서 밖에서 바뀐 것은 README의 마일스톤 상태 줄과 MCP 줄 둘뿐)
 contract: C-02   requirements: A-01~A-18 (D-25)
 작성: 2026-12-15, Claude Code (S-12 세션). 원문: `docs/evidence/E-05/`
 
@@ -16,12 +16,12 @@ contract: C-02   requirements: A-01~A-18 (D-25)
 | A-06 실행 화면 | README 맨 위 `docs/images/m2-chat.png`(M2 채팅창), M1 절 `docs/images/demo.png`. 로그인 없는 GitHub 화면에서 두 그림 모두 불러와짐(1440×900) | 충족 | `E-05/github-public.txt`, `E-05/links-2d5bf43.txt` |
 | A-07 Agent/Harness 설정 | README 하네스 표 ↔ 추적 파일 대조(Agent), I-06 검토(Claude·Codex) | 설정 파일은 모두 저장소에 있음. README 설명의 빠짐·틀림(MCP 줄, 권한 설정, 로컬 전용 파일, Hook의 시험 조건)은 I-06 처리에서 고침. git hook 세 파일에 실행 권한이 없어 macOS·Linux에서 hook이 돌지 않는 것(I-06 Claude F-1)은 보호 경로라 **사람 결정 대기** | 아래 "A-07 대조", `docs/inspection/I-06-*` |
 | A-08 문서 ↔ 저장소 | 상대 링크·그림 검사, 문서 속 경로 검사(Agent), I-06 검토(Claude·Codex) | 문서끼리·문서와 저장소가 어긋난 곳(CI 층, Inspector 운용, 형광펜, worklog 표현, 실습 목적 문구)은 I-06 처리에서 고침. `AGENTS.md`·`THIRD_PARTY.md`의 오래된 문장(I-06 Claude F-6)은 보호 경로라 **사람 결정 대기** | `E-05/links-2d5bf43.txt`, 아래 "A-08 경로 검사", `docs/inspection/I-06-*` |
-| A-09 Key·개인 정보 | `gitleaks git`(이력 전체 커밋 75개) 0건, 이력 속 파일 내용 927개에 비밀값 패턴 0건, `scan-tree` 통과. 커밋 작성자 이메일은 커밋 정보에만 있고(사람이 공개를 받아들임, D-31) 이력 속 어느 파일 내용에도 없음 | 충족 (사람이 직접 훑어보기는 남음) | `E-05/gitleaks-d4e7ec1.txt`, `E-05/history-scan-d4e7ec1.txt`, `E-05/scan-tree-d4e7ec1.txt`, `E-05/personal-and-marker-d4e7ec1.txt` |
-| A-10 식별 정보 | 이력 속 파일 내용 927개와 커밋 메시지·작성자에 식별 단어 0건. 커밋마다 pre-commit이 같은 단어를 검사 | 파일 내용·메시지는 충족. 파일 경로·ref 이름·GitHub 저장소 설명은 확인하지 못함 (아래) | `E-05/history-scan-d4e7ec1.txt` |
+| A-09 Key·개인 정보 | `gitleaks git`(이력 전체, `442a13b`에서 커밋 77개) 0건, 이력 속 파일 내용 952개에 비밀값 패턴 0건, `scan-tree` 통과 (`d4e7ec1`에서도 같음). 커밋 작성자 이메일은 커밋 정보에만 있고(사람이 공개를 받아들임, D-31) 이력 속 어느 파일 내용에도 없음 | 충족 (사람이 직접 훑어보기는 남음) | `E-05/gitleaks-442a13b.txt`, `E-05/history-scan-442a13b.txt`, `E-05/scan-tree-442a13b.txt`, `E-05/personal-and-marker-d4e7ec1.txt` (그 전 실행: `*-d4e7ec1.txt`) |
+| A-10 식별 정보 | 이력 속 파일 내용 952개와 커밋 메시지·작성자에 식별 단어 0건 (`442a13b`). 커밋마다 pre-commit이 같은 단어를 검사 | 파일 내용·메시지는 충족. 파일 경로·ref 이름·GitHub 저장소 설명은 확인하지 못함 (아래) | `E-05/history-scan-442a13b.txt` |
 | A-11~A-14 PDF | 사람이 로컬에서 씀 | 저장소로 판정하지 않음 | — |
 | A-15 실습 1·2 주제 | 근거는 결정 D-18(주제를 바꾼 까닭, 사람), M1 계획 2절 끝(선행 기획 v0에서 나온 주제, D-32). PDF 문장은 사람이 씀. README에 넣을지는 아직 사람이 정하지 않음 | 사람 | `docs/decisions.md`, `docs/milestones/M1-plan.md` |
 | A-16 고도화 | 아래 "A-16 체크리스트" | 충족 (M1 아키텍처 그림은 M2에서 처음 만듦) | `docs/milestones/` |
-| A-17 AI 작성자 표기 | 커밋 메시지 전체(커밋 75개)에 표기 0건, 작성자 `raymond1203` 하나. 추적 파일 가운데 표기 문자열이 든 8개는 모두 규칙 문장·검사 코드·검사 시험이고 트레일러 꼴 줄은 0개 | 충족 | `E-05/ai-marker-d4e7ec1.txt`, `E-05/personal-and-marker-d4e7ec1.txt` |
+| A-17 AI 작성자 표기 | 커밋 메시지 전체(`442a13b`에서 커밋 77개)에 표기 0건, 작성자 `raymond1203` 하나. 추적 파일 가운데 표기 문자열이 든 8개는 모두 규칙 문장·검사 코드·검사 시험이고 트레일러 꼴 줄은 0개 | 충족 | `E-05/ai-marker-442a13b.txt`, `E-05/personal-and-marker-d4e7ec1.txt` |
 | A-18 점검 증빙 | 이 문서와 `E-05/`. C-02가 적은 이름 `E-final-*`은 이 문서로 바꿈 (I-06 Claude F-8, Codex F-2) | 충족 | — |
 
 ## A-07 대조
@@ -40,7 +40,7 @@ contract: C-02   requirements: A-01~A-18 (D-25)
 
 ## A-08 경로 검사
 
-- 상대 링크·그림: 저장소 markdown 61개(외부 스킬 폴더 제외)에서 상대 링크 19개. 깨진 14개는 모두 `docs/inspection/I-04-R1-codex.md`의 `파일:줄` 꼴 링크다. 가리키는 파일은 모두 있고, 보고서 원문은 고치지 않는다 (원문 보존). README 그림 2개는 있음 (`E-05/links-2d5bf43.txt`).
+- 상대 링크·그림: 저장소 markdown 61개(외부 스킬 폴더 제외, `442a13b`에서는 66개)에서 상대 링크 19개. 깨진 14개는 모두 `docs/inspection/I-04-R1-codex.md`의 `파일:줄` 꼴 링크다. 가리키는 파일은 모두 있고, 보고서 원문은 고치지 않는다 (원문 보존). README 그림 2개는 있음 (`E-05/links-2d5bf43.txt`, `E-05/links-442a13b.txt`).
 - 문서 속 백틱 경로: 문서 28개(외부 스킬·Inspection 원문 제외)의 경로 727개 가운데 저장소에 없는 30개를 하나씩 봤다. 로컬 전용(`private/`, `data/`, `.local.json`, `node_modules`, `.next`)이거나, 일부러 막힌 파일(E-01의 Hook 시험 대상), 지운 폴더의 이력(`tools/`, D-27), 두지 않기로 한 파일(`CLAUDE.md`, D-19)이다. 하나(`docs/milestones/img/m1-architecture.svg`)는 M1 계획이 "만든다"고 했지만 만들지 않은 그림이라 M1 계획에 덧붙임을 달았다 (`2d5bf43`).
 
 ## A-16 체크리스트
