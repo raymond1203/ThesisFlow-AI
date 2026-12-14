@@ -140,7 +140,9 @@ git hook은 `--no-verify`로 건너뛸 수 있으므로 L1에서 `--no-verify`�
 | openui | thesysdev (라이선스 없음) | 생성형 UI 앱 구성 지침 | **로컬 전용 설치** (D-17, D-24). 스킬은 계속 로컬 참고만. 제품은 MIT인 OpenUI 브라우저 번들을 씀 (D-48, D-37 H-07을 바꿈) |
 | DESIGN.md | VoltAgent/awesome-design-md (MIT) | 화면 디자인 일관성 | 쓰지 않음. 루트에 자체 `DESIGN.md`를 씀 (D-37 H-06) |
 
-## 9. MCP (7단계에서 구현)
+## 9. MCP (계획, 만들지 않음)
+
+상태 (2026-12-15): 아래 프로젝트 MCP 서버는 만들지 않았다. 화면 확인은 Playwright를 MCP가 아닌 Python 라이브러리로 시험에서 쓴다. 개발 중 Agent가 실제로 쓴 MCP(Context7 문서 찾기, Claude Code 데스크톱 앱의 내장 브라우저)는 사용자 계정·앱 쪽 연결이라 저장소에 설정이 없다 (README "이 저장소의 Agent·Harness 설정").
 
 | 서버 | 종류 | 도구 (안) | 왜 |
 |---|---|---|---|

@@ -37,6 +37,7 @@
 
 - 도식: `docs/design.md` 4절(3계층 구조), 5.1절(질문 → 출처 달린 답 시퀀스). Claude Code가 v0의 MVC·3계층 설계를 이번 범위로 고쳐 그림.
 - 이미지 파일: **아직 없음.** 설계 선택이 승인되었으므로(D-37) `diagram-design` 스킬로 `docs/milestones/img/m1-architecture.svg`를 만든다 (C-01 Inspection 뒤, 구현 시작 전).
+- (2026-12-15 덧붙임) M1에서는 이 그림을 만들지 않았다. 아키텍처 이미지는 M2 계획 3절의 `img/m2-architecture.svg`(12-13, `8b42b02`)로 처음 만들었다 (C-02 A-16 점검 E-05).
 
 ## 4. LLM Agents를 이용한 타당성 평가
 

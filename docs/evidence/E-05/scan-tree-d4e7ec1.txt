@@ -1,0 +1,3 @@
+# py -3 .claude/hooks/harness.py scan-tree (HEAD d4e7ec1, 추적 파일 전체)
+[harness] 저장소 검사 통과
+exit 0

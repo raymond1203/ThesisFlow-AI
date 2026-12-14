@@ -38,7 +38,7 @@ API Key가 없어도 저장소에 든 예시(NVDA·AMD)로 바로 체험할 수 
 | 마일스톤 | 화면 | 상태 |
 |---|---|---|
 | M1 최소기능제품 | 입력 폼(종목·기준 시각·질문) → 출처 달린 답 → 수치 비교 표 | 완료. 계획 `docs/milestones/M1-plan.md`, 결과 `docs/milestones/M1-result.md`. 화면은 아래 "M1 화면으로 실행" |
-| M2 최종 | **채팅창**에서 대화로 묻고, 답에 **OpenUI 생성형 UI 표**와 주장 카드, `docker compose up` 실행 | 구현·확인. 계획 `docs/milestones/M2-plan.md`, 결과 `docs/milestones/M2-result.md`. 막대 차트·질문에서 종목 찾기·투자 가설 검토·PostgreSQL은 다음 반복 (D-62), 승인 흐름·보고서 출력도 다음 반복 (D-49) |
+| M2 최종 | **채팅창**에서 대화로 묻고, 답에 **OpenUI 생성형 UI 표**와 주장 카드, `docker compose up` 실행 | 완료 (검토 I-05를 2회차로 닫음). 계획 `docs/milestones/M2-plan.md`, 결과 `docs/milestones/M2-result.md`. 막대 차트·질문에서 종목 찾기·투자 가설 검토·PostgreSQL은 다음 반복 (D-62), 승인 흐름·보고서 출력도 다음 반복 (D-49) |
 
 ## How — 설치와 실행
 
@@ -158,7 +158,7 @@ docs/           문제 정의, SRS, 설계, 결정, Contract, 증빙, Inspection
 | 단계·보호 설정 | `.claude/harness.json` | 지금 단계(`build`)와 보호 경로. 사람만 바꿈 |
 | 스킬 | `.claude/skills/` | contract, spec-oracle, evidence, inspection, trace, submission-report(자체) + test-driven-development, systematic-debugging, verification-before-completion, using-git-worktrees, frontend-design, webapp-testing, claude-api, mcp-builder, diagram-design(외부, 출처·라이선스는 `.claude/skills/THIRD_PARTY.md`). OpenUI 스킬(openui)은 라이선스 파일이 없어 저장소에 넣지 않고 로컬에만 설치해 썼습니다 (같은 파일) |
 | 미리보기 | `.claude/launch.json` | Claude Code 데스크톱 앱의 옆 브라우저 창에 개발 서버(`uv run python -m app`)를 띄우는 설정 |
-| MCP | (계획) | 추적 기록 조회용 프로젝트 MCP는 `docs/harness-design.md` 9절의 계획 단계이며 아직 저장소에 없습니다 |
+| MCP | 저장소 설정 없음 | 프로젝트 MCP 서버(추적 기록 조회 등, `docs/harness-design.md` 9절)는 계획만 하고 만들지 않았습니다. 개발 중 Agent가 쓴 MCP는 사용자 계정·앱에 붙은 것이라 저장소에 설정 파일이 없습니다: Context7(12-12, OpenUI·PostgreSQL·Next.js 문서 찾기), Claude Code 데스크톱 앱의 내장 브라우저(실행 중인 화면 확인). 화면 시험은 MCP가 아니라 Playwright 라이브러리로 합니다(`tests/oracle/test_screen.py`) |
 
 하네스를 켜려면 clone 뒤 한 번: `git config core.hooksPath .githooks`
 하네스 시험: `py -3 -m unittest discover -s .claude/hooks/tests` (macOS/Linux는 `python3`)

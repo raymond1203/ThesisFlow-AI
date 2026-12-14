@@ -1,0 +1,6 @@
+# 작성자 이메일이 파일 내용에 들었는지, AI 작성자 표기 문자열이 추적 파일 어디에 있는지 (HEAD d4e7ec1). 이메일 값과 표기 문자열은 출력하지 않음
+커밋 작성자·커미터 이메일 1종 (GitHub noreply 0종, 값은 출력하지 않음, D-31: 사람이 커밋 정보에 공개되는 것을 받아들임)
+그 이메일이 든 이력 속 파일 내용: 0건 []
+추적 파일 654개 가운데 AI 작성자 표기 문자열이 든 파일: 8개 ['.claude/harness.json', '.claude/hooks/harness.py', '.claude/hooks/tests/test_harness.py', 'AGENTS.md', 'docs/contracts/C-02-final-submission.md', 'docs/decisions.md', 'docs/evidence/E-01-harness-check.md', 'docs/evidence/E-02/check_c01.py']
+exit 0
+위 8개 파일의 해당 줄은 모두 규칙 문장·검사 코드·검사 시험이고, 줄머리가 트레일러 꼴인 줄은 0개 (Agent가 줄마다 확인)
