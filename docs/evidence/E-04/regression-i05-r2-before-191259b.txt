@@ -1,0 +1,33 @@
+commit 191259b (I-05 2회차 처리 전) + 처리에서 더한 tests/regression/test_i05_r2.py만 복사
+command: uv run pytest -q -rA -p no:cacheprovider --tb=line tests/regression/test_i05_r2.py
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+E   assert ('UI>>>' not in '수요가 이어질 수 있...]])\r\nUI>>>'
+      
+      'UI>>>' is contained here:
+        , "C2"]])
+        UI>>>)
+tests\regression\test_i05_r2.py:44: assert ('UI>>>' not in '수요가 이어질 수 있...]])\r\nUI>>>'
+E   assert ('UI>>>' not in '수요가 이어질 수 있...)\n\xa0UI>>>'
+      
+      'UI>>>' is contained here:
+        , "C2"]])
+         UI>>>)
+tests\regression\test_i05_r2.py:44: assert ('UI>>>' not in '수요가 이어질 수 있...)\n\xa0UI>>>'
+E   AssertionError: assert 'answer' == 'error'
+      
+      - error
+      + answer
+tests\regression\test_i05_r2.py:52: AssertionError: assert 'answer' == 'error'
+E   AssertionError: assert 'answer' == 'error'
+      
+      - error
+      + answer
+tests\regression\test_i05_r2.py:52: AssertionError: assert 'answer' == 'error'
+=========================== short test summary info ===========================
+FAILED tests/regression/test_i05_r2.py::test_R2_F1_block_with_crlf_or_nbsp_is_still_a_block[crlf]
+FAILED tests/regression/test_i05_r2.py::test_R2_F1_block_with_crlf_or_nbsp_is_still_a_block[nbsp_before_marker]
+FAILED tests/regression/test_i05_r2.py::test_R2_F1_crlf_or_nbsp_block_only_answer_is_retried_then_failed[crlf]
+FAILED tests/regression/test_i05_r2.py::test_R2_F1_crlf_or_nbsp_block_only_answer_is_retried_then_failed[nbsp_before_marker]
+4 failed in 3.63s
+exit 1

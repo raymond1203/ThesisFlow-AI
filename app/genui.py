@@ -18,9 +18,9 @@ from app.claims import NUMBER
 from app.llm import TextBlock
 
 ALLOWED = ("Panel", "CalcTable")
-ROW_REF = re.compile(r"^C(\d{1,6})$")
-OPEN_LINE = re.compile(r"^[ \t]*<<<UI[ \t]*$", re.M)
-CLOSE_LINE = re.compile(r"^[ \t]*UI>>>[ \t]*$", re.M)
+ROW_REF = re.compile(r"^C([0-9]{1,6})$")
+OPEN_LINE = re.compile(r"^[^\S\n]*<<<UI[^\S\n]*$", re.M)
+CLOSE_LINE = re.compile(r"^[^\S\n]*UI>>>[^\S\n]*$", re.M)
 TOKEN = re.compile(r'\s*(?:(?P<string>"(?:[^"\\\n]|\\["\\])*")|(?P<name>[A-Za-z_][A-Za-z0-9_]*)|(?P<punct>[=()\[\],])'
                    r'|(?P<number>\d[\d.]*)|(?P<op>[+\-*/%])|(?P<at>@)|(?P<other>\S))')
 
