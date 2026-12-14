@@ -351,8 +351,8 @@ flowchart LR
 |---|---|---|---|
 | 화면 프레임워크 | Next.js 16.5.1 (App Router), React 19.3.1 | `frontend/package-lock.json`, 판을 정확히 적음 | npm 레지스트리 2026-12-13 (R-10) |
 | 생성형 UI | `@openuidev/react-lang` 1.3.0, `zod` 4.6.7 (MIT) | 위와 같음 | npm 레지스트리, 시험 앱에서 렌더러 동작 확인 2026-12-13 (R-10) |
-| 화면 실행 환경 | Node.js 24 (이 PC v24.19.0), npm 11 | 이미지 태그를 C-06에서 Docker Hub로 확인해 고정 | 이 PC 2026-12-13 |
-| 처리 로직 | Python 3.12, FastAPI 0.168.0, uvicorn 0.56.0, anthropic 2.20.0, httpx 0.29.0 | `uv.lock` (M1 그대로), 이미지에서 `uv sync --frozen --no-dev` | M1 (E-03) |
+| 화면 실행 환경 | Node.js 24 (이 PC v24.19.0), npm 11 | 이미지 `node:24.24.0-slim`(C-06에서 `docker pull node:24-slim`의 `NODE_VERSION`을 읽어 고정, 2026-12-14). `frontend/package-lock.json` | 이 PC 2026-12-13 |
+| 처리 로직 | Python 3.12, FastAPI 0.168.0, uvicorn 0.56.0, anthropic 2.20.0, httpx 0.29.0 | `uv.lock` (M1 그대로), 이미지에서 `uv sync --frozen --no-dev`. 이미지 `python:3.12.16-slim` + `ghcr.io/astral-sh/uv:0.11.21`(이 PC의 uv와 같은 판, 2026-12-14 확인) | M1 (E-03) |
 | 데이터 | SQLite (Python 표준 `sqlite3`, FTS5) | Python 이미지에 들어 있음. FTS5가 있는지 `api` 이미지 빌드 뒤 시험으로 확인 | M1 |
 | 컨테이너 | Docker Engine 29.9.2, Compose v5.6.1. Windows는 Docker Desktop + WSL2 | README 준비물 | 이 PC 2026-12-13 |
 | 시험 | pytest 9.2.0, Playwright(Python, 설치된 Chrome 채널) | `uv.lock` dev 그룹 | M1 |
@@ -434,9 +434,9 @@ STRING    := 큰따옴표 문자열 (역슬래시는 \" \\ 만)
 ### 10.7 Compose와 이미지
 
 - 루트 `compose.yaml`, 이미지 정의는 `docker/api.Dockerfile`, `frontend/Dockerfile`.
-- `api`: Python 3.12 이미지 + uv, `uv sync --frozen --no-dev`, `uvicorn`을 `0.0.0.0:8000`에서. 데이터 폴더 `/app/data`는 볼륨. 상태 검사(healthcheck)는 컨테이너 안에서 `/api/status`를 부르는 Python 한 줄. Key·User-Agent는 `env_file`(경로 `.env`, `required: false`)로만 받아 파일이 없어도 뜬다(데모 모드). `web`은 `depends_on`의 `condition: service_healthy`로 `api`가 healthy가 된 뒤 시작한다 (문법은 R-13).
+- `api`: Python 3.12 이미지 + uv, `uv sync --frozen --no-dev`, `python -m app`을 `THESISFLOW_HOST=0.0.0.0`, 포트 8000으로(호스트에서 `uv run python -m app`으로 띄우면 기본 127.0.0.1 그대로). 데이터 폴더 `/app/data`는 볼륨. 상태 검사(healthcheck)는 컨테이너 안에서 `/api/status`를 부르는 Python 한 줄. Key·User-Agent는 `env_file`(경로 `.env`, `required: false`)로만 받아 파일이 없어도 뜬다(데모 모드). `web`은 `depends_on`의 `condition: service_healthy`로 `api`가 healthy가 된 뒤 시작한다 (문법은 R-13).
 - `web`: 여러 단계 빌드(`npm ci` → `next build` → `next start`). 환경 변수는 `API_ORIGIN=http://api:8000`, `NEXT_TELEMETRY_DISABLED=1`(빌드와 실행 모두, T-09b·T-11e). `env_file` 없음. `api`가 healthy가 된 뒤 시작.
-- 빌드 맥락에서 빼는 것: 루트 `.dockerignore`에 `.env*`, `private/`, `data/`, `.git`, `.venv`, `frontend/node_modules`, `frontend/.next`. Dockerfile은 `COPY . .`을 쓰지 않고 필요한 경로(`api`: `app/`, `demo/`, `pyproject.toml`, `uv.lock` / `web`: `frontend/`의 소스와 잠금 파일)만 복사한다. `.gitignore`는 빌드 맥락에 적용되지 않는다 (R-13, I-04 Claude F-6).
+- 빌드 맥락에서 빼는 것: 루트 `.dockerignore`에 `.env*`, `private/`, `data/`, `.git`, `.venv`, `frontend/node_modules`, `frontend/.next`. Dockerfile은 `COPY . .`을 쓰지 않고 필요한 경로(`api`: `app/`, `demo/`, `pyproject.toml`, `uv.lock` / `web`: `frontend/`의 소스와 잠금 파일)만 복사한다. `.gitignore`는 빌드 맥락에 적용되지 않는다 (R-13, I-04 Claude F-6). 구현에서는 `.claude/`(작업 트리 사본 `worktrees/`가 있음), `.githooks/`, `docs/`, `tests/`, `scripts/`도 뺀다 (C-06 ③).
 - 호스트에는 `web`의 `127.0.0.1:3000`만 연다. 처음 보는 PC에서 다른 포트와 덜 부딪히게 한다 (M2 계획 R-7).
 - 줄바꿈: 이미지 안에서 도는 셸 파일을 두지 않는다(명령은 Dockerfile `CMD`의 배열 형식). Windows에서 clone해도 줄바꿈 때문에 깨지지 않게 하려는 것.
 - Agent는 Key 값을 출력하는 명령(`docker compose config`, `api` 컨테이너 안의 `env`·`printenv` 전체 출력)을 쓰지 않는다. `web` 컨테이너에서 이름 하나를 읽는 것(`docker compose exec web printenv NEXT_TELEMETRY_DISABLED`)은 된다(`web`에는 비밀값을 주지 않음). 비밀값 검사는 시험용 가짜 Key로 한다 (NFR-09, I-04 Claude F-9).
@@ -475,3 +475,4 @@ STRING    := 큰따옴표 문자열 (역슬래시는 \" \\ 만)
 - 2026-12-14: I-04 1회차 지적 반영 (10.1 `api` 행, 10.8 `web` 연결 감시와 M1 API 스모크)
 - 2026-12-14: I-04 1회차 Claude 지적 반영: 구간 ID 변경을 재녹화와 한 커밋으로(F-1), 데모 제안 흐름(F-2), 행 번호 규칙과 녹화 대조·`calc_values` 저장(F-3), 진행 상태 시험 나눔(F-4), Route Handler로 넘김과 Compose 문법 확인(F-5, R-13), `.dockerignore`(F-6), 채팅 경로 종목 등록(F-7), 복원 404(F-8), 명령 금지 범위(F-9), 실제 모드 이어 묻기 시험(F-10)
 - 2026-12-14: C-06 ① 채팅 API 구현에 맞춰 10.4 처리 순서 문장을 고침: 단계 함수 이름과, 진행 콜백 대신 생성기로 진행 줄을 내는 방식
+- 2026-12-14: C-06 ③ Compose 구현에 맞춰 10.2 이미지 태그 고정(`python:3.12.16-slim`, `node:24.24.0-slim`, uv 0.11.21), 10.7 `api` 실행 명령과 `.dockerignore`에 더 뺀 경로
