@@ -34,7 +34,9 @@ M2 계획(`docs/milestones/M2-plan.md`)을 D-62로 줄인 범위대로 구현한
 - 비밀값 검사(`scan-tree`, `gitleaks`, AI 표기 검사) 없이 push
 
 ## Evidence
-- (완료 시)
+- E-04 (`docs/evidence/E-04-m2-check.md`): M2-K1~K4, K6, K7, K9~K15 판정과 원문(`docs/evidence/E-04/`). 새 clone `5c3c2a9`에서 전체 시험 173 passed·6 skipped(실제 모드), 화면 시험 건너뜀 없음. 실제 모드 채팅 시험 `a4902cd` 2 passed, Claude 23회(재녹화 9 + 실제 모드 14)
+- M2 결과: `docs/milestones/M2-result.md`. README M2: `d7760d4`, `5c3c2a9`
+- I-05: 지시서 `docs/inspection/I-05-brief.md` (보고서·처리 대기)
 
 ## 변경 이력
 - 2026-12-14: Agent가 제안 (C-05 끝, D-62 범위). `oracle_edit`의 범위는 D-51과 새 오라클 파일

@@ -1,0 +1,23 @@
+# GitHubì—ì„œ ìƒˆë¡œ cloneí•œ í´ë”(main = 5c3c2a9, ì‘ì—… íŠ¸ë¦¬ ê¹¨ë—)ì—ì„œ README "Docker ì—†ì´" ì ˆì°¨ ë’¤ ì „ì²´ ì‹œí—˜ (2026-12-14 20:5x KST)
+# ëª…ë ¹: git pull; uv sync; cd frontend; export OPENUI_TELEMETRY_DISABLED=1 DO_NOT_TRACK=1 NEXT_TELEMETRY_DISABLED=1; npm ci; npm run build; cd ..; uv run pytest -q -rs -p no:cacheprovider
+HEAD 5c3c2a9 dirty=0
+ + typing-inspection==0.4.5
+ + uvicorn==0.56.0
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+â—‹  (Static)   prerendered as static content
+Æ’  (Dynamic)  server-rendered on demand
+
+tree dirty after build: 0
+........................................................................ [ 40%]
+......................................................................ss [ 80%]
+ssss...............................                                      [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\oracle\test_real_chat.py:107: ½ÇÁ¦ ¸ğµå ½ÃÇèÀº THESISFLOW_REAL_TESTS=1 ÀÏ ¶§¸¸
+SKIPPED [1] tests\oracle\test_real_chat.py:123: ½ÇÁ¦ ¸ğµå ½ÃÇèÀº THESISFLOW_REAL_TESTS=1 ÀÏ ¶§¸¸
+SKIPPED [1] tests\oracle\test_real_mode.py:60: ½ÇÁ¦ ¸ğµå ½ÃÇèÀº THESISFLOW_REAL_TESTS=1 ÀÏ ¶§¸¸
+SKIPPED [3] tests\oracle\test_real_mode.py:78: ½ÇÁ¦ ¸ğµå ½ÃÇèÀº THESISFLOW_REAL_TESTS=1 ÀÏ ¶§¸¸
+173 passed, 6 skipped in 67.93s (0:01:07)
+exit 0
