@@ -1,6 +1,6 @@
 <svg viewBox="0 0 1000 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="m2-arch-title m2-arch-desc">
   <title id="m2-arch-title">ThesisFlow AI M2 아키텍처</title>
-  <desc id="m2-arch-desc">사용자 브라우저가 Docker Compose 안의 web(Next.js)에 접속하고, web은 api(FastAPI)에 JSON으로 요청한다. api는 db(PostgreSQL)에 SQL로 읽고 쓰며, 실제 모드에서만 Claude API와 SEC EDGAR에 HTTPS로 요청한다.</desc>
+  <desc id="m2-arch-desc">사용자 브라우저가 Docker Compose 안의 web(Next.js)에 접속하고, web은 api(FastAPI)에 JSON으로 요청한다. api는 같은 컨테이너에 붙은 볼륨의 SQLite 파일(FTS5 검색)에 읽고 쓰며, 실제 모드에서만 Claude API와 SEC EDGAR에 HTTPS로 요청한다.</desc>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
@@ -14,8 +14,8 @@
   <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
 
   <!-- Heading -->
-  <text x="40" y="40" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, Consolas, monospace" letter-spacing="0.18em">ARCHITECTURE · M2 · D-52 · D-53 · D-56</text>
-  <text x="40" y="74" fill="#2d3142" font-size="24" font-family="'Instrument Serif', 'Noto Serif KR', 'Batang', serif">ThesisFlow AI M2 — 3계층을 컨테이너 셋으로</text>
+  <text x="40" y="40" fill="#4f5d75" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, Consolas, monospace" letter-spacing="0.18em">ARCHITECTURE · M2 · D-52 · D-56 · D-62</text>
+  <text x="40" y="74" fill="#2d3142" font-size="24" font-family="'Instrument Serif', 'Noto Serif KR', 'Batang', serif">ThesisFlow AI M2 — 3계층을 컨테이너 둘과 볼륨 하나로</text>
 
   <!-- Zones (before arrows and nodes) -->
   <rect x="192" y="136" width="460" height="252" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
@@ -73,12 +73,12 @@
 
   <!-- Node: db (DM) -->
   <rect x="448" y="300" width="184" height="72" rx="6" fill="#f5f5f5"/>
-  <rect x="448" y="300" width="184" height="72" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+  <rect x="448" y="300" width="184" height="72" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
   <rect x="456" y="308" width="24" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
   <text x="468" y="317" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">DM</text>
-  <text x="540" y="336" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Malgun Gothic', sans-serif" text-anchor="middle">db · PostgreSQL</text>
+  <text x="540" y="336" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Malgun Gothic', sans-serif" text-anchor="middle">data · SQLite + FTS5</text>
   <text x="540" y="351" fill="#4f5d75" font-size="9" font-family="'Geist', 'Noto Sans KR', 'Malgun Gothic', sans-serif" text-anchor="middle">공시 구간 · 수치 · 대화</text>
-  <text x="540" y="364" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, Consolas, monospace" text-anchor="middle">:5432 · full-text search</text>
+  <text x="540" y="364" fill="#4f5d75" font-size="9" font-family="'Geist', 'Noto Sans KR', 'Malgun Gothic', sans-serif" text-anchor="middle">api 볼륨 · 파일 하나</text>
 
   <!-- Node: Claude API -->
   <rect x="736" y="172" width="184" height="64" rx="6" fill="#f5f5f5"/>
@@ -105,7 +105,7 @@
   <rect x="200" y="436" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
   <text x="220" y="444" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans KR', 'Malgun Gothic', sans-serif">화면 (새로 만듦)</text>
   <rect x="320" y="436" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
-  <text x="340" y="444" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans KR', 'Malgun Gothic', sans-serif">저장소 (SQLite에서 옮김)</text>
+  <text x="340" y="444" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans KR', 'Malgun Gothic', sans-serif">저장소 (M1 그대로 + 대화 표)</text>
   <rect x="476" y="436" width="14" height="10" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
   <text x="496" y="444" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans KR', 'Malgun Gothic', sans-serif">외부</text>
   <line x1="548" y1="442" x2="576" y2="442" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
