@@ -1,6 +1,6 @@
 # 설계 문서 (분석 모델 + 설계)
 
-- 버전: v1.0 (2026-12-12). 9절의 설계 선택은 사람이 추천안대로 승인(D-37). 기준선 확정은 C-01 Inspection 뒤
+- 버전: v1.1 (2026-12-14). M2 설계는 10절(C-05). v1.0 (2026-12-12): 9절의 설계 선택은 사람이 추천안대로 승인(D-37). 기준선 확정은 C-01 Inspection 뒤
 - 근거: SRS v1.0(`docs/srs.md`), 기획 v0의 분석·설계(유스케이스, 클래스, 보고서 상태 모델, MVC·3계층), 조사 기록 R-02·R-03·R-06~R-08
 - D-35에 따라 분석 모델(유스케이스·클래스·상태·시퀀스)과 설계(아키텍처·데이터·인터페이스)를 이 한 문서에 둔다. 각 요소에 요구 ID를 붙인다.
 - 사람 결정이 필요한 설계 선택은 9절에 Agent 추천과 함께 모았고, 모두 추천대로 정해졌다(D-37).
@@ -303,12 +303,158 @@ sequenceDiagram
 | H-04 | 주석 정책 | 채택: 코드 주석 없음, 이름과 구조로 드러냄. 공개 함수 docstring에 요구 ID만 허용 | 기존 안 그대로 |
 | H-05 | 강제 규칙 변경 | 지금은 바꾸지 않음. 알려진 한계(F-E1 Bash 경로, F-E2 읽기 전용 git config 거절, `git commit`과 같은 줄의 `-n` 오탐)는 하네스 설계 문서에 적어 둠 | 남은 시간. 하네스 변경 절차(D-27 뒤 미정)를 새로 정해야 함 |
 | H-06 | 화면 디자인 기준(DESIGN.md) | 자체 `DESIGN.md` 작성: 밝은 바탕, 정보 밀도 높은 금융 리서치 화면, 한국어 글꼴, 출처 표시를 가장 눈에 띄게. 특정 회사 브랜드는 따라 하지 않음 | 공개 저장소, 저작권 |
-| H-07 | 생성형 UI 방식 | **D-48로 바뀜 → OpenUI 브라우저 번들 (M2에서 설계)**. 바꾸기 전: **자체 방식**: Claude가 화면 구성(어느 계산 기록을 표·차트로, 어느 주장을 카드로)을 도구 호출의 JSON으로 고르고, 값은 코드가 계산 기록에서 채움. OpenUI는 쓰지 않음(로컬 스킬은 참고만) | 수치를 LLM이 만들지 않는다는 FR-04·G4를 화면에서도 지킬 수 있고, 시험하기 쉬움 |
-| H-11 | 기술 스택 | 백엔드 Python 3.12(uv가 자동 설치), FastAPI, SQLite+FTS5, httpx, BeautifulSoup, `anthropic` SDK, pytest. **화면은 서버가 그리는 HTML(Jinja2)과 작은 JS**로, Node·빌드 단계 없이 `uv run` 한 번으로 뜸. (처음 추천했던 React+TypeScript+Vite는 Node 설치나 빌드 결과물 커밋이 필요하고 3~5시간이 더 듦) | 타당성 평가: 공수가 하루의 약 2배, README 실행에 Node 의존(위험 5). FR-11의 구성요소는 서버 쪽 부분 템플릿으로도 만들 수 있음 |
+| H-07 | 생성형 UI 방식 | **D-48로 바뀜 → OpenUI (M2 설계는 10.5: Next.js 안의 React 렌더러, 수치는 계산 표 행 번호로만, D-59)**. 바꾸기 전: **자체 방식**: Claude가 화면 구성(어느 계산 기록을 표·차트로, 어느 주장을 카드로)을 도구 호출의 JSON으로 고르고, 값은 코드가 계산 기록에서 채움. OpenUI는 쓰지 않음(로컬 스킬은 참고만) | 수치를 LLM이 만들지 않는다는 FR-04·G4를 화면에서도 지킬 수 있고, 시험하기 쉬움 |
+| H-11 | 기술 스택 | **M2부터 화면은 Next.js (D-52, 10.1). DB 이전(D-53)은 다음 반복 (D-62).** M1: 백엔드 Python 3.12(uv가 자동 설치), FastAPI, SQLite+FTS5, httpx, BeautifulSoup, `anthropic` SDK, pytest. **화면은 서버가 그리는 HTML(Jinja2)과 작은 JS**로, Node·빌드 단계 없이 `uv run` 한 번으로 뜸. (처음 추천했던 React+TypeScript+Vite는 Node 설치나 빌드 결과물 커밋이 필요하고 3~5시간이 더 듦) | 타당성 평가: 공수가 하루의 약 2배, README 실행에 Node 의존(위험 5). FR-11의 구성요소는 서버 쪽 부분 템플릿으로도 만들 수 있음 |
 | H-12 | Claude 모델 | 기본 `claude-opus-5-5`(설정 `THESISFLOW_MODEL`로 변경 가능). 거절 응답에 대비한 서버 측 대체 모델 설정을 켬. 이 설정은 R-08의 참고 자료에만 있어 확인 전 가정이고, 첫 실제 호출에서 쓸 수 없으면 끄고 IF-03의 다시 요청 규칙만 씀 (D-39) | 현행 기본 모델. 더 싼 모델(Sonnet 5.5 등)로 바꿀지는 비용 부담자(사람)가 정함 (C5) |
 | H-13 | 데모 스냅샷 만들기 | 실제 모드로 돌려 SEC 자료와 Claude 응답을 저장해 만든다. 순서: 사람이 `.env`에 `SEC_USER_AGENT`와 Key를 넣음 → SEC 스냅샷 먼저(비용 없음) → Claude 응답 녹화: 고정 질문 3개 × 데모 기준 시각 3개 = 답 생성 호출 9회(D-39에서 사람이 허락한 횟수. 실패해 다시 하는 호출도 세고, 넘으면 다시 물음). 데모 재생 코드는 녹화 코드와 따로 두어 녹화 전에도 시험 가능 | 데모 답을 손으로 지어내지 않기 위함. 데모가 실제 모드 완성에 묶이는 위험(타당성 평가 위험 2) |
 | H-14 | 한국어 질문과 영어 공시 | 실제 모드: 질문을 영어 검색어로 바꾸는 짧은 Claude 호출(강도 `low`) 뒤 검색. 데모: 고정 질문에 영어 검색어를 함께 저장. 검색 결과가 없으면 "근거를 찾지 못함"을 보이고 답을 만들지 않음 (FR-04·T-04e로 요구에 올림, D-39). 변환 호출에도 IF-03의 실패 규칙을 쓰고, 실제 모드 시험의 Claude 호출 수에 셈 (D-40) | 어휘 검색(FTS5)은 언어가 다르면 찾지 못함(타당성 평가 위험 3). 의미 검색(임베딩)은 의존성과 시간이 더 듦 |
 | H-15 | M1 범위 축소 | (1) 원문 구간은 기업마다 최신 10-K 1건 + 최신 10-Q 2건만 M1에서 수집, 수치(XBRL)는 3개 회계연도 그대로. 원문 3개 회계연도는 M2 (D-36의 Q-07을 M1에서만 줄임) (2) T-02c(정정본 연결)는 M2 (3) 데모는 반도체 2개 기업(NVDA, AMD)과 고정 질문 3개 (4) 수치 비교는 표만, 차트는 M2(FR-11) (5) 화면은 한 페이지 | 타당성 평가 3절: 지금 범위로는 약 16~26시간 |
+
+## 10. M2 설계 (나선형 2회전, C-05)
+
+M2에서 더하거나 바꾸는 것만 적는다. 1~9절(M1)은 그대로 유효하다. 근거: SRS v1.1 7.6절, M2 계획(`docs/milestones/M2-plan.md`), 사람 결정 D-52(Next.js), D-56(Compose), D-58(진행 상태만 흘림), D-59(생성형 UI 수치는 계산 기록으로), D-62(범위 조정: SQLite 유지, PostgreSQL·차트·종목 찾기·FR-06은 다음 반복). 각 요소의 요구 ID를 표에 붙였다.
+
+### 10.1 배치 (3계층과 실행 단위, Ch9 배치 다이어그램)
+
+3계층(4절)은 그대로 두고, 화면 계층을 `web` 컨테이너로 떼어 낸다. 처리 로직과 데이터 관리는 `api` 컨테이너 하나와 그 볼륨이다. 그림은 `docs/milestones/img/m2-architecture.svg`.
+
+```mermaid
+flowchart LR
+  BR[Chrome<br/>사용자 PC]
+  subgraph HOST[사용자 PC · Docker Desktop]
+    subgraph CMP[docker compose]
+      WEB[web 컨테이너<br/>Node.js 24 · Next.js 16<br/>화면 계층]
+      API[api 컨테이너<br/>Python 3.12 · FastAPI<br/>처리 로직 계층]
+      VOL[(볼륨 thesisflow-data<br/>SQLite 파일 · 실행 기록<br/>데이터 관리 계층)]
+    end
+  end
+  BR -->|HTTP 127.0.0.1:3000| WEB
+  WEB -->|HTTP api:8000<br/>Compose 내부망만| API
+  API --- VOL
+  API -.실제 모드만 HTTPS.-> CL[(Claude API)]
+  API -.실제 모드만 HTTPS.-> SEC[(SEC EDGAR)]
+```
+
+| 실행 단위 | 계층 | 하는 일 | 호스트에 여는 포트 | 요구 |
+|---|---|---|---|---|
+| `web` | 사용자 인터페이스 | 채팅창, 주장 카드·인용, 원문 패널, OpenUI 렌더러, 모드 띠. `/api/*` 요청은 Next.js가 `api`로 넘김(10.4) | `127.0.0.1:3000` | IF-01, FR-12, FR-11, FR-09 |
+| `api` | 처리 로직 | M1의 모든 서비스(4절) + 대화 서비스(10.4) + 생성형 UI 검사기(10.5). M1 입력 폼 화면(`/`)과 M1 API도 그대로 냄 | 없음 (Compose 내부망) | FR-02~FR-05, FR-09, FR-10, FR-11, FR-12, IF-02, IF-03 |
+| 볼륨 `thesisflow-data` | 데이터 관리 | `api`의 `/app/data`: SQLite 파일과 실행 기록(6절). 데모 스냅샷 `demo/`는 이미지 안 | 없음 | FR-02, FR-12, NFR-07 |
+| 외부 | — | Claude API, SEC EDGAR. 실제 모드에서 `api`만 부름 | — | IF-02, IF-03 |
+
+- Key는 `api`만 받는다. `web`에는 어떤 비밀값도 주지 않는다 (NFR-09).
+- `uv run python -m app`으로 M1처럼 `api` 하나만 띄우는 방법도 남는다(개발·M1 화면 확인용). README의 기본 실행은 Compose다 (NFR-08).
+
+### 10.2 기술 환경 명세 (Ch9)
+
+| 구성 | 기술과 판 | 고정 방법 | 확인 |
+|---|---|---|---|
+| 화면 프레임워크 | Next.js 16.5.1 (App Router), React 19.3.1 | `frontend/package-lock.json`, 판을 정확히 적음 | npm 레지스트리 2026-12-13 (R-10) |
+| 생성형 UI | `@openuidev/react-lang` 1.3.0, `zod` 4.6.7 (MIT) | 위와 같음 | npm 레지스트리, 시험 앱에서 렌더러 동작 확인 2026-12-13 (R-10) |
+| 화면 실행 환경 | Node.js 24 (이 PC v24.19.0), npm 11 | 이미지 태그를 C-06에서 Docker Hub로 확인해 고정 | 이 PC 2026-12-13 |
+| 처리 로직 | Python 3.12, FastAPI 0.168.0, uvicorn 0.56.0, anthropic 2.20.0, httpx 0.29.0 | `uv.lock` (M1 그대로), 이미지에서 `uv sync --frozen --no-dev` | M1 (E-03) |
+| 데이터 | SQLite (Python 표준 `sqlite3`, FTS5) | Python 이미지에 들어 있음. FTS5가 있는지 `api` 이미지 빌드 뒤 시험으로 확인 | M1 |
+| 컨테이너 | Docker Engine 29.9.2, Compose v5.6.1. Windows는 Docker Desktop + WSL2 | README 준비물 | 이 PC 2026-12-13 |
+| 시험 | pytest 9.2.0, Playwright(Python, 설치된 Chrome 채널) | `uv.lock` dev 그룹 | M1 |
+| 사용 환경 | Windows 11의 Chrome 최신 (NFR-06) | — | — |
+
+### 10.3 데이터 설계 (더하는 것)
+
+- 저장소는 M1의 SQLite + FTS5 그대로다 (D-62). 파일 이름을 `data/thesisflow-v2.db`로 바꿔 M1 파일과 섞이지 않게 한다(아래 문서 키 변경 때문).
+- 표 추가
+
+| 테이블 | 담는 것 | 요구 |
+|---|---|---|
+| `conversations` | `conversation_id`, 만든 시각, 동작 방식(데모/실제) | FR-12 |
+| `turns` | `turn_id`, `conversation_id`, 순번, 만든 시각, 질문, 고정 질문 ID(데모), 종목, 기준 시각(UTC·KST), 상태(`ok` / `no_evidence` / `failed`), `analysis_id`(→ `analysis_requests`), 생성형 UI 프로그램(검사 통과한 것만), 생성형 UI를 뺀 까닭, 안내 글 | FR-12, FR-11, NFR-07 |
+
+- 채팅 답의 주장·인용·계산 기록·모델 이름은 M1 표(`analysis_requests`, `claims`, `citations`, `calc_records`)에 그대로 저장한다. 그래서 검사기(4절 Verifier)와 T-N07이 채팅 경로에도 같게 걸린다.
+- 합본 제출 (D-51 (3), T-02e): `documents`의 키를 `accession` 하나에서 (`cik`, `accession`)으로, 구간 ID를 `{accession}-p{seq}`에서 `{cik}-{accession}-p{seq}`로 바꾼다. `citations`도 `cik`를 함께 저장한다. 구간 ID가 바뀌므로 데모 녹화는 다시 한다(계획대로 9회, D-50).
+- 브라우저는 마지막 대화 ID만 `localStorage`(`thesisflow.conversation`)에 둔다. 대화 내용은 서버에만 있다 (T-12d).
+
+### 10.4 채팅 API와 응답 방식 (D-58)
+
+| 메서드·경로 | 하는 일 | 요구 |
+|---|---|---|
+| `POST /api/chat/conversations` | 새 대화 → `conversation_id` | FR-12 |
+| `GET /api/chat/conversations/{id}` | 대화의 턴 목록(질문, 종목, 기준 시각, 상태, 답) | FR-12 T-12d |
+| `POST /api/chat/conversations/{id}/turns` | 질문 하나 → 진행 상태와 답의 흐름(아래) | FR-12, FR-03~FR-05, FR-11, IF-03 |
+| M1 경로 전부 (7.1) | 그대로. `web`은 `/api/status`, `/api/demo/questions`, `/api/passages/{id}`를 다시 씀 | M1 오라클 |
+
+- **입력 검사**: 턴 요청 본문은 `{question, question_id?, tickers[], cutoff}`(기준 시각은 KST `YYYY-MM-DD HH:MM`). 빠진 값, 형식 오류, 미래 시각, 데모 모드의 고정 질문 밖 입력·녹화 밖 기준 시각은 M1 `analyze`와 같은 규칙으로 흐름을 열기 전에 HTTP 400과 JSON 오류를 준다. 턴은 저장하지 않는다 (IF-01, T-12c).
+- **흐름 형식**: 응답은 `application/x-ndjson`, 한 줄에 사건 하나. `{"type":"stage","stage":"searching"}` → `{"type":"stage","stage":"writing"}` → `{"type":"stage","stage":"checking"}` → 마지막 한 줄이 `{"type":"answer","turn":{…}}` 또는 `{"type":"error","stage":…,"message":…}`. 근거 0건이면 `searching` 다음 바로 `answer`(상태 `no_evidence`). 답의 주장 글은 `answer` 줄에만 있다. 화면은 `answer`를 받기 전까지 주장을 그리지 않는다 (D-58, T-12e).
+- **처리 순서**: M1 `App.analyze`를 단계 함수로 나누고 단계마다 진행 콜백을 부른다. M1 `/api/analyses`는 콜백 없이 같은 함수를 부르므로 계약이 그대로다 (R-12). 순서: 입력 검사 → (실제) 검색어 변환 → 검색(FTS5, 기준 시각 필터) → 계산 → 답 생성(실제: Claude, 데모: 녹화 재생) → 답에서 생성형 UI 블록 떼기(10.5) → 주장 나누기·검사기 → 저장 → `answer`.
+- **이어 묻기 맥락 (FR-12, T-12a, P3)**: 실제 모드에서 같은 대화의 앞 턴 가운데 상태가 `ok`이고, 기준 시각이 지금 턴 이하이며, 종목 집합이 같은 턴만 고른다. 가장 최근 4턴까지(토큰 한도를 두려는 Agent의 선택). 각 턴을 `user`(질문 글) · `assistant`(검사를 마친 주장 글, 유형 표시 포함) 메시지 한 쌍으로 만들어 이번 질문의 메시지(검색 결과 블록 + 계산 표 + 질문) 앞에 둔다. 데모 모드는 녹화를 재생하므로 맥락을 쓰지 않는다.
+- **실패 (IF-03)**: 거절·시간 초과·형식 오류는 M1과 같이 1회 다시 요청한 뒤 `error` 줄을 보내고, 턴은 상태 `failed`와 안내 글만 저장한다(답 저장 0건, `job_failures` 기록).
+- **`web` → `api` 연결**: 브라우저는 `web`의 `/api/*`만 부른다. Next.js가 이를 `http://api:8000`으로 넘긴다(환경 변수 `API_ORIGIN`). 흐름을 버퍼에 모으지 않고 넘기는지는 C-06 첫 단계에서 확인한다. `rewrites`가 모아서 넘기면 흐름 경로 하나만 Route Handler에서 `fetch`한 응답 본문을 그대로 돌려주는 방식으로 바꾼다 (확인 전 설계).
+
+### 10.5 답 형식과 생성형 UI (FR-11, D-59)
+
+- **답 지시문에 더하는 것**: 수치 비교가 있으면 주장 글 뒤에 생성형 UI 블록을 하나 쓸 수 있다. 블록은 줄 `<<<UI`와 줄 `UI>>>` 사이에 둔다. 표의 값 칸에는 수를 쓰지 않고, 계산 표(답 지시문에 주는 표)의 행 번호를 `"C1"`, `"C2"`처럼 쓴다. 계산 기록 ID는 요청마다 새로 만들어지므로(`calc.py`) 녹화한 답이 가리킬 수 있도록 행 번호로 가리킨다. 같은 스냅샷·기준 시각이면 계산 표의 순서가 같다.
+- **블록 떼기**: 응답의 텍스트 블록을 이어 붙인 뒤 주장으로 나누기 전에 블록 구간을 떼어 낸다. 블록 안의 글과 인용은 주장으로 세지 않는다 (IF-03 M2). 표시가 짝이 맞지 않으면 블록 없음으로 보고 까닭을 남긴다.
+- **서버 검사기 (`app/genui.py`)**: OpenUI Lang 가운데 아래 부분 문법만 읽는다. 하나라도 어기면 프로그램 전체를 빼고(`turns`에 까닭) 주장 카드는 그대로 보인다 (T-11c, T-11d).
+
+```
+program   := statement (NEWLINE statement)*
+statement := NAME "=" call            (첫 문장은 root = Panel([...]))
+call      := COMPONENT "(" [arg ("," arg)*] ")"
+arg       := STRING | NAME | "[" [arg ("," arg)*] "]"
+STRING    := 큰따옴표 문자열 (역슬래시는 \" \\ 만)
+```
+
+| 구성요소 | 인수 | 규칙 |
+|---|---|---|
+| `Panel` | `children`: 이름 목록 | 뿌리. 자식은 `CalcTable` 이름만 |
+| `CalcTable` | `title`: 글, `columns`: 글 목록, `rows`: 글 목록의 목록 | 각 행의 첫 칸은 이름표(글), 나머지 칸은 그 요청 계산 표의 행 번호 `C<n>`만 |
+
+  - 거부: 수치 리터럴, 연산자, `@` 내장 함수, 정의되지 않은 이름, 허용 목록 밖 구성요소, 없는 행 번호. 이름표·제목·열 이름에 T-04d의 수치 정의에 맞는 글(금액·비율)이 들어 있으면 거부한다(검사기 4절의 수치 찾기 규칙을 그대로 씀).
+  - 통과한 프로그램과 함께 `answer`에 `calc_values: {"C1": {"calc_id", "display", "status"}, …}`를 싣는다. 값은 서버가 계산 기록에서 채운다. 보류된 계산은 `display`가 "보류: 사유"다.
+- **브라우저 (`frontend/lib/genui.tsx`)**: 같은 두 구성요소를 `defineComponent`로 정의하고 `createLibrary`로 묶는다. `CalcTable`은 칸의 `C<n>`을 React 컨텍스트(그 턴의 `calc_values`)에서 찾아 `display`를 그린다. 브라우저도 값을 계산하지 않는다. `<Renderer>`의 `onError`가 오면 생성형 UI 칸을 숨긴다(이중 안전). 렌더러는 `"use client"` 구성요소 안에서만 쓴다 (R-10).
+- 차트 구성요소는 다음 반복 (D-62).
+
+### 10.6 화면 (`web`) 구조와 요소 약속
+
+- 한 페이지(`frontend/app/page.tsx`): 위에 모드 띠, 가운데 메시지 목록, 아래에 칩 줄과 입력칸, 오른쪽에 원문 패널. 데모 모드의 빈 대화에는 고정 질문 3개를 제안으로 보인다. 디자인은 루트 `DESIGN.md`를 따른다 (H-06).
+- 화면 시험이 찾는 이름 (7.3의 M1 약속은 M1 화면에 그대로)
+
+| 요소 | 뜻 | 요구 |
+|---|---|---|
+| `#mode-banner` | M1과 같은 글: 데모 모드면 "데모 모드"와 빠진 설정 이름 | FR-09 T-09a |
+| `#chat-log` 안의 `.msg-user`, `.msg-answer` | 보낸 순서대로의 질문·답 메시지 | FR-12 T-12a, T-12d |
+| `.suggestion` (`data-question-id`) | 데모 고정 질문 제안 | FR-12 T-12c |
+| `#chip-tickers` | 종목(쉼표로 여럿) | IF-01 |
+| `#chip-cutoff` | 기준 시각. 실제 모드는 입력칸(기본 지금, KST), 데모 모드는 고른 질문의 녹화 기준 시각 3개만 있는 선택(기본 가장 늦은 것) | IF-01, FR-09 |
+| `#composer`, `#send`, `#composer-error` | 입력칸, 보내기, 입력 오류(빠진 항목 이름, 형식 오류, 미래 시각, 데모 안내)와 실패 안내 | IF-01, IF-03 |
+| `#progress` | 진행 상태 글: "검색 중", "답 쓰는 중", "검사 중" | FR-12 T-12e |
+| `.claim`, `.citation` | 주장 카드와 인용 단추 (M1과 같은 이름) | FR-04, FR-11 T-11b |
+| `#passage-panel` (`.passage-text`, `.passage-title`, `.passage-time`, `a.passage-link`) | 원문 패널 (M1과 같은 이름) | FR-04 T-04f, FR-11 T-11b |
+| `.genui`, `[data-testid=calc-table]`, `td[data-calc]` | 생성형 UI 칸, 표, 값 칸(`data-calc`는 `calc_id`) | FR-11 T-11a, T-11c, T-11d |
+| `.verifier-note` | 검사기가 지운 인용 수·바꾼 수치 수 알림 | FR-04 |
+
+### 10.7 Compose와 이미지
+
+- 루트 `compose.yaml`, 이미지 정의는 `docker/api.Dockerfile`, `frontend/Dockerfile`.
+- `api`: Python 3.12 이미지 + uv, `uv sync --frozen --no-dev`, `uvicorn`을 `0.0.0.0:8000`에서. 데이터 폴더 `/app/data`는 볼륨. 상태 검사(healthcheck)는 컨테이너 안에서 `/api/status`를 부르는 Python 한 줄. Key·User-Agent는 `env_file`(경로 `.env`, `required: false`)로만 받아 파일이 없어도 뜬다(데모 모드).
+- `web`: 여러 단계 빌드(`npm ci` → `next build` → `next start`). 환경 변수는 `API_ORIGIN=http://api:8000`, `NEXT_TELEMETRY_DISABLED=1`(빌드와 실행 모두, T-09b·T-11e). `env_file` 없음. `api`가 healthy가 된 뒤 시작.
+- 호스트에는 `web`의 `127.0.0.1:3000`만 연다. 처음 보는 PC에서 다른 포트와 덜 부딪히게 한다 (M2 계획 R-7).
+- 줄바꿈: 이미지 안에서 도는 셸 파일을 두지 않는다(명령은 Dockerfile `CMD`의 배열 형식). Windows에서 clone해도 줄바꿈 때문에 깨지지 않게 하려는 것.
+- Agent는 Key 값을 출력하는 명령(`docker compose config`, 컨테이너 안 `env`)을 쓰지 않는다. 비밀값 검사는 시험용 가짜 Key로 한다 (NFR-09).
+
+### 10.8 시험 설계 (더하는 것)
+
+- M1 오라클은 그대로 통과해야 한다. 바꾸는 기존 오라클은 `judge.py`의 T-04d 규칙(D-51)뿐이고, C-06의 `oracle_edit` 승인 안에서만 고친다 (M2-K3).
+- 새 오라클: `tests/oracle/test_chat_api.py`(T-12a, T-12e의 흐름 순서, IF-03 채팅 경로, T-11c·T-11d의 서버 쪽, T-02e, IF-01 채팅 입력 검사), `tests/oracle/test_chat_screen.py`(Playwright: T-12c, T-12d, T-12e의 화면, T-11a, T-11b, T-11d, T-11e, IF-01 칩, T-09a 채팅판).
+- 화면 시험의 바탕(`tests/support/`): 가짜 SEC·가짜 Claude를 단 `api`를 M1처럼 스레드의 uvicorn으로 띄우고, `frontend/`의 빌드 결과를 `next start`로 띄워 `API_ORIGIN`을 그 `api`로 준다. `frontend/.next`가 없으면 이 시험은 까닭을 적고 건너뛴다. E-04 증빙에는 이 시험이 건너뛰지 않고 통과한 출력을 남긴다 (M2-K11).
+- Compose 실행(M2-K1)과 가짜 Key 검사(M2-K12)는 Docker가 있어야 하므로 pytest가 아니라 증빙 스크립트(`docs/evidence/E-04/`)로 돌린다.
+
+### 10.9 다음 반복으로 미룬 설계 (D-62)
+
+| 미룬 것 | 남긴 자료 |
+|---|---|
+| PostgreSQL 이전과 그 전문 검색 | research R-11(검색 비교, 합격선 12/12), R-12(이전 함정과 규칙), D-60·D-61 |
+| 생성형 UI 막대 차트 | 10.5의 구성요소 규칙에 `BarChart`를 더하는 방식 |
+| 질문에서 종목 찾기 (T-12b) | SRS T-12b 문장 |
+| 투자 가설 검토 (FR-06) | SRS FR-06 |
 
 ## 변경 이력
 - 2026-12-12: v1.0 초안 (C-01, D-35)
@@ -321,3 +467,4 @@ sequenceDiagram
 - 2026-12-13: I-02 3회차 처리(D-41): 변환이 끝내 실패하면 검색·답 생성을 하지 않음, 공백뿐인 첫 글은 주장이 아님
 - 2026-12-13: C-01 완료 확인 중 8절에 NFR-06·NFR-08의 ID를 적고 NFR-04(제외)를 밝힘 (설계 내용은 그대로)
 - 2026-12-13: 7.1에 조회용 경로 4개, 7.3 화면 요소 약속, 8절에 시험 폴더 나눔·실제 모드 시험·M1 수집 양식 (C-04, Agent)
+- 2026-12-14: M2 설계 10절 추가 (C-05): 배치 다이어그램·기술 환경 명세, 대화 표와 문서 키 변경(D-51), 채팅 API와 진행 상태 흐름(D-58), 이어 묻기 맥락 규칙, 답 형식과 생성형 UI 검사기(D-59), 화면 요소 약속, Compose, 시험 설계, 다음 반복으로 미룬 설계(D-62). 9절 H-07·H-11에 바뀐 곳 표시
