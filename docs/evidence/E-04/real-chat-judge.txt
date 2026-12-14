@@ -1,0 +1,17 @@
+# 실제 모드 채팅 시험이 남긴 DB(답 7개)의 검사기 수치와 판정 규칙 전체(T-04a~d) 결과. DB 읽기만, 외부 요청 없음
+NVIDIA 공시는 데이터센터 매출이 늘 ok model claude-opus-5-5 claims 7 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'unverified_facts': 0, 'untyped_claims': 0} genui shown
+NVIDIA와 AMD의 매출 성장과 영업 ok model claude-opus-5-5 claims 7 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'unverified_facts': 0, 'untyped_claims': 0} genui shown
+AMD 공시가 밝히는 공급망·생산 관련  ok model claude-opus-5-5 claims 8 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'unverified_facts': 0, 'untyped_claims': 0} genui none(None)
+NVIDIA 공시는 데이터센터 매출이 늘 ok model claude-opus-5-5 claims 7 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'unverified_facts': 0, 'untyped_claims': 0} genui shown
+NVIDIA와 AMD의 매출 성장과 영업 ok model claude-opus-5-5 claims 6 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'unverified_facts': 0, 'untyped_claims': 0} genui shown
+NVIDIA 공시는 데이터센터 매출이 늘 ok model claude-opus-5-5 claims 7 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'unverified_facts': 0, 'untyped_claims': 0} genui shown
+그 수요가 다음 분기에도 이어질 것이라고 ok model claude-opus-5-5 claims 8 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'unverified_facts': 0, 'untyped_claims': 0} genui shown
+turns 7 claims 50 facts 34 totals {'removed_citations': 0, 'replaced_numbers': 0, 'unverified_facts': 0, 'untyped_claims': 0}
+documents 6 passages 1313
+697145a7 T-04a~d 위반: []
+d86fcd9a T-04a~d 위반: []
+f9957a6e T-04a~d 위반: []
+cc380328 T-04a~d 위반: []
+c20d0e7d T-04a~d 위반: []
+6b3cf062 T-04a~d 위반: []
+8e465a45 T-04a~d 위반: []

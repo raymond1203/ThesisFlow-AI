@@ -1,0 +1,17 @@
+# uv run python docs/evidence/E-04/compose_check.py --dir <a4902cd를 내보낸 폴더> --shot <scratch>.png --keep (2026-12-14 20:2x KST)
+docker: Docker version 29.9.2, build a82e528
+compose: Docker Compose version v5.6.1
+$ docker compose up -d --build  → 종료 코드 0
+up부터 준비까지 29초, 상태: {'api': ('running', 'healthy'), 'web': ('running', '')}
+web을 거친 /api/status: {"mode": "demo", "missing": ["ANTHROPIC_API_KEY", "SEC_USER_AGENT"], "model": "claude-opus-5-5"}
+데모 채팅 흐름: 200 application/x-ndjson ['searching', 'writing', 'checking', 'answer']
+  주장 수: 8
+M1 API 스모크 POST /api/analyses: 200 주장 수 8
+브라우저: 모드 띠 = 데모 모드 — 녹화된 답과 저장된 공시만 씀 (네트워크 없음). 빠진 설정: ANTHROPIC_API_KEY, SEC_USER_AGENT
+브라우저: 제안 수 = 3
+브라우저: 메시지 수 = 4 주장 카드 수 = 15 제안 수(보낸 뒤) = 3
+브라우저: 원문 패널 = NVDA 10-K (보고 기간 2026-01-25)
+화면 저장: m2-compose-demo-a4902cd.png
+브라우저 요청 수 = 14 localhost 밖 = 0
+결과: 통과
+exit 0

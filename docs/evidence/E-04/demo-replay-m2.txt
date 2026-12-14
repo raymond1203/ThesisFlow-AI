@@ -1,0 +1,10 @@
+# 데모 녹화 9건 재생 결과 (commit a4902cd, 데모 모드, 채팅 API, Claude 호출 없음)
+q1 2026-12-10 06:41 ok claims 7 cites 7 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui shown viol []
+q1 2026-12-10 06:42 ok claims 7 cites 8 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui shown viol []
+q1 2026-12-13 02:54 ok claims 8 cites 6 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui shown viol []
+q2 2026-12-10 06:41 ok claims 7 cites 2 확인필요 2 verifier {'removed_citations': 7, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 2, 'notes': ['주장 1: 인용 문장이 빈 인용을 지움', '주장 1: 인용 문장이 빈 인용을 지움', '주장 2: 인용 문장이 빈 인용을 지움', '주장 2: 인용 문장이 빈 인용을 지움', '주장 3: 인용 문장이 빈 인용을 지움', '주장 4: 인용 문장이 빈 인용을 지움', '주장 4: 인용 문장이 빈 인용을 지움']} genui shown viol []
+q2 2026-12-10 06:42 ok claims 7 cites 11 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui shown viol []
+q2 2026-12-13 02:54 ok claims 7 cites 7 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui shown viol []
+q3 2026-11-04 08:00 ok claims 8 cites 9 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui none/None viol []
+q3 2026-11-04 08:01 ok claims 8 cites 6 확인필요 0 verifier {'removed_citations': 0, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 0, 'notes': []} genui none/None viol []
+q3 2026-12-13 02:54 ok claims 8 cites 1 확인필요 5 verifier {'removed_citations': 6, 'replaced_numbers': 0, 'untyped_claims': 0, 'unverified_facts': 5, 'notes': ['주장 1: 인용 문장이 빈 인용을 지움', '주장 2: 인용 문장이 빈 인용을 지움', '주장 2: 인용 문장이 빈 인용을 지움', '주장 3: 인용 문장이 빈 인용을 지움', '주장 4: 인용 문장이 빈 인용을 지움', '주장 5: 인용 문장이 빈 인용을 지움']} genui none/None viol []

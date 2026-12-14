@@ -4,7 +4,7 @@ opened: 2026-12-14
 owner: Agent (Claude Code, 새 폴더 clone 실행 포함 D-66) / 사람 (승인·Key·실제 호출 허락)
 approved_by: 사람 (D-68)
 links: IF-01, IF-03, FR-02, FR-04, FR-09, FR-11, FR-12, NFR-01, NFR-06, NFR-08, NFR-09, D-50, D-51, D-52, D-56, D-58, D-59, D-62, D-63, D-65, D-66, D-67, D-68, D-69
-oracle_edit: approved (D-51, D-68) — 아래 Not allowed의 범위 안에서만
+oracle_edit: no (2026-12-14 새 오라클을 다 써서 되돌림. 열려 있던 동안의 범위: D-51, D-68)
 
 ## Goal
 M2 계획(`docs/milestones/M2-plan.md`)을 D-62로 줄인 범위대로 구현한다. Next.js 채팅창에서 종목·기준 시각 칩과 질문으로 묻고, 진행 상태를 본 뒤 검사를 마친 출처 달린 답과 계산 기록에서만 값을 채운 생성형 UI 표를 받고, 같은 대화에서 이어 묻는다. `docker compose up` 하나로 실행되고 Key가 없으면 데모 모드다. 설계는 `docs/design.md` 10절.
@@ -40,3 +40,4 @@ M2 계획(`docs/milestones/M2-plan.md`)을 D-62로 줄인 범위대로 구현한
 - 2026-12-14: Agent가 제안 (C-05 끝, D-62 범위). `oracle_edit`의 범위는 D-51과 새 오라클 파일
 - 2026-12-14: I-04 1회차 처리 반영: 순서에서 D-51 (3)을 재녹화와 한 커밋으로 옮김 (I-04 Claude F-1)
 - 2026-12-14: 사람이 승인해 열림 (D-68). 순서는 Compose를 OpenUI 표보다 먼저 (D-69)
+- 2026-12-14: 답 지시문 동결(D-73), D-51 (3)·T-02e·재녹화 9회(`a4902cd`), 실제 모드 채팅 시험(14회) 뒤 새 오라클을 다 써서 `oracle_edit: no`로 되돌림. 이 Contract에서 쓴 새 오라클: `test_chat_api.py`, `test_chat_screen.py`, `test_genui.py`, `test_t04d_sign_units.py`, `test_t02e_combined_filing.py`, `test_nfr01_search_speed.py`, `test_real_chat.py`, `fixtures/genui_demo/`. 고친 기존 오라클: `judge.py`의 T-04d 규칙(D-51)
