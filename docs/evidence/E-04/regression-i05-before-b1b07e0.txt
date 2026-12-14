@@ -1,0 +1,43 @@
+commit b1b07e0 (I-05 처리 전) + 처리 커밋 45601f7의 tests/regression/test_i05_r1.py만 복사, 채팅창은 이 커밋으로 npm run build
+command: uv run pytest -q -rA -p no:cacheprovider tests/regression/test_i05_r1.py
+FFF.FFFFF.                                                               [100%]
+================================== FAILURES ===================================
+E   KeyError: 'kind'
+tests\regression\test_i05_r1.py:57: KeyError: 'kind'
+E   AssertionError: assert 'answer' == 'error'
+      
+      - error
+      + answer
+tests\regression\test_i05_r1.py:74: AssertionError: assert 'answer' == 'error'
+E   assert []
+tests\regression\test_i05_r1.py:89: assert []
+E   AssertionError: assert 0 == 2
+     +  where 0 = message_count(<Page url='http://127.0.0.1:61572/'>)
+tests\regression\test_i05_r1.py:180: AssertionError: assert 0 == 2
+E   playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 20000ms exceeded.
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 20000ms exceeded.
+E   playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 20000ms exceeded.
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 20000ms exceeded.
+E   AssertionError: {'type': 'error', 'stage': 'checking', 'message': '처리 중 오류가 나서 답을 저장하지 않음'}
+    assert 'error' == 'answer'
+      
+      - answer
+      + error
+tests\regression\test_i05_r1.py:257: AssertionError: {'type': 'error', 'stage': 'checking', 'message': '처리 중 오류가 나서 답을 저장하지 않음'}
+E   assert False
+     +  where False = any(<generator object test_codex_F2_marker_text_inside_a_sentence_is_answer_text.<locals>.<genexpr> at 0x000001FDE98BC930>)
+tests\regression\test_i05_r1.py:274: assert False
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/regression/test_i05_r1.py::test_F6_demo_chat_two_turns_with_network_blocked
+PASSED tests/regression/test_i05_r1.py::test_codex_F3_combined_filing_citations_point_to_each_cik_and_survive_the_other_reregistration
+FAILED tests/regression/test_i05_r1.py::test_F1_missing_conversation_and_unknown_ticker_404_are_told_apart
+FAILED tests/regression/test_i05_r1.py::test_F4_ui_block_only_answer_is_retried_then_failed
+FAILED tests/regression/test_i05_r1.py::test_F4_ui_block_only_then_normal_answer_succeeds_on_retry
+FAILED tests/regression/test_i05_r1.py::test_F1_unknown_ticker_keeps_conversation_on_screen
+FAILED tests/regression/test_i05_r1.py::test_F5_cut_stream_shows_failure_and_keeps_question
+FAILED tests/regression/test_i05_r1.py::test_F5_status_failure_does_not_show_a_mode
+FAILED tests/regression/test_i05_r1.py::test_codex_F1_huge_row_number_drops_only_the_ui
+FAILED tests/regression/test_i05_r1.py::test_codex_F2_marker_text_inside_a_sentence_is_answer_text
+8 failed, 2 passed in 56.31s
+exit 1

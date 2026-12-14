@@ -138,6 +138,7 @@ def scenario(shot: Path | None) -> None:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", required=True, type=Path)
     ap.add_argument("--shot", type=Path)
